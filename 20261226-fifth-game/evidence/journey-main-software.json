@@ -1,0 +1,1348 @@
+{
+  "entry": "play.html",
+  "route": "main",
+  "file": false,
+  "short": false,
+  "software": true,
+  "width": 960,
+  "height": 540,
+  "steps": [
+    {
+      "room": "r0",
+      "id": "front",
+      "steps": [
+        "inc",
+        "inc"
+      ],
+      "wallSeconds": 2.327,
+      "simulatedSeconds": 2.011111111111106,
+      "nextRoom": "r0",
+      "ledger": 2
+    },
+    {
+      "room": "r0",
+      "id": "rear",
+      "steps": [
+        "dec",
+        "dec",
+        "dec"
+      ],
+      "wallSeconds": 1.6,
+      "simulatedSeconds": 1.3555555555555507,
+      "nextRoom": "r0",
+      "ledger": 5
+    },
+    {
+      "room": "r0",
+      "id": "target",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 1.861,
+      "simulatedSeconds": 1.6555555555555501,
+      "nextRoom": "r0",
+      "ledger": 6
+    },
+    {
+      "room": "r0",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 2.901,
+      "simulatedSeconds": 2.7333333333333236,
+      "nextRoom": "r1",
+      "ledger": 7
+    },
+    {
+      "room": "r1",
+      "id": "gauge",
+      "steps": [
+        "inc"
+      ],
+      "wallSeconds": 0.97,
+      "simulatedSeconds": 0.7777777777777759,
+      "nextRoom": "r1",
+      "ledger": 8
+    },
+    {
+      "room": "r1",
+      "id": "v0",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.158,
+      "simulatedSeconds": 1.999999999999993,
+      "nextRoom": "r1",
+      "ledger": 9
+    },
+    {
+      "room": "r1",
+      "id": "v1",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.898,
+      "simulatedSeconds": 2.7555555555555458,
+      "nextRoom": "r1",
+      "ledger": 10
+    },
+    {
+      "room": "r1",
+      "id": "v2",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.93,
+      "simulatedSeconds": 2.755555555555567,
+      "nextRoom": "r1",
+      "ledger": 11
+    },
+    {
+      "room": "r1",
+      "id": "v3",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.902,
+      "simulatedSeconds": 2.7333333333337606,
+      "nextRoom": "r1",
+      "ledger": 12
+    },
+    {
+      "room": "r1",
+      "id": "v4",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.928,
+      "simulatedSeconds": 2.7555555555559863,
+      "nextRoom": "r1",
+      "ledger": 13
+    },
+    {
+      "room": "r1",
+      "id": "v0",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.567,
+      "simulatedSeconds": 2.411111111111488,
+      "nextRoom": "r1",
+      "ledger": 14
+    },
+    {
+      "room": "r1",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 3.266,
+      "simulatedSeconds": 3.1000000000004846,
+      "nextRoom": "r2",
+      "ledger": 15
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "lift"
+      ],
+      "wallSeconds": 3.497,
+      "simulatedSeconds": 3.3222222222227416,
+      "nextRoom": "r2",
+      "ledger": 16
+    },
+    {
+      "room": "r2",
+      "id": "pin1",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 2.4,
+      "simulatedSeconds": 2.222222222222566,
+      "nextRoom": "r2",
+      "ledger": 17
+    },
+    {
+      "room": "r2",
+      "id": "pin2",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.13,
+      "simulatedSeconds": 2.9666666666671304,
+      "nextRoom": "r2",
+      "ledger": 18
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "dock"
+      ],
+      "wallSeconds": 2.198,
+      "simulatedSeconds": 2.055555555555877,
+      "nextRoom": "r2",
+      "ledger": 19
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "lift"
+      ],
+      "wallSeconds": 0.168,
+      "simulatedSeconds": 0.011111111111112848,
+      "nextRoom": "r2",
+      "ledger": 20
+    },
+    {
+      "room": "r2",
+      "id": "pin4",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.761,
+      "simulatedSeconds": 3.566666666667224,
+      "nextRoom": "r2",
+      "ledger": 21
+    },
+    {
+      "room": "r2",
+      "id": "pin3",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 4.563,
+      "simulatedSeconds": 4.400000000000688,
+      "nextRoom": "r2",
+      "ledger": 22
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "dock"
+      ],
+      "wallSeconds": 3.07,
+      "simulatedSeconds": 2.911111111111566,
+      "nextRoom": "r2",
+      "ledger": 23
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 0.162,
+      "simulatedSeconds": 0.011111111111112848,
+      "nextRoom": "r2",
+      "ledger": 24
+    },
+    {
+      "room": "r2",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 3.794,
+      "simulatedSeconds": 3.6222222222227884,
+      "nextRoom": "r3",
+      "ledger": 25
+    },
+    {
+      "room": "r3",
+      "id": "lever0",
+      "steps": [
+        "inc",
+        "inc",
+        "inc",
+        "inc"
+      ],
+      "wallSeconds": 2.836,
+      "simulatedSeconds": 2.5222222222226165,
+      "nextRoom": "r3",
+      "ledger": 29
+    },
+    {
+      "room": "r3",
+      "id": "lever1",
+      "steps": [
+        "inc",
+        "inc",
+        "inc",
+        "inc",
+        "inc",
+        "inc"
+      ],
+      "wallSeconds": 3.428,
+      "simulatedSeconds": 3.1111111111115974,
+      "nextRoom": "r3",
+      "ledger": 35
+    },
+    {
+      "room": "r3",
+      "id": "lever2",
+      "steps": [
+        "dec",
+        "dec",
+        "dec"
+      ],
+      "wallSeconds": 1.967,
+      "simulatedSeconds": 1.7222222222224914,
+      "nextRoom": "r3",
+      "ledger": 38
+    },
+    {
+      "room": "r3",
+      "id": "brake",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 2.728,
+      "simulatedSeconds": 2.5777777777781807,
+      "nextRoom": "r3",
+      "ledger": 39
+    },
+    {
+      "room": "r3",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 4.27,
+      "simulatedSeconds": 4.066666666665881,
+      "nextRoom": "r4",
+      "ledger": 40
+    },
+    {
+      "room": "r4",
+      "id": "n0",
+      "steps": [
+        "flip"
+      ],
+      "wallSeconds": 3.223,
+      "simulatedSeconds": 3.0444444444429735,
+      "nextRoom": "r4",
+      "ledger": 42
+    },
+    {
+      "room": "r4",
+      "id": "n3",
+      "steps": [
+        "flip"
+      ],
+      "wallSeconds": 5.966,
+      "simulatedSeconds": 5.811111111108303,
+      "nextRoom": "r4",
+      "ledger": 45
+    },
+    {
+      "room": "r4",
+      "id": "b1",
+      "steps": [
+        "bind"
+      ],
+      "wallSeconds": 7.404,
+      "simulatedSeconds": 7.188888888885415,
+      "nextRoom": "r4",
+      "ledger": 49
+    },
+    {
+      "room": "r4",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 3.673,
+      "simulatedSeconds": 3.488888888887203,
+      "nextRoom": "r5",
+      "ledger": 51
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take0"
+      ],
+      "wallSeconds": 4.806,
+      "simulatedSeconds": 4.6444444444422,
+      "nextRoom": "r5",
+      "ledger": 52
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.276,
+      "simulatedSeconds": 5.044444444442007,
+      "nextRoom": "r5",
+      "ledger": 53
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take1"
+      ],
+      "wallSeconds": 5.702,
+      "simulatedSeconds": 5.53333333333066,
+      "nextRoom": "r5",
+      "ledger": 54
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.094,
+      "simulatedSeconds": 4.944444444442055,
+      "nextRoom": "r5",
+      "ledger": 55
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take2"
+      ],
+      "wallSeconds": 5.77,
+      "simulatedSeconds": 5.566666666663977,
+      "nextRoom": "r5",
+      "ledger": 56
+    },
+    {
+      "room": "r5",
+      "id": "ring1",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 3.602,
+      "simulatedSeconds": 3.3555555555539343,
+      "nextRoom": "r5",
+      "ledger": 57
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take3"
+      ],
+      "wallSeconds": 4.342,
+      "simulatedSeconds": 4.1666666666646535,
+      "nextRoom": "r5",
+      "ledger": 58
+    },
+    {
+      "room": "r5",
+      "id": "ring0",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 2.03,
+      "simulatedSeconds": 1.8333333333324475,
+      "nextRoom": "r5",
+      "ledger": 59
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take4"
+      ],
+      "wallSeconds": 2.059,
+      "simulatedSeconds": 1.8666666666657648,
+      "nextRoom": "r5",
+      "ledger": 60
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.907,
+      "simulatedSeconds": 5.611111111108968,
+      "nextRoom": "r5",
+      "ledger": 61
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take5"
+      ],
+      "wallSeconds": 5.79,
+      "simulatedSeconds": 5.577777777782217,
+      "nextRoom": "r5",
+      "ledger": 62
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.764,
+      "simulatedSeconds": 5.566666666671097,
+      "nextRoom": "r5",
+      "ledger": 63
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take6"
+      ],
+      "wallSeconds": 5.7,
+      "simulatedSeconds": 5.533333333337737,
+      "nextRoom": "r5",
+      "ledger": 64
+    },
+    {
+      "room": "r5",
+      "id": "ring1",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 3.998,
+      "simulatedSeconds": 3.811111111114144,
+      "nextRoom": "r5",
+      "ledger": 65
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take7"
+      ],
+      "wallSeconds": 3.963,
+      "simulatedSeconds": 3.788888888891904,
+      "nextRoom": "r5",
+      "ledger": 66
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.766,
+      "simulatedSeconds": 5.577777777782217,
+      "nextRoom": "r5",
+      "ledger": 67
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 5.774,
+      "simulatedSeconds": 5.555555555559977,
+      "nextRoom": "r5",
+      "ledger": 68
+    },
+    {
+      "room": "r5",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 5.603,
+      "simulatedSeconds": 5.411111111115417,
+      "nextRoom": "r6",
+      "ledger": 69
+    },
+    {
+      "room": "r6",
+      "id": "ruler",
+      "steps": [
+        "inc",
+        "inc",
+        "read"
+      ],
+      "wallSeconds": 4.829,
+      "simulatedSeconds": 4.566666666670301,
+      "nextRoom": "r6",
+      "ledger": 72
+    },
+    {
+      "room": "r6",
+      "id": "comb",
+      "steps": [
+        "dec",
+        "dec",
+        "read"
+      ],
+      "wallSeconds": 3.898,
+      "simulatedSeconds": 3.6555555555584647,
+      "nextRoom": "r6",
+      "ledger": 75
+    },
+    {
+      "room": "r6",
+      "id": "joint",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 2.994,
+      "simulatedSeconds": 2.844444444446708,
+      "nextRoom": "r6",
+      "ledger": 76
+    },
+    {
+      "room": "r6",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 5.438,
+      "simulatedSeconds": 5.244444444448618,
+      "nextRoom": "r7",
+      "ledger": 77
+    },
+    {
+      "room": "r7",
+      "id": "stamp",
+      "steps": [
+        "ink0"
+      ],
+      "wallSeconds": 1.158,
+      "simulatedSeconds": 1.0222222222230357,
+      "nextRoom": "r7",
+      "ledger": 78
+    },
+    {
+      "room": "r7",
+      "id": "plus",
+      "steps": [],
+      "wallSeconds": 4.037,
+      "simulatedSeconds": 3.9222222222253436,
+      "nextRoom": "r7",
+      "ledger": 79
+    },
+    {
+      "room": "r7",
+      "id": "stamp",
+      "steps": [
+        "copy"
+      ],
+      "wallSeconds": 2.559,
+      "simulatedSeconds": 2.33333333333519,
+      "nextRoom": "r7",
+      "ledger": 80
+    },
+    {
+      "room": "r7",
+      "id": "spur",
+      "steps": [],
+      "wallSeconds": 2.228,
+      "simulatedSeconds": 2.0333333333349515,
+      "nextRoom": "spur",
+      "ledger": 81
+    },
+    {
+      "room": "spur",
+      "id": "foil",
+      "steps": [
+        "ink1",
+        "verify"
+      ],
+      "wallSeconds": 1.601,
+      "simulatedSeconds": 1.422222222223354,
+      "nextRoom": "spur",
+      "ledger": 83
+    },
+    {
+      "room": "spur",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.533,
+      "simulatedSeconds": 2.36666666666855,
+      "nextRoom": "r7",
+      "ledger": 84
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "dec",
+        "file"
+      ],
+      "wallSeconds": 1.333,
+      "simulatedSeconds": 1.1333333333342352,
+      "nextRoom": "r7",
+      "ledger": 86
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 0.195,
+      "simulatedSeconds": 0.011111111111119953,
+      "nextRoom": "r7",
+      "ledger": 87
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "plan-publish",
+        "confirm"
+      ],
+      "wallSeconds": 0.15,
+      "simulatedSeconds": 0.011111111111119953,
+      "nextRoom": "r7",
+      "ledger": 89
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "plan-seal",
+        "confirm"
+      ],
+      "wallSeconds": 0.323,
+      "simulatedSeconds": 0.1444444444445594,
+      "nextRoom": "r7",
+      "ledger": 89
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "stops": 4,
+      "observations": {
+        "scene": "r1",
+        "chapter": 1,
+        "time": 7.811111111111086,
+        "ledger": 7,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 226,
+        "hz": 29.4815935714472,
+        "medianMs": 33.30000000000018,
+        "p95Ms": 33.70000000000073,
+        "p99Ms": 66.40000000000009,
+        "worstMs": 66.79999999999927,
+        "overall": {
+          "count": 226,
+          "hz": 29.481593571447206,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 18921320,
+        "totalSize": 80478208,
+        "embedderHeapUsedSize": 9745928,
+        "backingStorageSize": 11789925
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1236,
+        "jsEventListeners": 153
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 9.931
+    },
+    {
+      "chapter": 2,
+      "stops": 12,
+      "observations": {
+        "scene": "r2",
+        "chapter": 2,
+        "time": 27.13333333333502,
+        "ledger": 15,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 571,
+        "hz": 29.79140797011467,
+        "medianMs": 33.29999999999927,
+        "p95Ms": 33.79999999999927,
+        "p99Ms": 33.900000000001455,
+        "worstMs": 66.70000000000073,
+        "overall": {
+          "count": 797,
+          "hz": 29.702896498263296,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 32812360,
+        "totalSize": 76546048,
+        "embedderHeapUsedSize": 4859296,
+        "backingStorageSize": 12309103
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 627,
+        "jsEventListeners": 85
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 30.568
+    },
+    {
+      "chapter": 3,
+      "stops": 22,
+      "observations": {
+        "scene": "r3",
+        "chapter": 3,
+        "time": 52.22222222222783,
+        "ledger": 25,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 744,
+        "hz": 29.959530472949854,
+        "medianMs": 33.30000000000291,
+        "p95Ms": 33.700000000004366,
+        "p99Ms": 33.900000000001455,
+        "worstMs": 66.60000000000582,
+        "overall": {
+          "count": 1541,
+          "hz": 29.8262490346631,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 29096656,
+        "totalSize": 77332480,
+        "embedderHeapUsedSize": 7218032,
+        "backingStorageSize": 13055143
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1527,
+        "jsEventListeners": 186
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 57.331
+    },
+    {
+      "chapter": 4,
+      "stops": 27,
+      "observations": {
+        "scene": "r4",
+        "chapter": 4,
+        "time": 66.2222222222286,
+        "ledger": 40,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 419,
+        "hz": 30.000143198774236,
+        "medianMs": 33.30000000000291,
+        "p95Ms": 33.700000000004366,
+        "p99Ms": 33.80000000000291,
+        "worstMs": 33.80000000000291,
+        "overall": {
+          "count": 1960,
+          "hz": 29.863253723384002,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 29812036,
+        "totalSize": 78381056,
+        "embedderHeapUsedSize": 8487344,
+        "backingStorageSize": 16444677
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1064,
+        "jsEventListeners": 133
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 72.573
+    },
+    {
+      "chapter": 5,
+      "stops": 31,
+      "observations": {
+        "scene": "r5",
+        "chapter": 5,
+        "time": 85.78888888888581,
+        "ledger": 51,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 584,
+        "hz": 30.00041096453377,
+        "medianMs": 33.30000000000291,
+        "p95Ms": 33.69999999999709,
+        "p99Ms": 33.89999999999418,
+        "worstMs": 34,
+        "overall": {
+          "count": 2544,
+          "hz": 29.89462848520957,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 23767496,
+        "totalSize": 79429632,
+        "embedderHeapUsedSize": 4293160,
+        "backingStorageSize": 15971173
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 611,
+        "jsEventListeners": 79
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 92.874
+    },
+    {
+      "chapter": 6,
+      "stops": 49,
+      "observations": {
+        "scene": "r6",
+        "chapter": 6,
+        "time": 169.26666666667603,
+        "ledger": 69,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 2495,
+        "hz": 30.000204410210408,
+        "medianMs": 33.30000000000291,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.80000000001746,
+        "worstMs": 34.10000000000582,
+        "overall": {
+          "count": 5039,
+          "hz": 29.94681009122515,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 24552908,
+        "totalSize": 79167488,
+        "embedderHeapUsedSize": 12142576,
+        "backingStorageSize": 17564553
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1326,
+        "jsEventListeners": 205
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 179.936
+    },
+    {
+      "chapter": 7,
+      "stops": 53,
+      "observations": {
+        "scene": "r7",
+        "chapter": 7,
+        "time": 185.57777777780012,
+        "ledger": 77,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 487,
+        "hz": 30.000985658666373,
+        "medianMs": 33.30000000001746,
+        "p95Ms": 33.79999999998836,
+        "p99Ms": 33.89999999999418,
+        "worstMs": 33.89999999999418,
+        "overall": {
+          "count": 5526,
+          "hz": 29.951576658366655,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 28405956,
+        "totalSize": 81526784,
+        "embedderHeapUsedSize": 9800688,
+        "backingStorageSize": 18795920
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1159,
+        "jsEventListeners": 154
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 197.107
+    },
+    {
+      "chapter": 8,
+      "stops": 60,
+      "observations": {
+        "scene": "r7",
+        "chapter": 7,
+        "time": 199.81111111114478,
+        "ledger": 86,
+        "last": [
+          "u",
+          "desk",
+          "file"
+        ],
+        "wind": 1,
+        "done": true,
+        "opened": false,
+        "taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 418,
+        "hz": 29.999425848309173,
+        "medianMs": 33.30000000001746,
+        "p95Ms": 33.79999999998836,
+        "p99Ms": 34.29999999998836,
+        "worstMs": 39.69999999998254,
+        "overall": {
+          "count": 5944,
+          "hz": 29.954936567498894,
+          "maxMs": 66.79999999999927
+        }
+      },
+      "heap": {
+        "usedSize": 15486720,
+        "totalSize": 83361792,
+        "embedderHeapUsedSize": 8211376,
+        "backingStorageSize": 18879707
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1050,
+        "jsEventListeners": 135
+      },
+      "buffer": [
+        434,
+        244
+      ],
+      "wallSeconds": 212.572
+    }
+  ],
+  "captured": [],
+  "bundle": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "version": "Edg/159",
+  "slowCalls": [],
+  "source": {
+    "geometry": "FP.geometry",
+    "view": "canvas",
+    "world": "FP.world"
+  },
+  "handoff": {
+    "scene": "r7",
+    "chapter": 7,
+    "time": 199.83333333336702,
+    "ledger": 89,
+    "last": [
+      "u",
+      "desk",
+      "confirm"
+    ],
+    "wind": 1,
+    "done": true,
+    "ending": "publish",
+    "opened": false,
+    "taken": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "notes": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "added": true
+  },
+  "reloaded": "publish",
+  "replayed": "seal",
+  "chapterCount": 8,
+  "restarted": {
+    "scene": "r4",
+    "chapter": 4,
+    "time": 66.31111111111744,
+    "ledger": 40,
+    "last": [
+      "u",
+      "next",
+      "enter"
+    ],
+    "wind": 0,
+    "done": false,
+    "opened": false,
+    "taken": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "notes": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "added": false
+  },
+  "rooms": [
+    "r0",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "spur"
+  ],
+  "errors": [],
+  "seconds": 214.208,
+  "success": true
+}

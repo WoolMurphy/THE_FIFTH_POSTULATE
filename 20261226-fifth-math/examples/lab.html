@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>双曲几何实验台 · 第五条公设</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="../geometry.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../index.html">
+      <svg viewBox="-16 -16 32 32" stroke="currentColor" fill="none" stroke-width="1.45" aria-hidden="true">
+        <circle r="14.5"/>
+        <path d="M0 -11 A11.667 11.667 0 0 0 10.462 -3.399 A11.667 11.667 0 0 0 6.466 8.899 A11.667 11.667 0 0 0 -6.466 8.899 A11.667 11.667 0 0 0 -10.462 -3.399 A11.667 11.667 0 0 0 0 -11Z"/>
+        <circle r="1.9" fill="currentColor"/>
+      </svg>
+      <span>第五条公设</span>
+    </a>
+    <div class="meta">THE FIFTH POSTULATE <span>/</span> H² × ℝ</div>
+    <a class="manual" href="../handbook/api.html">接口手册 ↗</a>
+  </header>
+  <div class="intro">
+    <h1>双曲几何实验台</h1>
+    <nav aria-label="选择实验">
+      <button type="button" data-mode="A" aria-pressed="true"><b>A</b> 等距行走</button>
+      <a href="tiling.html"><b>B</b> 镶嵌迷宫 ↗</a>
+      <button type="button" data-mode="C" aria-pressed="false"><b>C</b> 指针偏转</button>
+      <button type="button" data-mode="D" aria-pressed="false"><b>D</b> 测量曲率</button>
+      <button type="button" data-mode="E" aria-pressed="false"><b>E</b> 动态净空</button>
+    </nav>
+  </div>
+  <section class="experiment" aria-labelledby="question">
+    <figure>
+      <div class="figure-head">
+        <div class="serial" id="serial">图 A.1</div>
+        <div class="switch" id="models" role="group" aria-label="投影模型">
+          <button type="button" data-model="poincare" aria-pressed="true">庞加莱</button>
+          <button type="button" data-model="klein" aria-pressed="false">Klein</button>
+        </div>
+        <span id="polar-title" class="serial" hidden>铰链平面 · 极坐标</span>
+      </div>
+      <svg id="plot" viewBox="0 0 580 580" role="img" aria-labelledby="figure-title figure-desc"></svg>
+      <figcaption id="legend"></figcaption>
+    </figure>
+    <article>
+      <div class="kicker"><span id="code">A · 轨迹分类</span><a id="paper" href="../handbook/mechanisms.html#topic-a">查看推导 ↗</a></div>
+      <h2 id="question">每一步都相同，能回到起点吗？</h2>
+      <div id="choices" class="choices" role="group" aria-label="实验条件"></div>
+      <div id="sliders"></div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <div class="results" id="results" aria-live="polite" aria-atomic="true">
+        <div class="finding"><i></i><strong id="answer"></strong></div>
+        <dl id="measurements"></dl>
+      </div>
+      <div id="chart-wrap" hidden>
+        <svg id="chart" viewBox="0 0 360 96" role="img" aria-label="全程净空与当前参数"></svg>
+      </div>
+      <p id="note"></p>
+      <div id="inspection" hidden>
+        <button type="button" id="verify" aria-expanded="false" aria-controls="evidence"></button>
+        <div id="evidence" hidden aria-live="polite"></div>
+      </div>
+      <noscript>需要在浏览器中启用 JavaScript 才能计算几何量。</noscript>
+    </article>
+  </section>
+  <footer>
+    <span id="model-caption"></span>
+    <span>距离为真弧长 · 角度为弧度 · 逆时针为正</span>
+  </footer>
+</main>
+</body>
+</html>

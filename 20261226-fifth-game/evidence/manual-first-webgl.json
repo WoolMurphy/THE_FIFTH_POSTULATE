@@ -1,0 +1,143 @@
+{
+  "entry": "play.html",
+  "version": "Edg/159",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "software": false,
+  "events": [
+    {
+      "code": "KeyW",
+      "n": 30,
+      "shift": true,
+      "seconds": 1.0333333333333308
+    },
+    {
+      "code": "ArrowDown",
+      "n": 9,
+      "shift": false,
+      "seconds": 0.29999999999999893
+    },
+    {
+      "code": "idle",
+      "n": 27,
+      "shift": false,
+      "seconds": 0.899999999999997
+    },
+    {
+      "interact": "front",
+      "queue": "22"
+    },
+    {
+      "code": "ArrowRight",
+      "n": 5,
+      "shift": false,
+      "seconds": 0.1999999999999993
+    },
+    {
+      "code": "KeyD",
+      "n": 27,
+      "shift": false,
+      "seconds": 0.8999999999999968
+    },
+    {
+      "code": "idle",
+      "n": 36,
+      "shift": false,
+      "seconds": 1.1999999999999962
+    },
+    {
+      "interact": "rear",
+      "queue": "111"
+    },
+    {
+      "code": "ArrowLeft",
+      "n": 2,
+      "shift": false,
+      "seconds": 0.08888888888888857
+    },
+    {
+      "code": "KeyD",
+      "n": 32,
+      "shift": false,
+      "seconds": 1.0666666666666629
+    },
+    {
+      "code": "idle",
+      "n": 36,
+      "shift": false,
+      "seconds": 1.1999999999999957
+    },
+    {
+      "interact": "target",
+      "queue": "1"
+    },
+    {
+      "code": "ArrowLeft",
+      "n": 15,
+      "shift": false,
+      "seconds": 0.4999999999999982
+    },
+    {
+      "code": "KeyW",
+      "n": 40,
+      "shift": true,
+      "seconds": 1.3333333333333295
+    },
+    {
+      "code": "ArrowRight",
+      "n": 12,
+      "shift": false,
+      "seconds": 0.3999999999999986
+    },
+    {
+      "code": "idle",
+      "n": 24,
+      "shift": false,
+      "seconds": 0.7999999999999972
+    },
+    {
+      "interact": "next",
+      "queue": ""
+    }
+  ],
+  "aimAssist": false,
+  "usedGuide": false,
+  "scene": "r1",
+  "ledger": [
+    [
+      "u",
+      "front",
+      "inc"
+    ],
+    [
+      "u",
+      "front",
+      "inc"
+    ],
+    [
+      "u",
+      "rear",
+      "dec"
+    ],
+    [
+      "u",
+      "rear",
+      "dec"
+    ],
+    [
+      "u",
+      "rear",
+      "dec"
+    ],
+    [
+      "u",
+      "target",
+      "test"
+    ],
+    [
+      "u",
+      "next",
+      "enter"
+    ]
+  ],
+  "success": true
+}

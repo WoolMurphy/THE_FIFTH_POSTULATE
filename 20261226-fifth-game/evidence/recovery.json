@@ -1,0 +1,27 @@
+{
+  "version": "Edg/159",
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "errors": [],
+  "limited": {
+    "storage": false,
+    "view": "canvas",
+    "audio": "idle",
+    "locked": false,
+    "dragDelta": -0.16799999999999993,
+    "manualBytes": 3198
+  },
+  "normal": {
+    "storage": true,
+    "view": "FP.renderer",
+    "audio": "running",
+    "locked": false,
+    "fields": [
+      "world",
+      "pins",
+      "player",
+      "flashlight"
+    ]
+  },
+  "reloaded": true
+}

@@ -1,0 +1,91 @@
+{
+  "entry": "supplement.html",
+  "version": "Edg/159",
+  "sha256": "25124f9610beff041a1178a0c28c169104cad4991e6993b4290a7fe25665d28a",
+  "errors": [],
+  "sizes": [
+    {
+      "id": "hoist",
+      "w": 1280,
+      "h": 800,
+      "canvas": 757.171875,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "hoist",
+      "w": 800,
+      "h": 600,
+      "canvas": 726.625,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "hoist",
+      "w": 640,
+      "h": 360,
+      "canvas": 574.28125,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "hoist",
+      "w": 390,
+      "h": 844,
+      "canvas": 341,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "hoist",
+      "w": 320,
+      "h": 460,
+      "canvas": 271,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "rivet",
+      "w": 1280,
+      "h": 800,
+      "canvas": 747.4375,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "rivet",
+      "w": 800,
+      "h": 600,
+      "canvas": 726.625,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "rivet",
+      "w": 640,
+      "h": 360,
+      "canvas": 574.28125,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "rivet",
+      "w": 390,
+      "h": 844,
+      "canvas": 341,
+      "overflow": 0,
+      "cuts": 0
+    },
+    {
+      "id": "rivet",
+      "w": 320,
+      "h": 460,
+      "canvas": 271,
+      "overflow": 0,
+      "cuts": 0
+    }
+  ],
+  "hoist": "纸上钩位 1.0000　离中线 0.6500　分路 · 相隔 1 幅\n甲索　原幅　1.5597　贴线\n乙索　左1 幅　1.5597　贴线\n铜线 1.5597　限差 0.0150",
+  "rivet": "底轨 1.3100　翻装　常规挡\n左脚 45.00°　右脚 60.00°　角模 30.00°\n顶角 30.25°　贴合\n角模槽口约 28.83° 至 31.13°\n旧影底轨 0.8000　正装　62.26°",
+  "passed": true
+}

@@ -1,0 +1,654 @@
+/* Survey head 05 · the scope is a single, removable instrument. */
+.fp-instrument {
+  --fi-scale: 1;
+  --fi-type: clamp(14px, 1.1vw, 18px);
+  --fi-letters: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --fi-mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  --fi-ivory: #e8e1c9;
+  --fi-faded: #b6c4b8;
+  --fi-green: #a5f6d5;
+  --fi-amber: #ffcc82;
+  --fi-rim: #0b110f;
+  --fi-gap: clamp(7px, 1.35vmin, 18px);
+  --fi-side: clamp(280px, 24vw, 396px);
+  --fi-headroom: clamp(55px, 8.7vmin, 86px);
+  --fi-pad: clamp(8px, 1.6vmin, 22px);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: var(--fi-headroom) minmax(0, 1fr) auto;
+  gap: var(--fi-gap);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--fi-pad);
+  overflow: hidden;
+  color-scheme: dark;
+  color: var(--fi-ivory);
+  font: 500 calc(var(--fi-type) * var(--fi-scale))/1.45 var(--fi-letters);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .025em;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 35% 18%, #8ba08715, transparent 80%),
+    repeating-linear-gradient(112deg, transparent 0 2px, #1019130c 2px 3px),
+    repeating-linear-gradient(17deg, #0002 0 1px, transparent 1px 5px),
+    linear-gradient(123deg, #35443e 2%, #202d28 56%, #26332d);
+  border: 2px solid #121c17;
+  box-shadow: inset 0 1px #9ba8976e, inset 1px 0 #93998250, inset 0 -3px 2px #0007, inset 0 0 4em #060b0987;
+  user-select: none;
+}
+.fp-instrument,
+.fp-instrument *,
+.fp-instrument *::before,
+.fp-instrument *::after { box-sizing: border-box }
+.fp-instrument [hidden] { display: none !important }
+.fp-instrument button,
+.fp-instrument input,
+.fp-instrument canvas { touch-action: manipulation }
+.fp-instrument :is(button, input, canvas, .fi-scroll):focus-visible {
+  outline: 2px solid var(--fi-amber);
+  outline-offset: -3px;
+}
+.fp-instrument button {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5em;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 2.45em;
+  margin: 0;
+  padding: .48em .9em;
+  overflow: hidden;
+  color: var(--fi-ivory);
+  background: linear-gradient(to bottom, #435249 0, #2c3933 12%, #2f3b34 90%, #19251f);
+  border: 1px solid var(--fi-rim);
+  border-radius: 3px;
+  box-shadow: 0 2px 1px #070d09ba, inset 0 1px #e0e9cf35, inset 1px 0 #e0e9cf16;
+  font: 500 .95em/1.25 var(--fi-letters);
+  letter-spacing: .035em;
+  text-shadow: 0 1px 2px #000b;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .1s, background-color .1s, filter .1s;
+}
+.fp-instrument button:disabled { color: #9ba496; filter: brightness(.79); cursor: default }
+.fp-instrument button:not(:disabled):hover { filter: brightness(1.28); color: #fff3cd }
+.fp-instrument button:is([aria-pressed="true"], :not(:disabled):active) {
+  color: var(--fi-green);
+  background: linear-gradient(to bottom, #0b1512, #182923);
+  box-shadow: inset 0 2px 4px #0009, 0 1px #b4c7a646;
+}
+.fp-instrument kbd {
+  padding: .09em .38em;
+  font: .83em/1.35 var(--fi-mono);
+  color: inherit;
+  border: 1px solid #a9bca989;
+  border-radius: 2px;
+  background: #0b151371;
+}
+.fp-instrument .fi-head,
+.fp-instrument .fi-head-tools,
+.fp-instrument .fi-plate,
+.fp-instrument .fi-switch,
+.fp-instrument .fi-zoom,
+.fp-instrument .fi-tabs,
+.fp-instrument .fi-foot,
+.fp-instrument .fi-bank,
+.fp-instrument .fi-targets,
+.fp-instrument .fi-samples {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.fp-instrument .fi-head {
+  justify-content: space-between;
+  gap: var(--fi-gap);
+  padding: 0 0 calc(var(--fi-gap) * .6);
+  border-bottom: 1px solid #0b1611;
+  box-shadow: 0 1px #accab324;
+}
+.fp-instrument .fi-head-tools { flex: none; gap: .45em }
+.fp-instrument .fi-live { flex: none; min-width: 6.2em }
+.fp-instrument .fi-live[aria-pressed="true"] { color: var(--fi-amber); border-color: #d6ad63 }
+.fp-instrument.fi-running [data-fi="projection"] { color: var(--fi-amber) }
+.fp-instrument .fi-plate {
+  position: relative;
+  align-self: stretch;
+  flex: 0 1 auto;
+  gap: .78em;
+  padding: .34em 1.55em;
+  min-width: max-content;
+  color: #2d2e24;
+  background:
+    repeating-linear-gradient(175deg, #37281110 0 1px, transparent 1px 3px),
+    linear-gradient(96deg, #a89265 0%, #dec996 20%, #cdbc8c 45%, #dbca99 74%, #9e8759);
+  border: 1px solid #0b110d;
+  border-radius: 2px;
+  box-shadow: inset 1px 1px #f0dea280, inset 0 -2px #503f2888, 0 2px 2px #0009;
+  text-shadow: 0 1px #f0dda276;
+}
+.fp-instrument .fi-plate::before,
+.fp-instrument .fi-plate::after {
+  content: "";
+  position: absolute;
+  top: 47%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #98845e 30%, #423525 38% 59%, #887e5a 65%);
+  box-shadow: 0 1px #fff8ce96, 0 -1px 2px #2e251ba8;
+}
+.fp-instrument .fi-plate::before { left: .46em }
+.fp-instrument .fi-plate::after { right: .46em; transform: rotate(65deg) }
+.fp-instrument .fi-plate svg { width: 2.25em; height: 2.25em; flex: none }
+.fp-instrument .fi-plate b,
+.fp-instrument .fi-plate small {
+  display: block;
+  white-space: nowrap;
+}
+.fp-instrument .fi-plate b { font: 800 1.22em/1.3 var(--fi-letters); letter-spacing: .16em }
+.fp-instrument .fi-plate small { font: 700 .69em/1.35 var(--fi-mono); letter-spacing: .11em }
+.fp-instrument .fi-switch {
+  width: min(48vw, 40em);
+  max-width: 100%;
+  padding: 3px;
+  gap: 4px;
+  background: #101b15;
+  border: 1px solid #17201d;
+  border-radius: 4px;
+  box-shadow: 0 1px #d2dfc733, inset 0 2px 1px #0009;
+}
+.fp-instrument .fi-switch button {
+  flex: 1 1 33%;
+  gap: .55em;
+  min-height: 2.65em;
+  padding: .55em .35em;
+  font-weight: 600;
+}
+.fp-instrument .fi-switch small {
+  color: #c7d3c6;
+  font: .82em/1 var(--fi-mono);
+}
+.fp-instrument .fi-switch button::before {
+  content: "";
+  width: .48em;
+  height: .48em;
+  flex: none;
+  border-radius: 50%;
+  background: #0d1a14;
+  box-shadow: inset 0 1px 1px #0d110d, 0 1px #e8e4c23d;
+}
+.fp-instrument .fi-switch button[aria-pressed="true"]::before {
+  background: var(--fi-green);
+  box-shadow: 0 0 .65em #79efb899;
+}
+.fp-instrument .fi-return { flex: none; min-width: 7em; color: #ffe3c6 }
+.fp-instrument .fi-body {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) var(--fi-side);
+  gap: var(--fi-gap);
+}
+.fp-instrument .fi-tube {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: clamp(4px,.84vmin,10px) solid #101b17;
+  border-radius: clamp(9px,2.3vmin,28px);
+  box-shadow: 0 1px #bcd2b457, 0 -1px 1px #020707, 0 0 0 2px #1a2822;
+  overflow: hidden;
+  background: #06120f;
+}
+.fp-instrument .fi-tube::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #070e091e 3px 4px);
+  box-shadow: inset 0 0 2.6vmin #000b, inset 0 .3vmin .7vmin #000b;
+}
+.fp-instrument .fi-tube canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  margin: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+.fp-instrument .fi-tube canvas:focus-visible { outline: 1px solid #98f0c57d; outline-offset: -5px }
+.fp-instrument .fi-etch,
+.fp-instrument .fi-legend,
+.fp-instrument .fi-zoom {
+  position: absolute;
+  z-index: 1;
+  left: var(--fi-pad);
+  pointer-events: none;
+  text-shadow: 0 1px 3px #04100d, 0 0 6px #04100d;
+  font: 500 .86em/1.55 var(--fi-letters);
+}
+.fp-instrument .fi-etch {
+  top: var(--fi-pad);
+  max-width: 44%;
+  padding-left: .72em;
+  color: #acdec7;
+  border-left: 2px solid #73ac8a;
+}
+.fp-instrument .fi-etch b,
+.fp-instrument .fi-etch span { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.fp-instrument .fi-etch b { font-size: 1.1em; letter-spacing: .1em; color: var(--fi-green) }
+.fp-instrument .fi-legend {
+  bottom: var(--fi-pad);
+  max-width: calc(100% - 11em);
+  color: #c1e1d1;
+  font-size: .84em;
+}
+.fp-instrument .fi-zoom {
+  pointer-events: auto;
+  left: auto;
+  right: var(--fi-pad);
+  bottom: var(--fi-pad);
+  gap: 2px;
+}
+.fp-instrument .fi-zoom button {
+  color: var(--fi-green);
+  background: #0d201bdb;
+  min-width: 2em;
+  min-height: 2em;
+  padding: .3em;
+  border-color: #71877468;
+  font: 500 1.08em/1 var(--fi-mono);
+  box-shadow: 0 1px 1px #0308067a;
+}
+.fp-instrument .fi-zoom [data-do="fit"] { min-width: 4em }
+.fp-instrument .fi-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    repeating-linear-gradient(173deg, #ffffff02 0 1px, transparent 1px 4px),
+    linear-gradient(to right, #17241f, #1d2924 26%, #1c2822);
+  border: 1px solid #101a14;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 4px #0007, 0 1px #9ba98b52;
+}
+.fp-instrument .fi-tabs { gap: 3px; flex: none; padding: .48em .55em }
+.fp-instrument .fi-tabs button {
+  flex: 1;
+  padding: .55em .2em;
+  font-weight: 600;
+  letter-spacing: .15em;
+}
+.fp-instrument .fi-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: .25em .85em 1.1em;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #829682 #1e2d26;
+}
+.fp-instrument .fi-panel h3,
+.fp-instrument .fi-panel p { margin: .7em 0; line-height: 1.65 }
+.fp-instrument .fi-panel h3 {
+  padding-bottom: .2em;
+  border-bottom: 1px solid #b9c5ad47;
+  font: 650 1em/1.6 var(--fi-letters);
+  letter-spacing: .16em;
+}
+.fp-instrument .fi-panel p {
+  color: var(--fi-faded);
+  font-size: .94em;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.fp-instrument .fi-meter {
+  display: grid;
+  gap: .15em;
+  padding: .48em .72em;
+  border-radius: 3px;
+  border: 1px solid #080f0b;
+  background: radial-gradient(ellipse at 64% 40%, #17392f, #091b16 85%);
+  box-shadow: inset 0 2px 6px #030706ed, 0 1px #89977f78;
+}
+.fp-instrument :is(.fi-meter, .fi-lines, .fi-coords) > div,
+.fp-instrument .fi-gauge,
+.fp-instrument .fi-limits {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .1em .35em;
+}
+.fp-instrument .fi-meter > div {
+  min-height: 2.45em;
+  line-height: 1.4;
+  color: #bcdfd0;
+}
+.fp-instrument .fi-meter > div + div { border-top: 1px solid #6dc59e35; padding-top: .17em }
+.fp-instrument .fi-meter output {
+  color: var(--fi-green);
+  font: 500 1.5em/1.55 var(--fi-mono);
+  letter-spacing: .03em;
+  margin-left: auto;
+  text-shadow: 0 0 .34em #61e5aa7b;
+}
+.fp-instrument .fi-meter > div + div output { color: var(--fi-amber); font-size: 1.29em; text-shadow: 0 0 .34em #ffa61f4a }
+.fp-instrument .fi-lines { margin: .7em 0 }
+.fp-instrument .fi-lines > div {
+  padding: .27em .1em;
+  font-size: .93em;
+  border-bottom: 1px dotted #9aa99969;
+  color: var(--fi-faded);
+}
+.fp-instrument .fi-lines b {
+  font: 500 1.06em/1.45 var(--fi-mono);
+  margin-left: auto;
+  color: var(--fi-ivory);
+}
+.fp-instrument .fi-slider {
+  margin: 1.05em 0 .65em;
+  font-size: .96em;
+}
+.fp-instrument .fi-slider output {
+  font: 600 1.08em/1.2 var(--fi-mono);
+  color: var(--fi-amber);
+  margin-left: auto;
+}
+.fp-instrument :is(.fi-slider, .fi-echo) input[type=range] {
+  display: block;
+  width: 100%;
+  height: 1.85em;
+  min-height: 0;
+  margin: .22em 0 .05em;
+  padding: .22em 0 0;
+  background: repeating-linear-gradient(90deg, #818e7f 0 1px, transparent 1px 5%) top left / 100% .34em no-repeat;
+  accent-color: #d5b372;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  border: 0;
+}
+.fp-instrument .fi-limits { color: var(--fi-faded); font: .85em/1.4 var(--fi-mono) }
+.fp-instrument .fi-samples { gap: 3px; margin: .65em 0 }
+.fp-instrument .fi-samples button { flex: 1; padding: .42em .25em }
+.fp-instrument .fi-echo {
+  padding-bottom: .52em;
+  margin: 0 0 .7em;
+  border-bottom: 1px solid #0f1510;
+  box-shadow: 0 1px #e1e5c72b;
+}
+.fp-instrument .fi-echo .fi-gauge { align-items: center; color: var(--fi-amber) }
+.fp-instrument .fi-echo .fi-gauge h3 { margin: .45em 0 }
+.fp-instrument .fi-echo [data-do="echo-show"] { padding: .23em .7em; min-height: 2em; font-size: .91em }
+.fp-instrument .fi-echo [data-do="echo-origin"] {
+  margin-block: .4em;
+  width: 100%;
+  padding: .38em .48em;
+  gap: 0 .55em;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.fp-instrument .fi-echo [data-fi="echo-pos"] {
+  font: .98em/1.45 var(--fi-mono);
+  margin-left: auto;
+  color: var(--fi-green);
+}
+.fp-instrument .fi-echo-switch {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) 2em;
+  gap: .5em;
+  align-items: center;
+  margin-block: .55em;
+}
+.fp-instrument .fi-echo-switch button { font: 1.3em/1 var(--fi-mono); min-height: 1.6em; padding: .12em }
+.fp-instrument .fi-echo .fi-lines { margin-block: .28em }
+.fp-instrument .fi-echo p { color: var(--fi-faded); font-size: .9em }
+.fp-instrument .fi-verdict { display: block; margin: .65em 0 0; color: var(--fi-amber); font-weight: 600 }
+.fp-instrument .fi-link {
+  position: relative;
+  margin-top: 1.05em;
+  padding-top: .85em;
+  border-top: 1px solid #0f1510;
+  box-shadow: inset 0 1px #e1e5c72b;
+}
+.fp-instrument .fi-targets { gap: .23em; margin-bottom: .7em }
+.fp-instrument .fi-targets button {
+  flex: none;
+  min-width: 2.15em;
+  min-height: 2.05em;
+  padding: .35em;
+  font-family: var(--fi-mono);
+}
+.fp-instrument .fi-targets b {
+  margin-left: auto;
+  margin-right: .32em;
+  color: var(--fi-faded);
+  font-size: .91em;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+.fp-instrument .fi-targets [data-do="manual"] {
+  font-family: var(--fi-letters);
+  min-width: 3.2em;
+}
+.fp-instrument .fi-manual {
+  display: flex;
+  align-items: end;
+  gap: .4em;
+  color: var(--fi-amber);
+  font-size: .96em;
+  margin: 0 0 .58em;
+}
+.fp-instrument .fi-manual label { flex: 1; min-width: 0 }
+.fp-instrument .fi-manual input {
+  display: block;
+  width: 100%;
+  color: var(--fi-green);
+  caret-color: var(--fi-green);
+  font: 500 1em/1.5 var(--fi-mono);
+  padding: .4em .45em;
+  margin-top: .28em;
+  background: #091b16;
+  border: 1px solid #819986;
+  border-radius: 2px;
+  user-select: text;
+}
+.fp-instrument .fi-manual input[aria-invalid=true] { border-color: #ff937c; color: #ffcfad }
+.fp-instrument .fi-manual button { flex: none; min-height: 2.5em; padding-inline: .6em }
+.fp-instrument .fi-coords {
+  background:
+    repeating-linear-gradient(170deg, #55381910 0 1px, transparent 1px 5px),
+    linear-gradient(108deg, #c1b38d, #d8ccab 35%, #caba95);
+  border: 1px solid #1b2117;
+  border-radius: 1px;
+  color: #233628;
+  font: 600 .95em/1.65 var(--fi-mono);
+  padding: .34em .7em;
+  box-shadow: inset 0 1px 1px #eadcb55b, 0 2px 2px #0005;
+  user-select: text;
+}
+.fp-instrument .fi-coords > div + div { border-top: 1px solid #61574047 }
+.fp-instrument .fi-coords abbr { text-decoration: none; color: #5d2615 }
+.fp-instrument .fi-coords span {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-left: auto;
+  text-align: right;
+}
+.fp-instrument .fi-list {
+  display: grid;
+  gap: 4px;
+  color: var(--fi-faded);
+  font-size: .95em;
+}
+.fp-instrument .fi-list button {
+  justify-content: flex-start;
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fp-instrument .fi-foot {
+  min-height: 2.65em;
+  gap: var(--fi-pad);
+}
+.fp-instrument .fi-bank { flex: none; gap: .38em }
+.fp-instrument .fi-bank button { min-height: 2.7em }
+.fp-instrument .fi-bank [data-do="clear"] { color: #f3c2a5 }
+.fp-instrument .fi-bank [data-do="clear"]:disabled { color: #bdafa5 }
+.fp-instrument .fi-status {
+  color: var(--fi-ivory);
+  font-size: .94em;
+  line-height: 1.5;
+  padding-left: var(--fi-gap);
+  border-left: 2px solid #d6b67d;
+}
+.fp-instrument .fi-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fp-instrument.fi-contrast {
+  --fi-ivory: #fff;
+  --fi-faded: #fff;
+  --fi-amber: #ffed84;
+  --fi-green: #b5ffe2;
+}
+.fp-instrument.fi-contrast .fi-coords { background: #f5e8c3; color: #0b1512 }
+.fp-instrument.fi-contrast .fi-tube::after { display: none }
+.fp-instrument.fi-contrast :is(.fi-legend,.fi-etch,.fi-meter > div) { color: #fff }
+.fp-instrument.fi-contrast button:enabled { border-color: #9cb7a2 }
+.fp-instrument.fi-contrast button[aria-pressed="true"] {
+  border-color: var(--fi-amber);
+  box-shadow: inset 0 -3px 0 var(--fi-amber);
+}
+.fp-instrument.fi-contrast button:disabled { filter: none; color: #b4bdad }
+.fp-instrument.fi-contrast :is(button, input, canvas, .fi-scroll):focus-visible {
+  outline: 2px solid var(--fi-amber);
+  outline-offset: -3px;
+}
+.fp-instrument.fi-contrast .fi-tube canvas:focus-visible { outline-offset: -5px }
+.fp-instrument.fi-contrast :is(.fi-legend,.fi-etch) { background: #06120fcf }
+.fp-instrument.fi-contrast .fi-scroll { scrollbar-color: #b5ffe2 #1e2d26 }
+.fp-instrument.fi-contrast input[type=range] { accent-color: var(--fi-amber) }
+.fp-instrument.fi-quiet button { transition: none }
+@media (prefers-reduced-motion: reduce) {
+  .fp-instrument button { transition: none }
+}
+@media (max-width: 1050px), (max-height: 650px) {
+  .fp-instrument {
+    --fi-type: 13px;
+    --fi-gap: 7px;
+    --fi-pad: 9px;
+    --fi-headroom: 52px;
+    --fi-side: clamp(248px, 29vw, 305px);
+  }
+  .fp-instrument .fi-scroll { padding: .1em .65em .7em }
+  .fp-instrument .fi-meter { padding: .3em .56em }
+  .fp-instrument .fi-meter > div { min-height: 2.25em }
+  .fp-instrument .fi-lines > div { padding-block: .18em }
+  .fp-instrument .fi-panel p { line-height: 1.52; margin: .55em 0 }
+  .fp-instrument .fi-slider,
+  .fp-instrument .fi-link { margin-top: .62em }
+  .fp-instrument .fi-link { padding-top: .6em }
+  .fp-instrument .fi-bank button { padding-inline: .7em }
+  .fp-instrument .fi-switch { font-size: .91em }
+  .fp-instrument .fi-plate { font-size: .92em }
+  .fp-instrument .fi-return { min-width: 5em }
+  .fp-instrument .fi-head-tools { gap: .28em }
+  .fp-instrument .fi-live { min-width: 4.7em; padding-inline: .45em }
+}
+@media (max-width: 800px), (max-height: 480px) {
+  .fp-instrument {
+    --fi-type: 12px;
+    --fi-pad: 6px;
+    --fi-gap: 5px;
+    --fi-side: clamp(217px, 34vw, 256px);
+    --fi-headroom: 41px;
+  }
+  .fp-instrument .fi-plate { gap: .3em; padding-inline: 1.4em; font-size: .84em }
+  .fp-instrument .fi-plate svg { height: 1.85em; width: 1.85em }
+  .fp-instrument .fi-plate small,
+  .fp-instrument .fi-switch small,
+  .fp-instrument .fi-return kbd { display: none !important }
+  .fp-instrument .fi-plate b { letter-spacing: .07em }
+  .fp-instrument .fi-switch { width: 57%; padding: 1px; gap: 2px }
+  .fp-instrument .fi-switch button { min-height: 2.2em; gap: .25em; padding: .48em .2em }
+  .fp-instrument .fi-return { min-width: 3.6em; min-height: 2.1em; padding: .4em }
+  .fp-instrument .fi-live { min-width: 4.3em; min-height: 2.1em; padding: .32em; gap: .2em }
+  .fp-instrument .fi-panel button { min-height: 2.1em; padding-block: .36em }
+  .fp-instrument .fi-tabs { padding: .34em .45em }
+  .fp-instrument .fi-scroll { padding-inline: .57em }
+  .fp-instrument .fi-meter > div { min-height: 1.85em }
+  .fp-instrument .fi-meter output { font-size: 1.25em; line-height: 1.4 }
+  .fp-instrument .fi-meter > div + div output { font-size: 1.1em }
+  .fp-instrument .fi-lines { margin-block: .4em }
+  .fp-instrument .fi-targets {
+    display: grid;
+    grid-template-columns: repeat(3,2.12em) minmax(3.2em,1fr);
+    column-gap: .19em;
+    margin-bottom: .36em;
+  }
+  .fp-instrument .fi-targets button { grid-row: 1 }
+  .fp-instrument .fi-targets b {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: .22em 0 0;
+    text-align: left;
+  }
+  .fp-instrument .fi-etch { font-size: .88em; top: 9px; left: 10px }
+  .fp-instrument .fi-legend { font-size: .8em; max-width: 46%; bottom: 7px; left: 10px }
+  .fp-instrument .fi-bank button { min-height: 2.25em; padding: .4em .62em }
+  .fp-instrument .fi-bank { gap: .2em }
+  .fp-instrument .fi-foot { min-height: 2.45em }
+  .fp-instrument .fi-status { font-size: .88em }
+}
+@media (max-width: 615px) and (min-height: 481px), (max-aspect-ratio: 4/5) {
+  .fp-instrument {
+    --fi-type: 13px;
+    --fi-headroom: auto;
+    --fi-gap: 7px;
+    --fi-pad: 8px;
+  }
+  .fp-instrument .fi-head { display: grid; grid-template-columns: 1fr auto; gap: 6px }
+  .fp-instrument .fi-plate { justify-self: start; padding-block: .5em }
+  .fp-instrument .fi-head-tools { grid-row: 1; grid-column: 2 }
+  .fp-instrument .fi-switch { grid-column: 1 / -1; grid-row: 2; width: 100%; font-size: 1em }
+  .fp-instrument .fi-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr) }
+  .fp-instrument .fi-foot { flex-direction: column-reverse; gap: .4em }
+  .fp-instrument .fi-bank { width: 100%; gap: .28em; justify-content: center }
+  .fp-instrument .fi-bank button { flex: 1 1 auto; padding-inline: .24em }
+  .fp-instrument .fi-status { width: 100%; font-size: .91em }
+  .fp-instrument .fi-tube { border-width: 4px }
+  .fp-instrument .fi-etch { max-width: 47%; font-size: .79em }
+  .fp-instrument .fi-legend { font-size: .76em; max-width: 59% }
+}
+@media (max-width: 700px) {
+  .fp-instrument .fi-plate svg { display: none }
+  .fp-instrument .fi-switch button { font-size: .94em; gap: .2em }
+  .fp-instrument .fi-switch button::before { width: .4em; height: .4em }
+}

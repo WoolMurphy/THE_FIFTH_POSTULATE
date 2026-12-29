@@ -1,0 +1,179 @@
+{
+  "version": "Edg/159",
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "rounds": 10,
+  "errors": [],
+  "samples": [
+    {
+      "round": 0,
+      "heap": {
+        "usedSize": 4423412,
+        "totalSize": 6029312,
+        "embedderHeapUsedSize": 1746456,
+        "backingStorageSize": 1746388
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 292,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 109,
+        "hud": 34,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    },
+    {
+      "round": 1,
+      "heap": {
+        "usedSize": 4738708,
+        "totalSize": 5767168,
+        "embedderHeapUsedSize": 1802776,
+        "backingStorageSize": 1759275
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 292,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 109,
+        "hud": 34,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    },
+    {
+      "round": 2,
+      "heap": {
+        "usedSize": 4978192,
+        "totalSize": 6291456,
+        "embedderHeapUsedSize": 1921408,
+        "backingStorageSize": 1759326
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 291,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 109,
+        "hud": 34,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    },
+    {
+      "round": 4,
+      "heap": {
+        "usedSize": 5021076,
+        "totalSize": 6291456,
+        "embedderHeapUsedSize": 1912680,
+        "backingStorageSize": 1759326
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 283,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 105,
+        "hud": 30,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    },
+    {
+      "round": 6,
+      "heap": {
+        "usedSize": 5097448,
+        "totalSize": 6291456,
+        "embedderHeapUsedSize": 2044184,
+        "backingStorageSize": 1759326
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 291,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 109,
+        "hud": 34,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    },
+    {
+      "round": 8,
+      "heap": {
+        "usedSize": 5184372,
+        "totalSize": 6291456,
+        "embedderHeapUsedSize": 2114384,
+        "backingStorageSize": 1759326
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 283,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 105,
+        "hud": 30,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    },
+    {
+      "round": 10,
+      "heap": {
+        "usedSize": 5287992,
+        "totalSize": 6553600,
+        "embedderHeapUsedSize": 2191552,
+        "backingStorageSize": 1759331
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 283,
+        "jsEventListeners": 31
+      },
+      "visible": {
+        "all": 105,
+        "hud": 30,
+        "title": 28,
+        "canvas": 2,
+        "slots": 7
+      }
+    }
+  ],
+  "loss": {
+    "reason": "WebGL2 上下文丢失",
+    "scene": "r0",
+    "focus": "front",
+    "after": "canvas",
+    "beforeActions": 1,
+    "afterActions": 2,
+    "preserved": [
+      "world",
+      "player",
+      "pins",
+      "flashlight"
+    ],
+    "afterTitle": "FP.renderer"
+  },
+  "changes": {
+    "sinceRound": 2,
+    "usedBytes": 309800,
+    "backingStorage": 5,
+    "listeners": 0,
+    "nodes": -8
+  },
+  "passed": true
+}

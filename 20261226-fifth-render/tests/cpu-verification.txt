@@ -1,0 +1,96 @@
+Node v24.19.0 · win32 x64
+
+# node tools/build.mjs --check
+renderer.js · 241292 bytes
+
+# node tools/portable.mjs --check
+THE_FIFTH_POSTULATE.html · 356226 bytes
+
+# node tests/core.mjs
+Public API, transport, independent comparisons and demo scenes passed. {"count":1500,"hits":1050,"worst":{"pinhole":5.551115123125783e-16,"pixel":8.526512829121202e-13,"distance":7.549516567451064e-15,"wall":3.9968028886505635e-15,"normal":6.8833827526759706e-15,"reversal":8.881784197001252e-16,"position":2.953028793427219e-15,"motion":1.0657288453325235e-15,"pentagon":2.6645352591003757e-15,"reflection":5.329070518200751e-15,"holonomy":4.6523414202402365e-15,"light":2.220446049250313e-16,"example":2.7087420495508496e-7,"long":3.552713678800501e-15,"airlock":2.220446049250313e-16,"beam":3.8191672047105385e-14},"demos":[["atrium",[1609,1609,1611]],["laboratory",[291,293,300]],["library",[18,18,18]],["optics",[414,560,812]],["well",[1209,1209,1209]],["pentagon",[134,134,134]],["parallel",[622,1241,1797]]]}
+
+# node tests/oracle-selftest.mjs
+Oracle PASS | closed forms, angular edge cases, curvature and precision
+{"seed":1595895846,"count":1000,"hits":700,"misses":300,"maxAbsComponentError":{"main":1.915134717478395e-14,"halfPlane":6.203371150093062e-15,"isometry":1.5221157667610896e-13,"farSeries":7.104006272129482e-11},"finiteDifferenceError":{"wavefrontArea":5.222404730886865e-10,"firstHitGradient":1.2696288465008365e-9}}
+
+# node tests/adversarial.mjs
+Adversarial CPU geometry PASS {"seed":539365926,"total":9000,"visible":1798,"maxima":{"ordinary":4.884981308350689e-15,"split":2.353672812205332e-14,"cylinder":3.5990321833878625e-11,"projection":2.41140440948584e-13,"shadow":5.112577028398846e-14,"hull":0}}
+
+# node tests/curved-oracle.mjs
+Curved CPU oracle PASS {"seed":1953460853,"counts":{"cylinders":352,"misses":162,"entry":114,"exit":41,"caps":29,"rim":3,"tangent":6,"grazing":4,"rings":180,"ringGaps":62,"slabs":348,"notches":110},"errors":{"ordinary":{"depth":1.5565326805244695e-13,"z":4.440892098500626e-15,"position":1.5613784595986248e-13,"normal":2.866131642454979e-13,"arc":1.4529908297200866e-13,"heightUV":4.440892098500626e-15},"tangent":{"depth":1.6319430695688197e-8,"z":0,"position":1.6319430805874333e-8,"normal":3.942476689893899e-8,"arc":1.541895399717944e-8,"heightUV":0},"grazing":{"depth":1.7360335391458648e-11,"z":0,"position":2.6760429936909784e-11,"normal":6.362085463630731e-11,"arc":1.4473628222298536e-11,"heightUV":0},"rings":{"depth":1.9539925233402755e-14,"z":4.218847493575595e-15,"position":1.8773548806389354e-14,"u":3.6415315207705135e-14,"v":4.218847493575595e-15},"slabs":{"depth":8.881784197001252e-16,"z":6.938893903907228e-16,"position":2.6815547603291205e-15}}}
+
+# node tests/lattice-oracle.mjs
+Periodic lattice vs expanded panels and oracle PASS {"seed":1818326132,"cases":144,"outsideRoot":66,"misses":62,"afterDoor":21,"afterTwoDoors":8,"maxErrors":{"reference":9.920952948050399e-13,"panels":3.5808468799770903e-12,"lattice":3.0542235407438056e-13}}
+
+# node tests/archive-oracle.mjs
+Archive chart oracle PASS {"seed":1634886504,"exactChecks":636,"changes":5440,"shortSteps":2214,"returns":281,"returnSteps":2589,"maxTimeBits":2539,"maxErrors":{"entryPoint":0,"entryHeading":0,"rebaseDisk":2.1747281107186375e-13,"rebaseYaw":4.048983370807946e-13,"gateFixed":7.065416064076989e-16,"gateHalfTurn":6.432490598706546e-16,"centerDistance":2.2737367544323206e-13,"mapDisk":5.211030785159715e-15,"heading":7.771561172376096e-15,"fixedVertex":6.77599954797753e-16,"loopClosure":2.111920257415803e-13,"parallelTransport":4.098943406916078e-13,"holonomy":3.22163836991316e-13,"gateMidpoint":2.482534153247273e-16},"uniqueInThreeLayers":181}
+
+# node tests/air-oracle.mjs
+PASS · H² × R single-scattering CPU experiment. No GPU or renderer tested.
+Geometry and quadrature agreement {"samples":3293,"phaseDifferences":2902,"maxima":{"clipLoss":6.661338147750939e-16,"r":1.7763568394002505e-15,"s":2.6645352591003757e-15,"lowerExcess":1.4210854715202004e-14,"boundEquality":1.4210854715202004e-14,"cosineOvershoot":4.440892098500626e-16,"mu":1.0109773720854469e-11,"integrandScaled":9.456558482917776e-12,"muPlusDerivative":1.5665402308684406e-10,"referenceScaled":4.7532701383238265e-14,"referenceRelative":7.630542063923757e-13,"verticalExact":7.771561172376096e-16}}
+Study cases 75 seed 1095324209 relative errors on reference > 1e-12
+ n  scheme     mean taps    median      p95       max        L1       worst
+ 4 blendGL       4.000    1.286%    6.592%    7.645%    0.642% seed-1
+ 4 continuous    3.933    5.287%   13.887%   21.878%    1.277% seed-62
+ 4 split         4.000    4.266%    9.920%   18.655%    1.033% seed-62
+ 4 angular       4.000    4.283%    9.915%   17.404%    1.040% seed-15
+ 4 uniform       4.000   14.836%   99.065%  184.266%   84.375% seed-4
+ 8 blendGL       8.000    0.074%    0.811%    1.178%    0.253% near-vertical
+ 8 continuous    7.933    2.141%    6.542%    8.051%    0.699% seed-15
+ 8 split         8.000    1.713%    5.878%    7.161%    0.628% seed-41
+ 8 angular       8.000    1.713%    5.849%    6.631%    0.628% seed-41
+ 8 uniform       8.000    1.920%   82.137%   98.908%   80.604% axis-small-core
+12 blendGL      12.000    0.006%    0.401%    0.779%    0.196% near-vertical
+12 continuous   11.933    0.979%    3.656%    5.124%    0.488% seed-1
+12 split        12.000    0.846%    3.372%    4.599%    0.461% seed-1
+12 angular      12.000    0.841%    3.355%    4.709%    0.463% seed-1
+12 uniform      12.000    0.408%   72.577%   98.281%   78.511% axis-small-core
+16 blendGL      16.000    0.001%    0.255%    0.384%    0.161% near-vertical
+16 continuous   15.933    0.530%    2.693%    3.686%    0.382% seed-1
+16 split        16.000    0.448%    2.306%    3.454%    0.371% seed-1
+16 angular      16.000    0.455%    2.490%    3.393%    0.375% seed-1
+16 uniform      16.000    0.150%   63.516%   97.653%   76.382% axis-small-core
+Selected cases · reference · blendGL/continuous/split/angular/uniform relative errors at 4, 8, 12, 16
+axis-small-core 1.300224e+1 0.108%/0.111%/0.110%/0.110%/99.534% 0.100%/0.106%/0.106%/0.106%/98.908% 0.094%/0.104%/0.103%/0.103%/98.281% 0.089%/0.102%/0.101%/0.101%/97.653%
+forward-lobe 7.212653e+0 89.776%/98.347%/97.161%/97.161%/24.830% 29.216%/91.977%/89.806%/89.806%/6.444% 21.512%/82.318%/79.577%/79.577%/2.449% 21.718%/70.911%/67.936%/67.936%/1.282%
+phase-jump 3.562927e-2 0.312%/0.301%/0.291%/93.485%/94.390% 0.057%/0.117%/0.111%/93.617%/93.687% 0.021%/0.064%/0.061%/93.657%/93.670% 0.026%/0.046%/0.044%/54.596%/93.676%
+near-eye-jump 1.818385e-2 2.671%/2.719%/2.583%/25.756%/37.561% 0.025%/0.638%/0.584%/27.095%/27.938% 0.088%/0.209%/0.187%/27.402%/27.524% 0.022%/0.084%/0.074%/16.055%/27.535%
+strong-extinction 1.228609e-3 2.008%/2.565%/2.308%/2.593%/14.221% 0.956%/1.865%/1.742%/2.029%/61.326% 0.281%/1.446%/1.354%/1.641%/63.470% 0.052%/1.131%/1.062%/1.349%/0.192%
+blend-one-sided 2.328375e-1 5.439%/5.587%/3.873%/3.873%/49.553% 1.385%/2.144%/1.882%/1.882%/13.231% 0.408%/1.330%/1.194%/1.194%/2.631% 0.024%/0.876%/0.793%/0.793%/7.795%
+half-weightless 2.914274e-1 6.853%/6.447%/5.359%/5.359%/35.500% 2.027%/3.065%/2.566%/2.566%/4.964% 0.202%/1.575%/1.360%/1.360%/2.901% 0.041%/0.913%/0.809%/0.809%/4.434%
+thin-sliver 7.742834e-12 100.000%/100.000%/100.000%/100.000%/100.000% 350.084%/100.000%/100.000%/100.000%/100.000% 100.000%/27.393%/100.000%/100.000%/100.000% 99.100%/40.373%/100.000%/100.000%/100.000%
+Allocation discontinuity at 8 taps, normalized by reference {"R":0.04439703610923542,"n":8,"relativeReferenceChange":3.270835104984826e-7,"relativeSplitChange":0.05835640301103378,"relativeContinuousChange":3.032114648764204e-7,"relativeBlendGLChange":3.270984798724351e-7}
+Bin-edge continuity probes {"probes":40,"maxChange":{"reference":5.090643020728811e-7,"continuous":5.574885529923669e-7,"blendGL":5.090669662413087e-7}}
+blendGL linear moment at B/core=.25 on [0,1], exact .5 [{"n":4,"mixedLinear":0.5015897039342083},{"n":8,"mixedLinear":0.50024488267573},{"n":12,"mixedLinear":0.5000788179822319},{"n":16,"mixedLinear":0.5000347548196488}]
+L1 = sum of absolute errors / sum of reference values. Bright near-axis cases dominate.
+Agreement of the two direct rules checks convergence. These are empirical errors.
+
+# node tests/air-holdout.mjs
+Air quadrature holdout PASS {"seed":822258503,"count":192,"momentError":2.9802322387695312e-8,"largestDisagreement":2.1944208513273893e-8,"results":[{"n":4,"median":0.017292519727357944,"p95":0.05393936548384854,"max":0.08208418782413644,"L1":0.025416743117912654},{"n":8,"median":0.0014035438818727547,"p95":0.009073461256812024,"max":0.012638101024754766,"L1":0.0027201526754562465},{"n":12,"median":0.00025105460008299004,"p95":0.0019463620596417942,"max":0.0035469854115303423,"L1":0.0005662007066589933},{"n":16,"median":0.0000783985601601482,"p95":0.0005425455618932823,"max":0.0008409748425373154,"L1":0.00013319437521092648}]}
+
+# node tests/holonomy.mjs
+Holonomy PASS {"segments":1500,"polygons":175,"stationSamples":1005,"pointerRays":615,"maxAngleError":7.105427357601002e-15,"maxAreaError":6.113092061909693e-14,"maxCameraTurnError":3.9968028886505635e-14,"maxStationError":4.440892098500626e-16,"nonlinear":0.0015197913867264212,"final":[[-0.25,-1.570796326794898],[-0.5,-1.570796326794898],[-1,-1.570796326794898],[-1.5,-1.570796326794898],[-2.25,-1.570796326794898]]}
+
+# node tests/differential-oracle.mjs
+PASS · Independent CPU differentials on smooth surface interiors. GPU untested.
+Finite differences and area checks {"seed":1145652806,"planes":137,"tiles":130,"tileHops":7,"sectorsSkipped":2,"polarSkipped":0,"walls":141,"cylinderFront":141,"cylinderBack":141,"pupils":153,"returning":14,"axesClamped":9,"largestUnfilteredWidth":0.49021247377313487,"errors":{"defocusPixelsScaled":2.570829105152953e-10,"inFocus":0,"majorAfterLimit":0,"spiralExcess":0,"planeCoordinates":6.815505787737757e-15,"scalarShortcut":3.706444130796536e-11,"planeDerivative":3.3699089300015204e-12,"width":6.034601152116181e-10,"planeAreaRelative":1.794626669493482e-10,"tileCoordinates":5.756649803080974e-12,"tileEdge":7.926992395823618e-13,"tileDerivative":1.944703306153489e-9,"tileAreaRelative":1.1107964992262964e-8,"wallDerivative":5.038954080475062e-12,"wallAreaRelative":1.0848399956131516e-10,"wallTangent":6.894341957538586e-16,"cylinderDerivative":7.038124846467784e-11,"cylinderAreaRelative":5.323659291178728e-10,"cylinderTangent":3.1264164235997256e-15,"floatReturnRelative":7.082798925139855e-8,"asinhShortcut":1.4901154088420299e-8,"ringDerivative":1.1102230246251565e-16,"sectorSymmetry":5.551115123125783e-17}}
+Off-axis blur limits in final pixels {"pixel":[1248,701],"matrix":[[-9.352601730139117,-8.045763994088317],[-8.339135790128976,2.531349684198069]],"limit":5.5,"separateMajor":6.816389220145701,"separateSpiral":6.672775680607808,"correctedMajor":5.5,"correctedSpiral":5.257265108663919}
+Numerical range and filtering examples {"returnAlongDatum":{"naive":0,"stable":548.316162109375,"expected":548.3161232732465},"nearRim":{"exactU":38.2276558289751,"cappedU":37.53450866846468},"radial":[{"rho":8,"radial":0.32418952618453867,"fermiV":0.005026344098331419,"clampedU":0.32418952618453867},{"rho":11,"radial":0.6084788029925188,"fermiV":0.00500809839538659,"clampedU":0.35}],"sectorVJump":0.470614835178797}
+
+# node tests/proxy-oracle.mjs
+proxy-oracle {"seed":3282563761,"modes":[4000,3992,2825],"faces":[2697,2707,2699,2714],"border":7233,"cone":5433,"polarFull":2441,"six":1012,"near":616,"far":870,"marginPx":[0.16000058501958833,0.13870894099222975]}
+
+# node tests/aperture.mjs
+Aperture PASS {"nodes":11,"transforms":64,"moments":960,"radialError":2.263486426623551e-7,"maxError":3.0857791821770064e-7,"centroid":[-2.6490953874969136e-8,-1.2391308007453361e-8]}
+
+# node tests/assets.mjs
+Assets PASS {"fragments":275,"rays":330,"posts":440,"maxMetricError":3.1086244689504383e-15}
+
+# node tests/line-oracle.mjs
+Infinite line PASS {"cases":3264,"hits":960,"through":96,"coincident":96,"critical":768,"near":1152,"reverse":576,"fieldChecks":1152,"stations":35,"maxDistance":1.687538997430238e-14,"maxAlong":1.199040866595169e-14,"maxFoot":1.021405182655144e-14,"maxGap":2.4333434139184318e-11,"maxAngle":2.3314683517128287e-15,"maxNear":3.297765616139259e-8}
+
+# node tests/handoff.mjs
+Handoff PASS {"vectors":21,"hits":20,"error":5.551115123125783e-16}
+
+# node tests/contract.mjs
+Contracts PASS {"heights":35,"farHits":20,"largestCoordinateError":2.220446049250313e-16,"maxNormalError":0,"maxUError":0,"localLinks":214,"scripts":30}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10191a">
+  <title>构件试装台 · 第五条公设</title>
+  <link rel="stylesheet" href="demo/bench.css">
+  <script src="renderer.js" defer></script>
+  <script src="demo/bench.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="back" href="index.html" title="返回第一人称观测点"><span>←</span> 第五条公设</a>
+    <span class="index">B &nbsp; / &nbsp; 图形工坊</span>
+    <div class="unit">H² × ℝ <span>·</span> 构件试装台</div>
+  </header>
+  <main>
+    <section class="viewer" aria-label="试装区">
+      <canvas id="bench" width="840" height="560" tabindex="0" aria-label="构件预览，拖动环视，滚轮调距，方向键调整角度"></canvas>
+      <div class="overlay">
+        <div class="specimen"><div id="partCode"></div><h1 id="title"></h1></div>
+        <div id="readout"></div>
+        <div class="hint">拖动环视　·　滚轮调距　·　双击复位</div>
+      </div>
+      <div class="orbit"><button id="front" type="button">正视</button><button id="reset" type="button">复位</button></div>
+      <div id="failure" hidden role="alert"></div>
+    </section>
+    <aside>
+      <h2>构件目录</h2>
+      <nav id="parts" aria-label="选择构件"></nav>
+      <p id="description"></p>
+      <fieldset>
+        <legend>标定与外观</legend>
+        <label>水平曲率 K
+          <select id="K"><option value="-0.25">−0.25</option><option value="-0.5">−0.50</option>
+            <option value="-1" selected>−1.00</option><option value="-1.5">−1.50</option><option value="-2.25">−2.25</option></select>
+        </label>
+        <label>材质<select id="surface"></select></label>
+        <label>预览方式<select id="mode"><option value="lit">材质灯光</option><option value="wireframe">几何线框</option>
+          <option value="normal">几何法线</option><option value="depth">测地光程</option><option value="uv">材质坐标</option></select></label>
+        <label class="slider"><span id="sizeName">尺寸</span><output id="sizeValue" for="size"></output><input id="size" type="range"></label>
+        <label class="slider" id="angleRow"><span id="valueName">读数</span><output id="angleValue" for="param"></output>
+          <input id="param" type="range" min="0" max="360" step="1" value="45"></label>
+      </fieldset>
+      <div class="exports">
+        <div class="line"><h2>场景片段</h2><span id="count"></span></div>
+        <textarea id="source" spellcheck="false" wrap="off" rows="7" readonly aria-label="JavaScript 构件调用"></textarea>
+        <div class="actions"><button id="copy" type="button">复制 JS</button><button id="save" class="mainAction" type="button">导出 JSON ↓</button></div>
+        <div id="feedback" role="status">只包含所选构件，预览布景不会导出。</div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

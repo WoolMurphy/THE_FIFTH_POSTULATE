@@ -1,0 +1,38 @@
+{
+  "readme": {
+    "id": "gate",
+    "distance": 0.893843729125795
+  },
+  "opening": [
+    [
+      "airlock",
+      0.6931471805599455,
+      1.45
+    ],
+    [
+      "back"
+    ]
+  ],
+  "air": 1,
+  "gpu": {
+    "id": "back",
+    "s": 1.243890643119812
+  },
+  "holonomy": -1.1102230246251565e-15,
+  "asset": [
+    "meter",
+    1.4,
+    5
+  ],
+  "parallel": [
+    "crossing",
+    5.064907135826168,
+    null
+  ],
+  "handoff": {
+    "cases": 21,
+    "maxDepth": 3.752855834981972e-7,
+    "maxPixel": 8.881784197001252e-16
+  },
+  "snippets": 10
+}

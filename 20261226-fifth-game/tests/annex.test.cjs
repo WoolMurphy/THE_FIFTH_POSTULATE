@@ -1,0 +1,116 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {field,view,execute,main,sides,record,annex}=require('./journey.cjs');
+const {root,memory}=require('./harness.cjs');
+const game=require('../game.cjs');
+const library=()=>game.createRuntime({vault:game.Storage.create({storage:memory()})}).library;
+const logPages=s=>s.campaign.journal(s.world);
+const printed=s=>s.description.inventory.filter(i=>i.id==='relay-slip');
+const drive=s=>s.scene.entities.filter(e=>e.drive!==undefined);
+const sync=(lib,s)=>{for(const e of s.drain())lib.record(s,e);};
+
+test('an actual pre-annex FP1 handoff preserves its 166 commands, including the outstanding second confirmation',()=>{
+  const text=fs.readFileSync(path.join(root,'tests/fixtures/previous-field.json'),'utf8');
+  const lib=library(),record=lib.importFile(text);
+  assert.equal(lib.latest(),null,'preflight is read-only');
+  const s=lib.resume(record);
+  assert.equal(s.world.actions.length,166);
+  assert.equal(s.scene.id,'r7');
+  assert.equal(s.target().entity.id,'desk');
+  assert.ok(!s.ending&&!s.pending);
+  assert.equal(view(s).printSlip,null);
+  assert.equal(logPages(s).some(p=>p.id==='relay'),false);
+  assert.equal(printed(s).length,0);
+  assert.equal(view(s).flags.taken.filter(Boolean).length,8);
+  assert.equal(view(s).flags.notes.filter(Boolean).length,8);
+  sync(lib,s);
+  const profile=lib.profile.projects.field;
+  assert.equal(profile.chapters.length,8);
+  assert.equal(profile.documents.find(d=>d.id==='needle-stub').text,view(s).needleStub);
+  assert.equal(profile.documents.some(d=>d.id==='relay-slip'),false);
+  s.interact();
+  assert.deepEqual(s.pending.choices.map(v=>v.id),['confirm','cancel']);
+  assert.equal(s.choose('confirm'),true);
+  assert.equal(s.ending.id,'witness');
+  sync(lib,s);
+  assert.deepEqual(lib.profile.projects.field.endings,['witness']);
+  assert.equal(lib.begin('field','r4').scene.id,'r4');
+});
+
+test('the annex has its own lights, direction stops, mechanical marks and records, independent of chapter five',()=>{
+  const s=field(),lib=library();
+  for(let i=0;i<4;i++)execute(s,[...main[i],['next']]);
+  execute(s,[...main[4],...sides[4],...record.slice(0,2)]);
+  assert.equal(s.scene.id,'a4');
+  assert.match(s.description.objective,/传印间/);
+  assert.equal(logPages(s).some(p=>p.id==='relay'),false);
+  execute(s,[annex[0]]);
+  assert.equal(s.scene.id,'relay');
+  assert.equal(s.chapterId,'r4');
+  assert.equal(drive(s).length,13);
+  assert.ok(s.scene.lights.length>=13);
+  assert.deepEqual(s.description.readings,view(s).instrument.lines);
+  assert.equal(logPages(s).at(-1).text,FP.world.story.relay.arrival);
+  const wires=()=>s.scene.marks.filter(m=>Number.isSafeInteger(m.belt)).sort((a,b)=>a.belt-b.belt);
+  assert.deepEqual(wires().map(m=>m.belt),Array.from({length:32},(_,i)=>i>>1));
+  const segments=wires();
+  for(let i=0;i<segments.length;i+=2)assert.deepEqual(segments[i].b,segments[i+1].a);
+  assert.ok(wires().every(m=>m.style==='wire'&&m.link===undefined));
+  for(let i=0;i<4;i++){
+    s.hint();
+    assert.ok(s.drain().some(e=>e.type==='notice'&&e.title.includes('传印间')));
+  }
+  assert.equal(s.description.hints.length,3);
+  execute(s,[annex[1]]);
+  const current=view(s);
+  assert.ok(current.done&&!current.annex.complete);
+  assert.deepEqual(wires().filter(m=>m.style==='chain').map(m=>m.belt),[...current.mechanism.sleeves].sort((a,b)=>a-b).flatMap(i=>[i,i]));
+  for(const e of drive(s)){
+    assert.equal(e.drive,current.instrument.readings.drive[e.id]);
+    assert.equal(e.detents,2);
+    assert.equal(e.adjustment,e.drive===1?1:0);
+  }
+  const partial=lib.save(s,'manual1');
+  assert.ok(partial.ok&&partial.persistent);
+  const copy=lib.resume(lib.importFile(partial.raw));
+  assert.deepEqual(drive(copy),drive(s));
+  assert.deepEqual(copy.scene.marks,s.scene.marks);
+  const events=[];
+  execute(copy,[...annex.slice(2,-1),['C','sheet']],(_,list)=>events.push(...list));
+  const docs=events.filter(e=>e.type==='document'&&e.id==='relay-slip');
+  assert.equal(docs.length,2,'print and reread');
+  assert.equal(printed(copy).length,1);
+  assert.equal(docs[0].text,view(copy).printSlip.text);
+  assert.equal(printed(copy)[0].text,docs[0].text);
+  assert.ok(logPages(copy).at(-1).text.includes(docs[0].text));
+  assert.ok(copy.reset());
+  assert.ok(!view(copy).annex.complete&&view(copy).done);
+  assert.deepEqual(printed(copy).map(v=>v.text),[docs[0].text]);
+  assert.ok(copy.undo());
+  assert.ok(view(copy).annex.complete);
+  execute(copy,[['return'],['return'],['next']]);
+  assert.equal(copy.scene.id,'r5');
+  const transferred=library();
+  const reopened=transferred.resume(transferred.importFile(lib.save(copy,'manual2').raw));
+  sync(transferred,reopened);
+  assert.equal(logPages(reopened).at(-2).id,'relay');
+  assert.equal(printed(reopened).length,1);
+  assert.equal(transferred.profile.projects.field.documents.filter(d=>d.id==='relay-slip').length,1);
+  assert.equal(printed(transferred.begin('field','r4')).length,0,'earlier chapter does not inherit a future document');
+  assert.equal(printed(transferred.begin('field','r5')).length,1);
+});
+
+test('a documented return needle supersedes the first half of its receipt and cannot be truncated by loading an earlier slot',()=>{
+  const s=field(),lib=library();
+  for(let i=0;i<2;i++)execute(s,[...main[i],['next']]);
+  const copies=[];
+  const collect=(_,ev)=>{for(const d of ev.filter(e=>e.type==='document'&&e.id==='needle-stub'))copies.push(d);};
+  execute(s,main[2],collect);
+  execute(s,sides[2],collect);
+  assert.equal(copies.length,2);
+  assert.ok(copies[1].text.length>copies[0].text.length);
+  for(const d of [copies[0],copies[1],copies[0]])lib.record(s,d);
+  assert.deepEqual(lib.profile.projects.field.documents.filter(d=>d.id==='needle-stub').map(d=>d.text),[copies[1].text]);
+});

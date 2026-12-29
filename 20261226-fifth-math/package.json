@@ -1,0 +1,19 @@
+{
+  "name": "fifth-postulate-geometry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Double-precision Poincare disk and H² × R geometry for The Fifth Postulate",
+  "main": "geometry.js",
+  "types": "geometry.d.ts",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tools/build.cjs --check && node --test tests/*.test.cjs",
+    "audit:math": "node --test tests/audit-*.test.cjs tests/*-audit.test.cjs",
+    "handbook": "node tools/handbook.cjs",
+    "check": "npm test && node tools/handbook.cjs --check",
+    "demo": "node tools/serve.cjs",
+    "contract": "node examples/contract.cjs",
+    "precision": "node tools/precision.cjs",
+    "bench": "node tools/bench.cjs"
+  }
+}

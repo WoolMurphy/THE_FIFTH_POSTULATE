@@ -1,0 +1,2067 @@
+{
+  "entry": "play.html",
+  "route": "all",
+  "file": true,
+  "short": false,
+  "software": false,
+  "width": 1280,
+  "height": 720,
+  "steps": [
+    {
+      "room": "r0",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 2.779,
+      "simulatedSeconds": 2.6777777777777683,
+      "nextRoom": "r0",
+      "ledger": 1
+    },
+    {
+      "room": "r0",
+      "id": "front",
+      "steps": [
+        "inc",
+        "inc"
+      ],
+      "wallSeconds": 3.73,
+      "simulatedSeconds": 3.52222222222221,
+      "nextRoom": "r0",
+      "ledger": 3
+    },
+    {
+      "room": "r0",
+      "id": "rear",
+      "steps": [
+        "dec",
+        "dec",
+        "dec"
+      ],
+      "wallSeconds": 1.564,
+      "simulatedSeconds": 1.3333333333333295,
+      "nextRoom": "r0",
+      "ledger": 6
+    },
+    {
+      "room": "r0",
+      "id": "target",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 2.132,
+      "simulatedSeconds": 1.9888888888888818,
+      "nextRoom": "r0",
+      "ledger": 7
+    },
+    {
+      "room": "r0",
+      "id": "knot",
+      "steps": [
+        "inc",
+        "inc",
+        "lock"
+      ],
+      "wallSeconds": 2.431,
+      "simulatedSeconds": 2.2111111111111033,
+      "nextRoom": "r0",
+      "ledger": 10
+    },
+    {
+      "room": "r0",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 3.832,
+      "simulatedSeconds": 3.677777777777772,
+      "nextRoom": "a0",
+      "ledger": 11
+    },
+    {
+      "room": "a0",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.362,
+      "simulatedSeconds": 1.2111111111113004,
+      "nextRoom": "a0",
+      "ledger": 12
+    },
+    {
+      "room": "a0",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.203,
+      "simulatedSeconds": 2.044444444444764,
+      "nextRoom": "r0",
+      "ledger": 13
+    },
+    {
+      "room": "r0",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 3.359,
+      "simulatedSeconds": 3.1888888888893874,
+      "nextRoom": "r1",
+      "ledger": 14
+    },
+    {
+      "room": "r1",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 1.834,
+      "simulatedSeconds": 1.6555555555558144,
+      "nextRoom": "r1",
+      "ledger": 15
+    },
+    {
+      "room": "r1",
+      "id": "gauge",
+      "steps": [
+        "inc"
+      ],
+      "wallSeconds": 1.598,
+      "simulatedSeconds": 1.388888888889106,
+      "nextRoom": "r1",
+      "ledger": 16
+    },
+    {
+      "room": "r1",
+      "id": "v0",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.23,
+      "simulatedSeconds": 2.0666666666669897,
+      "nextRoom": "r1",
+      "ledger": 17
+    },
+    {
+      "room": "r1",
+      "id": "v1",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.202,
+      "simulatedSeconds": 3.055555555556033,
+      "nextRoom": "r1",
+      "ledger": 18
+    },
+    {
+      "room": "r1",
+      "id": "v2",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.329,
+      "simulatedSeconds": 3.1555555555560453,
+      "nextRoom": "r1",
+      "ledger": 19
+    },
+    {
+      "room": "r1",
+      "id": "v3",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.63,
+      "simulatedSeconds": 2.488888888889278,
+      "nextRoom": "r1",
+      "ledger": 20
+    },
+    {
+      "room": "r1",
+      "id": "v4",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.632,
+      "simulatedSeconds": 2.4666666666670523,
+      "nextRoom": "r1",
+      "ledger": 21
+    },
+    {
+      "room": "r1",
+      "id": "v0",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.599,
+      "simulatedSeconds": 2.422222222222601,
+      "nextRoom": "r1",
+      "ledger": 22
+    },
+    {
+      "room": "r1",
+      "id": "gauge",
+      "steps": [
+        "star"
+      ],
+      "wallSeconds": 2,
+      "simulatedSeconds": 1.8888888888891842,
+      "nextRoom": "r1",
+      "ledger": 23
+    },
+    {
+      "room": "r1",
+      "id": "v0",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 2.235,
+      "simulatedSeconds": 2.0777777777781026,
+      "nextRoom": "r1",
+      "ledger": 24
+    },
+    {
+      "room": "r1",
+      "id": "v2",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.661,
+      "simulatedSeconds": 3.51111111111166,
+      "nextRoom": "r1",
+      "ledger": 25
+    },
+    {
+      "room": "r1",
+      "id": "v4",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.63,
+      "simulatedSeconds": 3.4777777777783214,
+      "nextRoom": "r1",
+      "ledger": 26
+    },
+    {
+      "room": "r1",
+      "id": "v1",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.665,
+      "simulatedSeconds": 3.4888888888894343,
+      "nextRoom": "r1",
+      "ledger": 27
+    },
+    {
+      "room": "r1",
+      "id": "v3",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.666,
+      "simulatedSeconds": 3.4888888888894343,
+      "nextRoom": "r1",
+      "ledger": 28
+    },
+    {
+      "room": "r1",
+      "id": "v0",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.666,
+      "simulatedSeconds": 3.4888888888894343,
+      "nextRoom": "r1",
+      "ledger": 29
+    },
+    {
+      "room": "r1",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 2.795,
+      "simulatedSeconds": 2.6666666666662664,
+      "nextRoom": "a1",
+      "ledger": 30
+    },
+    {
+      "room": "a1",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.33,
+      "simulatedSeconds": 1.211111111110526,
+      "nextRoom": "a1",
+      "ledger": 31
+    },
+    {
+      "room": "a1",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.136,
+      "simulatedSeconds": 2.022222222221245,
+      "nextRoom": "r1",
+      "ledger": 32
+    },
+    {
+      "room": "r1",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 1.6,
+      "simulatedSeconds": 1.466666666665958,
+      "nextRoom": "r2",
+      "ledger": 33
+    },
+    {
+      "room": "r2",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 5.027,
+      "simulatedSeconds": 4.888888888886527,
+      "nextRoom": "r2",
+      "ledger": 34
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "lift"
+      ],
+      "wallSeconds": 3.8,
+      "simulatedSeconds": 3.633333333331578,
+      "nextRoom": "r2",
+      "ledger": 35
+    },
+    {
+      "room": "r2",
+      "id": "pin1",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 2.298,
+      "simulatedSeconds": 2.111111111110091,
+      "nextRoom": "r2",
+      "ledger": 36
+    },
+    {
+      "room": "r2",
+      "id": "pin2",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.097,
+      "simulatedSeconds": 2.933333333331916,
+      "nextRoom": "r2",
+      "ledger": 37
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "dock"
+      ],
+      "wallSeconds": 2.233,
+      "simulatedSeconds": 2.0555555555545624,
+      "nextRoom": "r2",
+      "ledger": 38
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "lift"
+      ],
+      "wallSeconds": 0.197,
+      "simulatedSeconds": 0.03333333333331723,
+      "nextRoom": "r2",
+      "ledger": 39
+    },
+    {
+      "room": "r2",
+      "id": "pin4",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.699,
+      "simulatedSeconds": 3.544444444442732,
+      "nextRoom": "r2",
+      "ledger": 40
+    },
+    {
+      "room": "r2",
+      "id": "pin3",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 4.568,
+      "simulatedSeconds": 4.366666666664557,
+      "nextRoom": "r2",
+      "ledger": 41
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "dock"
+      ],
+      "wallSeconds": 3.03,
+      "simulatedSeconds": 2.8777777777763873,
+      "nextRoom": "r2",
+      "ledger": 42
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 0.196,
+      "simulatedSeconds": 0.03333333333331723,
+      "nextRoom": "r2",
+      "ledger": 43
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "lift"
+      ],
+      "wallSeconds": 0.199,
+      "simulatedSeconds": 0.011111111111105743,
+      "nextRoom": "r2",
+      "ledger": 44
+    },
+    {
+      "room": "r2",
+      "id": "pin1",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.231,
+      "simulatedSeconds": 3.066666666665185,
+      "nextRoom": "r2",
+      "ledger": 45
+    },
+    {
+      "room": "r2",
+      "id": "pin2",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.163,
+      "simulatedSeconds": 2.977777777776339,
+      "nextRoom": "r2",
+      "ledger": 46
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "dock"
+      ],
+      "wallSeconds": 2.199,
+      "simulatedSeconds": 2.022222222221245,
+      "nextRoom": "r2",
+      "ledger": 47
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "lift"
+      ],
+      "wallSeconds": 0.199,
+      "simulatedSeconds": 0.011111111111105743,
+      "nextRoom": "r2",
+      "ledger": 48
+    },
+    {
+      "room": "r2",
+      "id": "pin2",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 2.335,
+      "simulatedSeconds": 2.1777777777767255,
+      "nextRoom": "r2",
+      "ledger": 49
+    },
+    {
+      "room": "r2",
+      "id": "pin1",
+      "steps": [
+        "seat"
+      ],
+      "wallSeconds": 3.098,
+      "simulatedSeconds": 2.9555555555541275,
+      "nextRoom": "r2",
+      "ledger": 50
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "dock"
+      ],
+      "wallSeconds": 2.194,
+      "simulatedSeconds": 2.022222222221245,
+      "nextRoom": "r2",
+      "ledger": 51
+    },
+    {
+      "room": "r2",
+      "id": "pin0",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 0.164,
+      "simulatedSeconds": 0.011111111111105743,
+      "nextRoom": "r2",
+      "ledger": 52
+    },
+    {
+      "room": "r2",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 4.23,
+      "simulatedSeconds": 4.088888888886913,
+      "nextRoom": "a2",
+      "ledger": 53
+    },
+    {
+      "room": "a2",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.364,
+      "simulatedSeconds": 1.2333333333327374,
+      "nextRoom": "a2",
+      "ledger": 54
+    },
+    {
+      "room": "a2",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.167,
+      "simulatedSeconds": 2.022222222221245,
+      "nextRoom": "r2",
+      "ledger": 55
+    },
+    {
+      "room": "r2",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 5,
+      "simulatedSeconds": 4.888888888886527,
+      "nextRoom": "r3",
+      "ledger": 56
+    },
+    {
+      "room": "r3",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 5.026,
+      "simulatedSeconds": 4.9111111111098324,
+      "nextRoom": "r3",
+      "ledger": 57
+    },
+    {
+      "room": "r3",
+      "id": "lever0",
+      "steps": [
+        "inc",
+        "inc",
+        "inc",
+        "inc"
+      ],
+      "wallSeconds": 5.4,
+      "simulatedSeconds": 5.100000000004059,
+      "nextRoom": "r3",
+      "ledger": 61
+    },
+    {
+      "room": "r3",
+      "id": "lever1",
+      "steps": [
+        "inc",
+        "inc",
+        "inc",
+        "inc",
+        "inc",
+        "inc"
+      ],
+      "wallSeconds": 3.296,
+      "simulatedSeconds": 2.9666666666690276,
+      "nextRoom": "r3",
+      "ledger": 67
+    },
+    {
+      "room": "r3",
+      "id": "lever2",
+      "steps": [
+        "dec",
+        "dec",
+        "dec"
+      ],
+      "wallSeconds": 2.067,
+      "simulatedSeconds": 1.8333333333347923,
+      "nextRoom": "r3",
+      "ledger": 70
+    },
+    {
+      "room": "r3",
+      "id": "brake",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 2.799,
+      "simulatedSeconds": 2.600000000002069,
+      "nextRoom": "r3",
+      "ledger": 71
+    },
+    {
+      "room": "r3",
+      "id": "cup",
+      "steps": [
+        "inc",
+        "inc",
+        "pour"
+      ],
+      "wallSeconds": 1.464,
+      "simulatedSeconds": 1.2444444444454348,
+      "nextRoom": "r3",
+      "ledger": 74
+    },
+    {
+      "room": "r3",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 5.164,
+      "simulatedSeconds": 5.033333333337339,
+      "nextRoom": "a3",
+      "ledger": 75
+    },
+    {
+      "room": "a3",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.328,
+      "simulatedSeconds": 1.211111111112075,
+      "nextRoom": "a3",
+      "ledger": 76
+    },
+    {
+      "room": "a3",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.17,
+      "simulatedSeconds": 2.0222222222238315,
+      "nextRoom": "r3",
+      "ledger": 77
+    },
+    {
+      "room": "r3",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 5.032,
+      "simulatedSeconds": 4.8888888888927795,
+      "nextRoom": "r4",
+      "ledger": 78
+    },
+    {
+      "room": "r4",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 4.834,
+      "simulatedSeconds": 4.70000000000374,
+      "nextRoom": "r4",
+      "ledger": 80
+    },
+    {
+      "room": "r4",
+      "id": "n0",
+      "steps": [
+        "flip"
+      ],
+      "wallSeconds": 7.267,
+      "simulatedSeconds": 7.07777777778341,
+      "nextRoom": "r4",
+      "ledger": 83
+    },
+    {
+      "room": "r4",
+      "id": "n3",
+      "steps": [
+        "flip"
+      ],
+      "wallSeconds": 6.027,
+      "simulatedSeconds": 5.877777777782455,
+      "nextRoom": "r4",
+      "ledger": 86
+    },
+    {
+      "room": "r4",
+      "id": "b1",
+      "steps": [
+        "bind"
+      ],
+      "wallSeconds": 7.366,
+      "simulatedSeconds": 7.17777777778349,
+      "nextRoom": "r4",
+      "ledger": 90
+    },
+    {
+      "room": "r4",
+      "id": "hub",
+      "steps": [
+        "paper"
+      ],
+      "wallSeconds": 6.465,
+      "simulatedSeconds": 5.811111111115736,
+      "nextRoom": "r4",
+      "ledger": 93
+    },
+    {
+      "room": "r4",
+      "id": "n1",
+      "steps": [
+        "walk"
+      ],
+      "wallSeconds": 3.235,
+      "simulatedSeconds": 3.144444444446947,
+      "nextRoom": "r4",
+      "ledger": 94
+    },
+    {
+      "room": "r4",
+      "id": "b1",
+      "steps": [
+        "walk"
+      ],
+      "wallSeconds": 3.131,
+      "simulatedSeconds": 3.0444444444468672,
+      "nextRoom": "r4",
+      "ledger": 95
+    },
+    {
+      "room": "r4",
+      "id": "n2",
+      "steps": [
+        "walk"
+      ],
+      "wallSeconds": 3.255,
+      "simulatedSeconds": 3.1666666666691867,
+      "nextRoom": "r4",
+      "ledger": 96
+    },
+    {
+      "room": "r4",
+      "id": "hub",
+      "steps": [
+        "rub"
+      ],
+      "wallSeconds": 3.263,
+      "simulatedSeconds": 3.111111111113587,
+      "nextRoom": "r4",
+      "ledger": 98
+    },
+    {
+      "room": "r4",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 4.363,
+      "simulatedSeconds": 4.222222222225582,
+      "nextRoom": "a4",
+      "ledger": 100
+    },
+    {
+      "room": "a4",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.363,
+      "simulatedSeconds": 1.2444444444454348,
+      "nextRoom": "a4",
+      "ledger": 101
+    },
+    {
+      "room": "a4",
+      "id": "drive",
+      "steps": [],
+      "wallSeconds": 1.636,
+      "simulatedSeconds": 1.5111111111123137,
+      "nextRoom": "relay",
+      "ledger": 102
+    },
+    {
+      "room": "relay",
+      "id": "C",
+      "steps": [
+        "belt-S0",
+        "belt-S2"
+      ],
+      "wallSeconds": 4.702,
+      "simulatedSeconds": 3.9888888888920633,
+      "nextRoom": "relay",
+      "ledger": 105
+    },
+    {
+      "room": "relay",
+      "id": "A0",
+      "steps": [
+        "press"
+      ],
+      "wallSeconds": 5.393,
+      "simulatedSeconds": 5.222222222226378,
+      "nextRoom": "relay",
+      "ledger": 108
+    },
+    {
+      "room": "relay",
+      "id": "A1",
+      "steps": [
+        "press"
+      ],
+      "wallSeconds": 8.031,
+      "simulatedSeconds": 7.855555555561807,
+      "nextRoom": "relay",
+      "ledger": 112
+    },
+    {
+      "room": "relay",
+      "id": "A2",
+      "steps": [
+        "press"
+      ],
+      "wallSeconds": 8.366,
+      "simulatedSeconds": 8.177777777784286,
+      "nextRoom": "relay",
+      "ledger": 116
+    },
+    {
+      "room": "relay",
+      "id": "A3",
+      "steps": [
+        "press"
+      ],
+      "wallSeconds": 8.095,
+      "simulatedSeconds": 7.888888888895167,
+      "nextRoom": "relay",
+      "ledger": 120
+    },
+    {
+      "room": "relay",
+      "id": "C",
+      "steps": [
+        "print"
+      ],
+      "wallSeconds": 5.734,
+      "simulatedSeconds": 5.077777777781819,
+      "nextRoom": "relay",
+      "ledger": 123
+    },
+    {
+      "room": "relay",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 4.226,
+      "simulatedSeconds": 4.066666666669903,
+      "nextRoom": "a4",
+      "ledger": 125
+    },
+    {
+      "room": "a4",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 3.068,
+      "simulatedSeconds": 2.888888888891188,
+      "nextRoom": "r4",
+      "ledger": 126
+    },
+    {
+      "room": "r4",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 7.869,
+      "simulatedSeconds": 7.711111111117248,
+      "nextRoom": "r5",
+      "ledger": 129
+    },
+    {
+      "room": "r5",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 8.517,
+      "simulatedSeconds": 8.355555555562205,
+      "nextRoom": "r5",
+      "ledger": 130
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take0"
+      ],
+      "wallSeconds": 5.609,
+      "simulatedSeconds": 5.444444444448777,
+      "nextRoom": "r5",
+      "ledger": 131
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.752,
+      "simulatedSeconds": 5.555555555559977,
+      "nextRoom": "r5",
+      "ledger": 132
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take1"
+      ],
+      "wallSeconds": 5.734,
+      "simulatedSeconds": 5.544444444448857,
+      "nextRoom": "r5",
+      "ledger": 133
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.795,
+      "simulatedSeconds": 5.566666666671097,
+      "nextRoom": "r5",
+      "ledger": 134
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take2"
+      ],
+      "wallSeconds": 5.7,
+      "simulatedSeconds": 5.533333333337737,
+      "nextRoom": "r5",
+      "ledger": 135
+    },
+    {
+      "room": "r5",
+      "id": "ring1",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 3.963,
+      "simulatedSeconds": 3.788888888891904,
+      "nextRoom": "r5",
+      "ledger": 136
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take3"
+      ],
+      "wallSeconds": 3.999,
+      "simulatedSeconds": 3.811111111114144,
+      "nextRoom": "r5",
+      "ledger": 137
+    },
+    {
+      "room": "r5",
+      "id": "ring0",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 2.131,
+      "simulatedSeconds": 1.9555555555571118,
+      "nextRoom": "r5",
+      "ledger": 138
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take4"
+      ],
+      "wallSeconds": 2.1,
+      "simulatedSeconds": 1.9555555555571118,
+      "nextRoom": "r5",
+      "ledger": 139
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.729,
+      "simulatedSeconds": 5.555555555559977,
+      "nextRoom": "r5",
+      "ledger": 140
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take5"
+      ],
+      "wallSeconds": 5.698,
+      "simulatedSeconds": 5.533333333337737,
+      "nextRoom": "r5",
+      "ledger": 141
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.732,
+      "simulatedSeconds": 5.555555555559977,
+      "nextRoom": "r5",
+      "ledger": 142
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take6"
+      ],
+      "wallSeconds": 5.743,
+      "simulatedSeconds": 5.533333333337737,
+      "nextRoom": "r5",
+      "ledger": 143
+    },
+    {
+      "room": "r5",
+      "id": "ring1",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 3.985,
+      "simulatedSeconds": 3.788888888891904,
+      "nextRoom": "r5",
+      "ledger": 144
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "take7"
+      ],
+      "wallSeconds": 3.999,
+      "simulatedSeconds": 3.811111111114144,
+      "nextRoom": "r5",
+      "ledger": 145
+    },
+    {
+      "room": "r5",
+      "id": "ring2",
+      "steps": [
+        "hang"
+      ],
+      "wallSeconds": 5.764,
+      "simulatedSeconds": 5.588888888893337,
+      "nextRoom": "r5",
+      "ledger": 146
+    },
+    {
+      "room": "r5",
+      "id": "rack",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 5.731,
+      "simulatedSeconds": 5.533333333337737,
+      "nextRoom": "r5",
+      "ledger": 147
+    },
+    {
+      "room": "r5",
+      "id": "beacon",
+      "steps": [
+        "dec",
+        "dec",
+        "lock",
+        "inc",
+        "inc",
+        "inc",
+        "lock"
+      ],
+      "wallSeconds": 3.997,
+      "simulatedSeconds": 3.622222222225105,
+      "nextRoom": "r5",
+      "ledger": 154
+    },
+    {
+      "room": "r5",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 5.422,
+      "simulatedSeconds": 5.311111111115338,
+      "nextRoom": "a5",
+      "ledger": 155
+    },
+    {
+      "room": "a5",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.364,
+      "simulatedSeconds": 1.2444444444454348,
+      "nextRoom": "a5",
+      "ledger": 156
+    },
+    {
+      "room": "a5",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.208,
+      "simulatedSeconds": 2.0555555555571914,
+      "nextRoom": "r5",
+      "ledger": 157
+    },
+    {
+      "room": "r5",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 8.461,
+      "simulatedSeconds": 8.344444444451085,
+      "nextRoom": "r6",
+      "ledger": 158
+    },
+    {
+      "room": "r6",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 5.994,
+      "simulatedSeconds": 5.888888888893575,
+      "nextRoom": "r6",
+      "ledger": 159
+    },
+    {
+      "room": "r6",
+      "id": "ruler",
+      "steps": [
+        "inc",
+        "inc",
+        "read"
+      ],
+      "wallSeconds": 6.029,
+      "simulatedSeconds": 5.788888888893496,
+      "nextRoom": "r6",
+      "ledger": 162
+    },
+    {
+      "room": "r6",
+      "id": "comb",
+      "steps": [
+        "dec",
+        "dec",
+        "read"
+      ],
+      "wallSeconds": 3.964,
+      "simulatedSeconds": 3.7444444444474243,
+      "nextRoom": "r6",
+      "ledger": 165
+    },
+    {
+      "room": "r6",
+      "id": "joint",
+      "steps": [
+        "test"
+      ],
+      "wallSeconds": 2.998,
+      "simulatedSeconds": 2.844444444446708,
+      "nextRoom": "r6",
+      "ledger": 166
+    },
+    {
+      "room": "r6",
+      "id": "film",
+      "steps": [
+        "flip",
+        "ccw",
+        "lift"
+      ],
+      "wallSeconds": 4.331,
+      "simulatedSeconds": 4.100000000003263,
+      "nextRoom": "r6",
+      "ledger": 169
+    },
+    {
+      "room": "r6",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 5.362,
+      "simulatedSeconds": 5.200000000004138,
+      "nextRoom": "a6",
+      "ledger": 170
+    },
+    {
+      "room": "a6",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.368,
+      "simulatedSeconds": 1.2444444444454348,
+      "nextRoom": "a6",
+      "ledger": 171
+    },
+    {
+      "room": "a6",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.163,
+      "simulatedSeconds": 2.0444444444460714,
+      "nextRoom": "r6",
+      "ledger": 172
+    },
+    {
+      "room": "r6",
+      "id": "next",
+      "steps": [],
+      "wallSeconds": 6.561,
+      "simulatedSeconds": 6.388888888893973,
+      "nextRoom": "r7",
+      "ledger": 173
+    },
+    {
+      "room": "r7",
+      "id": "note",
+      "steps": [],
+      "wallSeconds": 2.642,
+      "simulatedSeconds": 2.5000000000019895,
+      "nextRoom": "r7",
+      "ledger": 174
+    },
+    {
+      "room": "r7",
+      "id": "stamp",
+      "steps": [
+        "ink0"
+      ],
+      "wallSeconds": 1.959,
+      "simulatedSeconds": 1.7888888888903125,
+      "nextRoom": "r7",
+      "ledger": 175
+    },
+    {
+      "room": "r7",
+      "id": "plus",
+      "steps": [],
+      "wallSeconds": 3.844,
+      "simulatedSeconds": 3.7333333333363043,
+      "nextRoom": "r7",
+      "ledger": 176
+    },
+    {
+      "room": "r7",
+      "id": "stamp",
+      "steps": [
+        "copy"
+      ],
+      "wallSeconds": 2.554,
+      "simulatedSeconds": 2.36666666666855,
+      "nextRoom": "r7",
+      "ledger": 177
+    },
+    {
+      "room": "r7",
+      "id": "spur",
+      "steps": [],
+      "wallSeconds": 2.153,
+      "simulatedSeconds": 2.0111111111127116,
+      "nextRoom": "spur",
+      "ledger": 178
+    },
+    {
+      "room": "spur",
+      "id": "foil",
+      "steps": [
+        "ink1",
+        "verify"
+      ],
+      "wallSeconds": 1.599,
+      "simulatedSeconds": 1.422222222223354,
+      "nextRoom": "spur",
+      "ledger": 180
+    },
+    {
+      "room": "spur",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.44,
+      "simulatedSeconds": 2.3111111111129503,
+      "nextRoom": "r7",
+      "ledger": 181
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "dec",
+        "file"
+      ],
+      "wallSeconds": 1.329,
+      "simulatedSeconds": 1.1222222222231153,
+      "nextRoom": "r7",
+      "ledger": 183
+    },
+    {
+      "room": "r7",
+      "id": "counter",
+      "steps": [
+        "paper"
+      ],
+      "wallSeconds": 2.466,
+      "simulatedSeconds": 2.3111111111129503,
+      "nextRoom": "r7",
+      "ledger": 184
+    },
+    {
+      "room": "r7",
+      "id": "minus",
+      "steps": [],
+      "wallSeconds": 4.069,
+      "simulatedSeconds": 3.9222222222253436,
+      "nextRoom": "r7",
+      "ledger": 185
+    },
+    {
+      "room": "r7",
+      "id": "counter",
+      "steps": [
+        "check"
+      ],
+      "wallSeconds": 3.625,
+      "simulatedSeconds": 3.4666666666694255,
+      "nextRoom": "r7",
+      "ledger": 186
+    },
+    {
+      "room": "r7",
+      "id": "hatch",
+      "steps": [],
+      "wallSeconds": 1.829,
+      "simulatedSeconds": 1.688888888890233,
+      "nextRoom": "a7",
+      "ledger": 187
+    },
+    {
+      "room": "a7",
+      "id": "record",
+      "steps": [],
+      "wallSeconds": 1.323,
+      "simulatedSeconds": 1.211111111112075,
+      "nextRoom": "a7",
+      "ledger": 188
+    },
+    {
+      "room": "a7",
+      "id": "return",
+      "steps": [],
+      "wallSeconds": 2.174,
+      "simulatedSeconds": 2.0555555555571914,
+      "nextRoom": "r7",
+      "ledger": 189
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "attach"
+      ],
+      "wallSeconds": 3.127,
+      "simulatedSeconds": 2.5000000000019895,
+      "nextRoom": "r7",
+      "ledger": 190
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "plan-witness",
+        "confirm"
+      ],
+      "wallSeconds": 0.159,
+      "simulatedSeconds": 0.011111111111119953,
+      "nextRoom": "r7",
+      "ledger": 192
+    },
+    {
+      "room": "r7",
+      "id": "desk",
+      "steps": [
+        "plan-seal",
+        "confirm"
+      ],
+      "wallSeconds": 0.197,
+      "simulatedSeconds": 0.011111111111119953,
+      "nextRoom": "r7",
+      "ledger": 192
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "stops": 9,
+      "observations": {
+        "scene": "r1",
+        "chapter": 1,
+        "time": 22.48888888888985,
+        "ledger": 14,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 634,
+        "hz": 30.000757116898928,
+        "medianMs": 33.29999999999927,
+        "p95Ms": 33.79999999999927,
+        "p99Ms": 33.899999999999636,
+        "worstMs": 34.100000000000364,
+        "overall": {
+          "count": 634,
+          "hz": 30.000757116898857,
+          "maxMs": 34.100000000000364
+        }
+      },
+      "heap": {
+        "usedSize": 10087432,
+        "totalSize": 72351744,
+        "embedderHeapUsedSize": 7980424,
+        "backingStorageSize": 2327650
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 932,
+        "jsEventListeners": 126
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 29.209
+    },
+    {
+      "chapter": 2,
+      "stops": 28,
+      "observations": {
+        "scene": "r2",
+        "chapter": 2,
+        "time": 69.97777777778234,
+        "ledger": 33,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 1418,
+        "hz": 29.958210620164532,
+        "medianMs": 33.30000000000291,
+        "p95Ms": 33.799999999995634,
+        "p99Ms": 33.900000000001455,
+        "worstMs": 66.59999999999854,
+        "overall": {
+          "count": 2052,
+          "hz": 29.971343189406618,
+          "maxMs": 66.59999999999854
+        }
+      },
+      "heap": {
+        "usedSize": 17298396,
+        "totalSize": 83099648,
+        "embedderHeapUsedSize": 9335560,
+        "backingStorageSize": 2981771
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1184,
+        "jsEventListeners": 145
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 79.682
+    },
+    {
+      "chapter": 3,
+      "stops": 51,
+      "observations": {
+        "scene": "r3",
+        "chapter": 3,
+        "time": 123.94444444442293,
+        "ledger": 56,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 1606,
+        "hz": 29.94430657301766,
+        "medianMs": 33.30000000000291,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.89999999999418,
+        "worstMs": 66.89999999999418,
+        "overall": {
+          "count": 3658,
+          "hz": 29.9594670851273,
+          "maxMs": 66.89999999999418
+        }
+      },
+      "heap": {
+        "usedSize": 39752452,
+        "totalSize": 84672512,
+        "embedderHeapUsedSize": 16367160,
+        "backingStorageSize": 3248979
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 2841,
+        "jsEventListeners": 330
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 137.415
+    },
+    {
+      "chapter": 4,
+      "stops": 61,
+      "observations": {
+        "scene": "r4",
+        "chapter": 4,
+        "time": 155.75555555555417,
+        "ledger": 78,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 948,
+        "hz": 29.87407510115593,
+        "medianMs": 33.30000000001746,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.89999999999418,
+        "worstMs": 67,
+        "overall": {
+          "count": 4606,
+          "hz": 29.941851961399323,
+          "maxMs": 67
+        }
+      },
+      "heap": {
+        "usedSize": 45312720,
+        "totalSize": 87556096,
+        "embedderHeapUsedSize": 16282632,
+        "backingStorageSize": 3713843
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1953,
+        "jsEventListeners": 259
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 171.183
+    },
+    {
+      "chapter": 5,
+      "stops": 82,
+      "observations": {
+        "scene": "r5",
+        "chapter": 5,
+        "time": 259.3555555556366,
+        "ledger": 129,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "notes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 3065,
+        "hz": 29.941845414110897,
+        "medianMs": 33.30000000001746,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.89999999999418,
+        "worstMs": 66.80000000001746,
+        "overall": {
+          "count": 7671,
+          "hz": 29.94184934538555,
+          "maxMs": 67
+        }
+      },
+      "heap": {
+        "usedSize": 53913988,
+        "totalSize": 97255424,
+        "embedderHeapUsedSize": 12683288,
+        "backingStorageSize": 4669234
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1522,
+        "jsEventListeners": 266
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 279.589
+    },
+    {
+      "chapter": 6,
+      "stops": 105,
+      "observations": {
+        "scene": "r6",
+        "chapter": 6,
+        "time": 368.8666666668349,
+        "ledger": 158,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "notes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 3266,
+        "hz": 29.972927086679192,
+        "medianMs": 33.29999999998836,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.899999999965075,
+        "worstMs": 66.59999999997672,
+        "overall": {
+          "count": 10937,
+          "hz": 29.951123009648335,
+          "maxMs": 67
+        }
+      },
+      "heap": {
+        "usedSize": 38080112,
+        "totalSize": 101187584,
+        "embedderHeapUsedSize": 5714352,
+        "backingStorageSize": 3283331
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 604,
+        "jsEventListeners": 93
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 393.351
+    },
+    {
+      "chapter": 7,
+      "stops": 114,
+      "observations": {
+        "scene": "r7",
+        "chapter": 7,
+        "time": 406.11111111130896,
+        "ledger": 173,
+        "last": [
+          "u",
+          "next",
+          "enter"
+        ],
+        "wind": 0,
+        "done": false,
+        "opened": false,
+        "taken": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "notes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 1113,
+        "hz": 29.9996765533526,
+        "medianMs": 33.29999999998836,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.800000000046566,
+        "worstMs": 34.09999999997672,
+        "overall": {
+          "count": 12050,
+          "hz": 29.955601075915705,
+          "maxMs": 67
+        }
+      },
+      "heap": {
+        "usedSize": 29957808,
+        "totalSize": 85983232,
+        "embedderHeapUsedSize": 14022632,
+        "backingStorageSize": 4980019
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1529,
+        "jsEventListeners": 243
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 432.144
+    },
+    {
+      "chapter": 8,
+      "stops": 128,
+      "observations": {
+        "scene": "r7",
+        "chapter": 7,
+        "time": 438.5888888891126,
+        "ledger": 189,
+        "last": [
+          "u",
+          "return",
+          "enter"
+        ],
+        "wind": 0,
+        "done": true,
+        "opened": true,
+        "taken": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "notes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "added": false
+      },
+      "rate": {
+        "frames": 945,
+        "hz": 29.873582585440037,
+        "medianMs": 33.29999999998836,
+        "p95Ms": 33.70000000001164,
+        "p99Ms": 33.90000000002328,
+        "worstMs": 66.89999999996508,
+        "overall": {
+          "count": 12995,
+          "hz": 29.94962148702695,
+          "maxMs": 67
+        }
+      },
+      "heap": {
+        "usedSize": 29832864,
+        "totalSize": 91226112,
+        "embedderHeapUsedSize": 11587856,
+        "backingStorageSize": 3395375
+      },
+      "nodes": {
+        "documents": 1,
+        "nodes": 1429,
+        "jsEventListeners": 181
+      },
+      "buffer": [
+        1280,
+        720
+      ],
+      "wallSeconds": 466.79
+    }
+  ],
+  "captured": [
+    "station0",
+    "collimator",
+    "station4",
+    "archive-panel",
+    "relay-wheel",
+    "relay-drive",
+    "relay-slip",
+    "station5",
+    "station7",
+    "addendum",
+    "receipt-witness",
+    "awards"
+  ],
+  "bundle": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "version": "Edg/159",
+  "slowCalls": [
+    {
+      "method": "Input.dispatchMouseEvent",
+      "ms": 4281
+    }
+  ],
+  "source": {
+    "geometry": "FP.geometry",
+    "view": "FP.renderer",
+    "world": "FP.world"
+  },
+  "printed": true,
+  "handoff": {
+    "scene": "r7",
+    "chapter": 7,
+    "time": 441.1000000002257,
+    "ledger": 192,
+    "last": [
+      "u",
+      "desk",
+      "confirm"
+    ],
+    "wind": 0,
+    "done": true,
+    "ending": "witness",
+    "opened": true,
+    "taken": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "notes": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "added": true
+  },
+  "reloaded": "witness",
+  "replayed": "seal",
+  "chapterCount": 8,
+  "restarted": {
+    "scene": "r4",
+    "chapter": 4,
+    "time": 155.75555555555417,
+    "ledger": 78,
+    "last": [
+      "u",
+      "next",
+      "enter"
+    ],
+    "wind": 0,
+    "done": false,
+    "opened": false,
+    "taken": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "notes": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "added": false
+  },
+  "rooms": [
+    "r0",
+    "a0",
+    "r1",
+    "a1",
+    "r2",
+    "a2",
+    "r3",
+    "a3",
+    "r4",
+    "a4",
+    "relay",
+    "r5",
+    "a5",
+    "r6",
+    "a6",
+    "r7",
+    "spur",
+    "a7"
+  ],
+  "errors": [],
+  "seconds": 472.571,
+  "success": true
+}

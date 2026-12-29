@@ -1,0 +1,43 @@
+{
+  "version": "Edg/159",
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "errors": [],
+  "mode": "play",
+  "view": "FP.renderer",
+  "checks": [
+    "keyboard menu",
+    "walk",
+    "flashlight",
+    "pin",
+    "inspect",
+    "canvas focus",
+    "live survey",
+    "guide",
+    "device panel",
+    "manual save",
+    "undo",
+    "restore",
+    "rebind",
+    "archive",
+    "resize",
+    "reload"
+  ],
+  "liveDelta": {
+    "x": -0.011926159808333147,
+    "y": 0.056857232657857304,
+    "yaw": 0.4573201498530983
+  },
+  "restored": [
+    [
+      "u",
+      "front",
+      "inc"
+    ],
+    [
+      "u",
+      "front",
+      "inc"
+    ]
+  ]
+}

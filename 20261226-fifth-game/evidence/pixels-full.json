@@ -1,0 +1,329 @@
+{
+  "browser": "Edg/159",
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "options": {
+    "full": true,
+    "images": true,
+    "http": false,
+    "width": 481,
+    "height": 271,
+    "quality": "high",
+    "single": true
+  },
+  "hardware": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "driver": "ANGLE (NVIDIA, Direct3D11)",
+    "renderer": "1.0.0",
+    "world": "r7"
+  },
+  "observations": {
+    "wall": {
+      "aim": {
+        "gpu": "sheet",
+        "depth": 0.6931472420692444,
+        "sight": "sheet",
+        "range": 0.6931471805599454,
+        "cpu": "sheet",
+        "rangeError": 1.1102230246251565e-16,
+        "paint": false
+      },
+      "checked": 359,
+      "maxDepth": 6.375467488384245e-7,
+      "maxArc": 0.00001682779527412137
+    },
+    "r0": {
+      "aim": {
+        "gpu": "wall-6",
+        "depth": 1.7715212106704712,
+        "sight": "wall-6",
+        "range": 1.7715211814216762,
+        "cpu": "wall-6",
+        "rangeError": 6.661338147750939e-16,
+        "paint": false
+      },
+      "body": "front",
+      "stats": {
+        "faces": 1505,
+        "candidates": 1154,
+        "lamps": 7,
+        "shadowUpdates": 3,
+        "mirror": 998
+      },
+      "reference": {
+        "tests": 275,
+        "inside": 261,
+        "bad": 0,
+        "badInside": 0,
+        "maxDepth": 5.814320178654242e-7,
+        "paint": 0,
+        "software": 275,
+        "badSoftware": 0,
+        "maxSoftware": 2.886579864025407e-15,
+        "examples": []
+      }
+    },
+    "r7": {
+      "aim": [
+        {
+          "gpu": "@1/wall-1",
+          "depth": 1.2910561561584473,
+          "sight": "@1/wall-1",
+          "range": 1.2910559378663897,
+          "cpu": "@1/wall-1",
+          "rangeError": 6.661338147750939e-16,
+          "paint": false
+        },
+        {
+          "gpu": "wall-1",
+          "depth": 1.2910559177398682,
+          "sight": "wall-1",
+          "range": 1.2910559378663904,
+          "cpu": "wall-1",
+          "rangeError": 6.661338147750939e-16,
+          "paint": false
+        }
+      ],
+      "stats": [
+        {
+          "faces": 4324,
+          "candidates": 1501,
+          "lamps": 12,
+          "shadowUpdates": 4,
+          "mirror": 1367
+        },
+        {
+          "faces": 4324,
+          "candidates": 1501,
+          "lamps": 12,
+          "shadowUpdates": 1,
+          "mirror": 1367
+        }
+      ],
+      "reference": [
+        {
+          "tests": 275,
+          "inside": 248,
+          "bad": 0,
+          "badInside": 0,
+          "maxDepth": 5.227187014344992e-7,
+          "paint": 1,
+          "software": 274,
+          "badSoftware": 0,
+          "maxSoftware": 1.554312234475219e-14,
+          "examples": []
+        },
+        {
+          "tests": 275,
+          "inside": 248,
+          "bad": 0,
+          "badInside": 0,
+          "maxDepth": 4.3714263986416313e-7,
+          "paint": 1,
+          "software": 274,
+          "badSoftware": 0,
+          "maxSoftware": 2.2648549702353193e-14,
+          "examples": []
+        }
+      ],
+      "metrics": {
+        "pixels": 130351,
+        "tagChanges": 1,
+        "depthChanges": 0,
+        "interiorCount": 120629,
+        "badInside": 0,
+        "maxDepth": 0.00003814697265625,
+        "mae": 0.00011763111394107705,
+        "p99": 0,
+        "max": 6,
+        "above16": 0,
+        "bright": 1739,
+        "brightMean": 0,
+        "brightMax": 0,
+        "examples": [
+          {
+            "x": 371,
+            "y": 77,
+            "d": 6,
+            "ai": "1/door-spur",
+            "bi": "1/wall-0-part-1",
+            "dz": 0,
+            "inner": false
+          }
+        ]
+      }
+    },
+    "reverse": {
+      "aim": [
+        {
+          "gpu": "@-1/door-spur",
+          "depth": 0.8001474142074585,
+          "sight": "@-1/door-spur",
+          "range": 0.8001472843496817,
+          "cpu": "@-1/door-spur",
+          "rangeError": 2.220446049250313e-16,
+          "paint": false
+        },
+        {
+          "gpu": "door-spur",
+          "depth": 0.8001474142074585,
+          "sight": "door-spur",
+          "range": 0.8001472843496815,
+          "cpu": "door-spur",
+          "rangeError": 0,
+          "paint": false
+        }
+      ],
+      "stats": [
+        {
+          "faces": 4324,
+          "candidates": 1378,
+          "lamps": 12,
+          "shadowUpdates": 0,
+          "mirror": 1171
+        },
+        {
+          "faces": 4324,
+          "candidates": 1378,
+          "lamps": 12,
+          "shadowUpdates": 1,
+          "mirror": 1171
+        }
+      ],
+      "reference": [
+        {
+          "tests": 275,
+          "inside": 261,
+          "bad": 0,
+          "badInside": 0,
+          "maxDepth": 5.620146457108177e-7,
+          "paint": 1,
+          "software": 274,
+          "badSoftware": 0,
+          "maxSoftware": 3.019806626980426e-14,
+          "examples": []
+        },
+        {
+          "tests": 275,
+          "inside": 261,
+          "bad": 0,
+          "badInside": 0,
+          "maxDepth": 7.822030752002718e-7,
+          "paint": 1,
+          "software": 274,
+          "badSoftware": 0,
+          "maxSoftware": 3.2862601528904634e-14,
+          "examples": []
+        }
+      ],
+      "metrics": {
+        "pixels": 130351,
+        "tagChanges": 0,
+        "depthChanges": 0,
+        "interiorCount": 122101,
+        "badInside": 0,
+        "maxDepth": 0.000012636184692382812,
+        "mae": 0.00019690425594484634,
+        "p99": 0,
+        "max": 11,
+        "above16": 0,
+        "bright": 3233,
+        "brightMean": 0,
+        "brightMax": 0,
+        "examples": []
+      }
+    },
+    "tape": {
+      "aim": [
+        {
+          "gpu": "floor",
+          "depth": 0.37191686034202576,
+          "sight": "floor",
+          "range": 0.37191676130442236,
+          "cpu": "floor",
+          "rangeError": 5.551115123125783e-17,
+          "paint": false
+        },
+        {
+          "gpu": "floor",
+          "depth": 0.37191686034202576,
+          "sight": "floor",
+          "range": 0.3719167613044223,
+          "cpu": "floor",
+          "rangeError": 0,
+          "paint": false
+        }
+      ],
+      "stats": [
+        {
+          "faces": 4324,
+          "candidates": 208,
+          "lamps": 12,
+          "shadowUpdates": 0,
+          "mirror": 444
+        },
+        {
+          "faces": 4324,
+          "candidates": 208,
+          "lamps": 12,
+          "shadowUpdates": 1,
+          "mirror": 444
+        }
+      ],
+      "reference": [
+        {
+          "tests": 275,
+          "inside": 255,
+          "bad": 0,
+          "badInside": 0,
+          "maxDepth": 5.245872392034556e-7,
+          "paint": 8,
+          "software": 267,
+          "badSoftware": 0,
+          "maxSoftware": 1.1102230246251565e-15,
+          "examples": []
+        },
+        {
+          "tests": 275,
+          "inside": 255,
+          "bad": 0,
+          "badInside": 0,
+          "maxDepth": 3.85055835883108e-7,
+          "paint": 8,
+          "software": 267,
+          "badSoftware": 0,
+          "maxSoftware": 1.1102230246251565e-15,
+          "examples": []
+        }
+      ],
+      "metrics": {
+        "pixels": 130351,
+        "tagChanges": 0,
+        "depthChanges": 0,
+        "interiorCount": 121298,
+        "badInside": 0,
+        "maxDepth": 0.000003814697265625,
+        "mae": 0.00022247623723638485,
+        "p99": 0,
+        "max": 5,
+        "above16": 0,
+        "bright": 3829,
+        "brightMean": 0.0007834943849569079,
+        "brightMax": 3,
+        "examples": []
+      }
+    },
+    "fallback": {
+      "lost": true,
+      "reason": "WebGL2 上下文丢失",
+      "width": 481,
+      "height": 271,
+      "opaque": 130351,
+      "contrast": 236,
+      "oldId": "floor",
+      "newId": "floor",
+      "distanceError": 0
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111a1a">
+  <meta name="color-scheme" content="dark">
+  <title>第五条公设 · THE FIFTH POSTULATE</title>
+  <link rel="stylesheet" href="./demo/style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="view" width="960" height="540" tabindex="0" aria-label="第一人称观测，拖动环顾，W A S D 行走，按 Tab 打开仪器"></canvas>
+    <div id="wash" aria-hidden="true"></div>
+    <div id="hud">
+      <header>
+        <div class="identity">
+          <svg class="seal" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="22.6"/><path d="M26 5Q28 19 46 19Q32 26 38.4 43Q25.9 32 13.6 43Q20 26 6 19"/>
+            <path d="M6 19Q24 19 26 5" stroke-dasharray="2.1 2.7"/><path d="M26 1v9m0 32v9M1 26h8m34 0h8M22 26h8m-4-4v8" class="thin"/>
+          </svg>
+          <div><div class="brand">第五条公设</div><div class="subbrand">THE FIFTH POSTULATE</div></div>
+        </div>
+        <div class="tools">
+          <button class="quiet" id="torch" title="手电筒 F" aria-label="手电筒" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="m7 17 4-4m-7 4 6-6 1-5 7 7-5 1-6 6zM14.5 4l5.5 5.5M20 4l-1.5 1.5"/></svg>
+          </button>
+          <button class="quiet" id="full" title="全屏" aria-label="全屏">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg>
+          </button>
+          <button class="settings" id="open" aria-controls="drawer" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M4 6h6m5 0h5M4 12h11m4 0h1M4 18h3m5 0h8"/><circle cx="12.5" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9.5" cy="18" r="2"/></svg>
+            观测仪 <kbd>Tab</kbd>
+          </button>
+        </div>
+      </header>
+      <div id="scope" aria-hidden="true"><span></span></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="metrics" hidden></div>
+      <div id="transport" hidden>
+        <small><span id="labTitle">平行移动</span> &nbsp; / &nbsp; <span id="progress"></span></small>
+        <strong id="rotation"></strong>
+        <span><kbd>E</kbd> <span id="runLabel"></span></span>
+      </div>
+      <aside id="sheet" hidden aria-label="几何实测数据">
+        <div id="sheetName"></div>
+        <table><thead><tr><th id="keyLabel"></th><th id="valueLabel"></th></tr></thead><tbody id="samples"></tbody></table>
+        <div id="verdict"></div>
+      </aside>
+      <footer>
+        <div class="location">
+          <div class="eyebrow"><i></i><span id="bayNumber">NO. 01</span><span class="rule"></span><span id="curvature">K −1.00</span></div>
+          <h1 id="name">测量中庭</h1>
+          <div id="subtitle">THE SURVEY ATRIUM</div>
+        </div>
+        <div id="guide" class="help"><span><kbd>WASD</kbd> 移动</span><span>拖动环顾</span><span><kbd>E</kbd> 操作</span><span><kbd>F</kbd> 手电</span><span><kbd>M</kbd> 模型</span></div>
+        <div class="paging">
+          <button class="nav" id="prev" title="上一观测点 [" aria-label="上一观测点">
+            <svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>
+          </button>
+          <span class="counter"><b id="index">01</b><span>/</span><span id="count">07</span></span>
+          <button class="nav" id="next" title="下一观测点 ]" aria-label="下一观测点">
+            <svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </footer>
+      <button id="touchUse" class="quiet touch" aria-label="操作">E</button>
+      <div id="stick" class="touch"><div></div></div>
+    </div>
+    <button id="reveal" aria-label="显示仪表" hidden>显示仪表</button>
+    <dialog id="drawer" aria-labelledby="drawerTitle">
+      <div class="bar"><div><small>OPTICAL SURVEY &nbsp;/&nbsp; B</small><h2 id="drawerTitle">观测仪</h2></div>
+      <button class="quiet" id="close" aria-label="关闭观测仪" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+      <div class="scroll">
+        <fieldset><legend>观测点</legend>
+          <nav id="rooms" aria-label="观测点"></nav>
+          <p id="description"></p>
+          <label class="range" id="aimRow" hidden>右偏角 / 平行角<output for="aim"></output><input type="range" id="aim" min="0" max="1340" step="1" value="710"></label>
+          <p id="rangeReport" hidden aria-live="polite"></p>
+          <div class="row actions">
+            <button id="gate" type="button">开合闸门 <kbd>G</kbd></button>
+            <button id="reset">回到初始位置 <kbd>R</kbd></button>
+          </div>
+        </fieldset>
+        <fieldset><legend>几何与成像</legend>
+          <label class="row" for="mode">视图
+            <select id="mode">
+              <option value="lit">第一人称</option><option value="wireframe">线框与刻度</option>
+              <option value="normal">几何法线</option><option value="depth">光程深度</option>
+              <option value="uv">材质坐标</option><option value="shadow">阴影可见性</option>
+              <option value="scatter">单次散射</option>
+              <option value="poincare">庞加莱圆盘</option><option value="klein">Klein 圆盘</option>
+              <option value="model">连续变换</option>
+            </select>
+          </label>
+          <label class="range" id="mixRow" hidden>庞加莱 → Klein<output for="mix"></output><input type="range" id="mix" min="0" max="100" step="1" value="50"></label>
+          <label class="range">水平曲率 K<output for="K"></output><input type="range" id="K" min="-225" max="-25" step="5" value="-100"></label>
+          <label class="range">垂直视场<output for="fov"></output><input type="range" id="fov" min="35" max="132" step="1"></label>
+          <label class="range">眼高<output for="eye"></output><input type="range" id="eye" min="35" max="350" step="1"></label>
+          <label class="range">最远光程<output for="far"></output><input type="range" id="far" min="25" max="200" step="5"></label>
+        </fieldset>
+        <fieldset><legend>光学参数</legend>
+          <label class="row">画质<select id="quality"><option value="low">轻量</option><option value="medium">均衡</option><option value="high">精细</option></select></label>
+          <label class="row" title="受每档像素预算约束，按 T 查看实际分辨率">采样倍率上限<select id="scale">
+            <option value="0.75">0.75 ×</option><option value="1" selected>1.00 ×</option>
+            <option value="1.5">1.50 ×</option><option value="2">2.00 ×</option>
+          </select></label>
+          <label class="range">曝光<output for="exposure"></output><input type="range" id="exposure" min="25" max="225" step="1"></label>
+          <label class="range">雾密度<output for="fog"></output><input type="range" id="fog" min="0" max="320" step="2"></label>
+          <label class="range">散射采样<output for="volume"></output><input type="range" id="volume" min="0" max="16" step="2"></label>
+          <label class="range">聚焦光程<output for="focus"></output><input type="range" id="focus" min="15" max="1000" step="5"></label>
+          <label class="range">光圈半径<output for="aperture"></output><input type="range" id="aperture" min="0" max="120" step="1"></label>
+          <label class="row toggle"><span>灯光投影</span><input id="shadows" type="checkbox" checked></label>
+          <label class="row toggle"><span>抛光地面反射</span><input id="reflection" type="checkbox"></label>
+          <label class="row toggle"><span>性能读数 <kbd>T</kbd></span><input id="timing" type="checkbox"></label>
+          <label class="row toggle"><span>触屏摇杆</span><input id="touchMode" type="checkbox"></label>
+        </fieldset>
+        <section class="instructions">
+          <p>双击画面锁定鼠标，按 Esc 释放。滚轮调视场，方向键环顾，Shift 加快行走。</p>
+          <p>按 1 至 7 切换观测点，E 操作目标，G 控制闸门。M 切换模型，V 切换调试视图，H 隐藏仪表。</p>
+          <p>所有测量采用 H² × R 的真实光程。改变曲率会重建当前场景并重置机位。测地光轨的仪器尺寸始终固定。</p>
+          <a href="assets.html" target="_blank" rel="noopener">打开构件试装台　↗</a>
+        </section>
+      </div>
+    </dialog>
+    <div id="failure" hidden role="alert"></div>
+    <noscript>需要启用 JavaScript 和 WebGL2 才能启动观测仪。</noscript>
+  </main>
+  <script src="./renderer.js"></script>
+  <script src="./demo/laboratory.js"></script>
+  <script src="./demo/scene.js"></script>
+  <script src="./demo/app.js"></script>
+</body>
+</html>

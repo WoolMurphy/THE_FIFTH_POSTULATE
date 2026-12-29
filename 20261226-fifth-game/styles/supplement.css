@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--edge:#49605b;--green:#84dbc3;--gold:#f6ce87;--paper:#f1e7d1;--dim:#b4c3b7}
+body{margin:0;background:radial-gradient(ellipse at 35% 0,#293a36,transparent 80%),#080f0f;color:var(--paper);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh}
+main{max-width:1370px;margin:auto;padding:clamp(12px,2.4vw,36px)}
+header,nav,.rail,.right,.under,footer,.cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;gap:16px;border-bottom:1px solid #68756b;padding-bottom:16px}
+h1,h2,p{margin:0}
+h1{font:700 29px/1.2 "Songti SC",SimSun,serif;letter-spacing:.15em;color:var(--gold)}
+small,.serial,#status,.tip{color:var(--dim);font-size:13px;letter-spacing:.055em}
+small{display:block;margin-bottom:6px}
+h2{font-size:25px;font-weight:600;letter-spacing:.08em;color:var(--gold)}
+button{touch-action:manipulation;border:1px solid var(--edge);background:linear-gradient(#243934,#142520);color:var(--paper);box-shadow:inset 0 1px #ffffff17,0 2px #050808;cursor:pointer;font:inherit;min-height:37px;border-radius:2px;padding:6px 13px;overflow-wrap:anywhere}
+button:hover:enabled,button:focus-visible{color:white;border-color:var(--gold);background:#325247}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.52;cursor:default}
+nav button{padding:10px 18px}
+nav button[aria-pressed=true],#test{color:#1e231c;background:linear-gradient(120deg,#d1af74,#f5daa3,#b89664);border-color:#ffe0a0;font-weight:bold}
+button[data-passed=true]::after{content:"  ✓"}
+section{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr);gap:clamp(16px,2.4vw,40px);padding:22px 0}
+article,aside{min-width:0}
+.plate{padding:9px;background:linear-gradient(135deg,#464f46,#263a34 60%,#2d413b);border:1px solid #667163;border-right-color:#192c26;border-bottom-color:#0b1814;box-shadow:0 6px 17px #03080773}
+canvas{display:block;width:100%;aspect-ratio:760 / 412;background:#081d1d;border:2px solid #040e0d}
+.under{justify-content:space-between;padding:6px 4px 0;color:#ced4bf;font-size:13px}
+.under span:first-child{color:var(--green);font-family:Consolas,monospace}
+.readings{margin-top:12px;padding:12px 16px;border-left:3px solid #568676;background:#08181594;color:#afe6d1;font:15px/1.75 Consolas,"Microsoft YaHei",sans-serif;white-space:pre-line;overflow-wrap:anywhere}
+.cap{justify-content:space-between;align-items:center}
+#stamp{padding:3px 9px;border:1px solid #648881;color:#9adbc6;font-size:13px;letter-spacing:.12em}
+#stamp[data-state=ok]{color:var(--gold);border-color:var(--gold);transform:rotate(-3deg)}
+#goal{font-size:17px;line-height:1.65;margin:12px 0}
+#observe{font-size:14px;color:var(--dim)}
+#knobs{padding:15px 0;display:grid;gap:8px}
+.rail{gap:6px;flex-wrap:nowrap}
+.rail span{color:var(--gold);min-width:40px;font-size:15px}
+.rail button{flex:1 1 0;padding:6px 4px;font-size:15px;min-width:0}
+#test{display:block;width:100%;font-size:17px;min-height:44px;letter-spacing:.1em}
+.right{margin-top:11px;gap:7px}
+.right button{font-size:14px;flex:auto;padding:4px 8px}
+#answer{color:var(--gold);min-height:4.8em;margin-top:14px;padding:9px 13px;background:#151e17;border-left:3px solid var(--gold)}
+#answer[data-ok=no]{color:#ffc59d;border-color:#e1936c}
+#answer[data-ok=yes]{color:var(--green);border-color:var(--green)}
+#principle{margin-top:12px;font-size:14px;color:#bfe7d7;line-height:1.7}
+footer{border-top:1px solid var(--edge);padding-top:12px;justify-content:space-between}
+footer button{font-size:13px;min-height:32px}
+footer .right{margin:0}
+@media(max-width:850px){section{grid-template-columns:1fr;gap:16px;padding:14px 0}header{gap:10px}h1{font-size:24px}#answer{min-height:0}nav{width:100%}nav button{flex:1 1 auto;padding:7px;font-size:15px}.readings{line-height:1.55;font-size:14px}#observe{font-size:15px}}
+@media(max-width:480px){.plate{padding:4px}.under,.serial{font-size:12px}.readings{padding:8px}section{gap:10px}.rail span{min-width:32px}.rail button{font-size:14px}.cap h2{font-size:21px}#goal{font-size:16px;margin:8px 0}.tip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){button:active:enabled{transform:none}}
+
+@media(min-width:851px) and (max-height:845px){
+ main{padding:16px 26px}header{padding-bottom:12px}section{padding:15px 0}
+ #answer{min-height:3.4em;margin-top:10px}#knobs{padding:12px 0;gap:7px}
+ #goal{margin:8px 0}.cap h2{font-size:23px}footer{padding-top:9px}
+}

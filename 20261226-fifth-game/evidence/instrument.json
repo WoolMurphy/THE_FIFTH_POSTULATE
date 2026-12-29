@@ -1,0 +1,17 @@
+{
+  "version": "Edg/159",
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "errors": [],
+  "hyperboloid": "上叶　r ≤ 2.00",
+  "poincare": "保角投影",
+  "zero": "相交　|θ| < Π",
+  "right": "极限平行　|θ| = Π",
+  "left": "极限平行　|θ| = Π",
+  "growth": "1.958 ×",
+  "typedFoot": "0.511",
+  "loop": "直接绕返　−1 圈",
+  "loopLength": "2.037",
+  "klein": "弦为测地线",
+  "entryFocus": true
+}

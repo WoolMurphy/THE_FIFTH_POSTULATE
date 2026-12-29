@@ -1,0 +1,62 @@
+{
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "name": "native",
+  "version": "Edg/159",
+  "checks": [
+    {
+      "scene": "relay",
+      "id": null,
+      "faces": 2385,
+      "geometry": "FP.geometry",
+      "source": "FP.renderer"
+    },
+    {
+      "scene": "relay",
+      "id": "C",
+      "faces": 2385,
+      "geometry": "FP.geometry",
+      "source": "FP.renderer"
+    },
+    {
+      "label": "core",
+      "w": 1280,
+      "h": 720,
+      "width": 890.8125,
+      "height": 216,
+      "overflow": 0
+    },
+    {
+      "label": "core",
+      "w": 640,
+      "h": 360,
+      "width": 303.046875,
+      "height": 81.578125,
+      "overflow": 0
+    },
+    {
+      "label": "core",
+      "w": 390,
+      "h": 844,
+      "width": 324.59375,
+      "height": 87.390625,
+      "overflow": 0
+    },
+    {
+      "scene": "relay",
+      "id": "B1",
+      "faces": 2449,
+      "geometry": "FP.geometry",
+      "source": "FP.renderer"
+    },
+    {
+      "label": "handle",
+      "w": 1280,
+      "h": 720,
+      "width": 890.8125,
+      "height": 216,
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,44 @@
+✔ four unobstructed listening positions in each of 39 ordinary cells match the path oracle (149.649ms)
+ℹ {"cells":39,"positions":156,"paths":1048,"relayPaths":224,"lengthError":3.552713678800501e-15,"bounceError":2.3641741473110607e-15}
+✔ transfer plates return the same normal ray as solid walls while every aisle passes it (71.8816ms)
+✔ real r7 paths against independent first-variation bisection and local chord occlusion (117.9667ms)
+ℹ {"positions":79,"paths":1268,"lengthError":1.1102230246251565e-14,"bounceError":5.687338558580836e-15}
+✔ physical endpoint threshold keeps both or neither of a pair after a large coordinate change (0.9537ms)
+✔ collinear plate occludes loops, shallow returns respect the normal component cutoff (0.5106ms)
+✔ a smooth artificial split yields one return, a tip, actual corner or T junction yields none (0.3019ms)
+✔ a reflection in sheet +2 proves why the extra two charts matter (0.4889ms)
+✔ the canonical half-open cylinder is idempotent at both edges including a formerly unstable point (0.2651ms)
+✔ equal-length direct windings coexist with mirrored equal-length wall returns (0.3988ms)
+✔ 34 transfer plates, including both doors on r7 wall-0, keep the supporting wall continuous (45.1653ms)
+✔ all 34 directed transfers give a reloadable pose and positive return clearance (68.2149ms)
+✔ one frame of grazing contact still leaves a replayable C pose (4.332ms)
+✔ all 111 real devices in 18 spaces can be reached physically and accepted by C from entry (1018.217ms)
+✔ relay wheels sit on a {4,5} patch, with matching jambs and four right-angled dual pentagons (1.7918ms)
+✔ one continuous relay tour installs and takes back a sleeve across each directed belt (427.9317ms)
+✔ r4 aisles have a sharp pass/fail threshold at each jamb and reversible cell crossings (111.2153ms)
+✔ relay aisles have a sharp pass/fail threshold at each jamb and reversible cell crossings (123.0384ms)
+✔ an exact threshold save resumes either adjacent cell without a missed or duplicate crossing (475.8267ms)
+✔ vault posts preserve the narrow passage, sliding and transfer focus at body contact (343.3346ms)
+✔ relay guide escapes from behind each wheel with the minimum number of aisle crossings (8327.8184ms)
+ℹ relay wheel starts 169, crossings 401
+✔ wall-contact starts can leave every cell without a teleport or a shortcut through the wall (5170.7355ms)
+ℹ wall starts 383, planned 383, walked 40
+✔ guide escapes all 18 reachable wall/post contacts and two former single-contact stalls (175.2194ms)
+✔ the quotient posts trigger one signed traversal at 12 bearings and two contact radii per side (159.3259ms)
+✔ five sealed corners with local clearance are rejected on import, preserving the old session (1.9446ms)
+✔ the wall and cylinder intersections certify one main region per room and only the five known islands (22.2916ms)
+ℹ {"pairs":3479,"wallGap":0.24599999999999944,"bodyGap":0.1030867401442297,"postGap":0.014999999999999361,"leaves":4,"cycles":5,"otherBodyGap":0.1525358987794155,"vaultException":2}
+✔ incorrect notch, thread, triangle, track and hinge choices can be reversed before acceptance (130.2918ms)
+✔ archive overprint, undo and leaving with incomplete paper never remove the accepted chapter (124.5889ms)
+✔ the annex survives jammed belts, failed samples, return, save, undo and the other solution (412.0908ms)
+✔ leaving before collection and printing allows chapter travel, belt recovery and later collection (200.3356ms)
+✔ a wrong spool, full hands and two successive rod shadows remain recoverable after reload (166.6237ms)
+✔ a canceled winding, equal foil and a wrong return direction all permit retry without losing the copy (68.0034ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18156.4279

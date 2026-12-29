@@ -1,0 +1,25 @@
+main.check { width:min(1020px,92%); }
+.check .intro { margin-top:18px; }
+.check .lead { max-width:50em; color:var(--soft); line-height:1.8; }
+.check #run { background:var(--ink); color:var(--surface); padding:10px 20px; border-radius:3px; }
+.check #run:hover { background:var(--teal); }
+.check .status { margin:20px 0; padding:14px 18px; border-left:4px solid var(--teal); color:var(--ink); background:var(--mint); overflow-wrap:anywhere; }
+.check .status[data-state="fail"], .check .status[data-state="missing"] { border-color:var(--rust); background:var(--haze); }
+.check section { background:var(--surface); padding:26px clamp(16px,3.2vw,40px); border:1px solid var(--rule); margin:20px 0; }
+.check h2 { margin:6px 0 10px; font-size:clamp(21px,2vw,26px); }
+.check .eyebrow { font:600 12px/1.5 var(--mono); color:var(--teal); }
+.check .table { overflow-x:auto; margin:20px 0 12px; }
+.check table { width:100%; border-collapse:collapse; font:14px/1.5 var(--mono); text-align:right; white-space:nowrap; }
+.check tbody tr:hover { background:var(--mint); }
+.check th, .check td { padding:9px; border-bottom:1px solid var(--rule); }
+.check th, .check tfoot { color:var(--teal); font-weight:600; }
+.check thead th { background:#ebeee5; }
+.check td.warn { color:var(--rust); font-weight:600; }
+.check tr > :first-child { text-align:left; }
+.check .caption { font-size:13px; color:var(--soft); }
+.check footer { flex-wrap:wrap; gap:12px; }
+@media (max-width:600px) {
+  .check #run { padding:8px 12px; font-size:14px; }
+  .check .intro { flex-direction:row; align-items:center; gap:8px; }
+  .check h1 { font-size:23px; }
+}

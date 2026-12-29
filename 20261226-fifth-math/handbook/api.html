@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>接口手册 · 第五条公设</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body class="reader" id="top">
+  <a class="skip" href="#article">跳到正文</a>
+  <header>
+    <a class="home" href="../index.html"><img alt="" width="28" height="28" src="seal.svg">第五条公设</a>
+    <span class="series">GEOMETRY　/　06　接口手册</span>
+    <a href="../examples/lab.html">几何实验台 ↗</a>
+  </header>
+  <div class="library">
+    <nav class="volume" aria-label="手册分册"><a href="foundations.html">数学基础</a>
+<a href="mechanisms.html">五个专题</a>
+<a href="tiling.html">正镶嵌与迷宫</a>
+<a href="quotient.html">八边形商面</a>
+<a href="collision.html">求交与碰撞</a>
+<a href="api.html" aria-current="page">接口手册</a>
+<a href="integration.html">接入指南</a>
+<a href="audit.html">独立审查</a>
+<a href="validation.html">验证指南</a></nav>
+    <div class="layout">
+      <aside>
+        <details open id="navigation">
+          <summary>本篇目录</summary>
+          <nav aria-label="本篇目录"><ol><li><a href="#加载单位和错误">1　加载、单位和错误</a></li>
+<li><a href="#坐标距离运动">2　坐标、距离、运动</a></li>
+<li><a href="#等距群与矩阵">3　等距群与矩阵</a></li>
+<li><a href="#三角形真圆与多边形">4　三角形、真圆与多边形</a></li>
+<li><a href="#环路平行移动与反向构造">5　环路、平行移动与反向构造</a><div><a href="#budget-api">环路的长度与占地预算</a></div></li>
+<li><a href="#相机竖墙与批量打包">6　相机、竖墙与批量打包</a></li>
+<li><a href="#直线线段射线与圆形玩家">7　直线、线段、射线与圆形玩家</a><div><a href="#单墙连续贴行">单墙连续贴行</a></div></li>
+<li><a href="#正镶嵌迷宫局部图和长射线">8　正镶嵌、迷宫、局部图和长射线</a><div><a href="#recenter">仅按终点换图</a><a href="#有门禁的指针最短路">有门禁的指针最短路</a></div></li>
+<li><a href="#固定步长与转角">9　固定步长与转角</a><div><a href="#转角的存档语义">转角的存档语义</a></div></li>
+<li><a href="#曲率反演与误差">10　曲率反演与误差</a><div><a href="#tilt-api">看不见竖直轴的三指针实验</a><a href="#adaptive">用一根可调针改善弱方向分辨率</a></div></li>
+<li><a href="#变曲率和连续通行性">11　变曲率和连续通行性</a><div><a href="#离线区间判定">离线区间判定</a></div></li></ol></nav>
+        </details>
+        <div class="source"><a href="../docs/api.md">Markdown 原稿 ↗</a></div>
+      </aside>
+      <main id="article">
+        <article><h1 id="fp.geometry-接口手册">FP.geometry 接口手册</h1>
+<p><strong>《第五条公设》· 20261226-fifth-math · 1.0.0</strong></p>
+<p><a href="../geometry.js">引擎单文件</a> · <a href="../geometry.d.ts">完整类型定义</a> · <a href="integration.html">接入指南</a> · <a href="../examples/contract.cjs">可运行联调</a> · <a href="foundations.html">数学推导</a> · <a href="validation.html">验证指南</a></p>
+<h2 id="加载单位和错误">1　加载、单位和错误</h2>
+<pre class="html"><code>&lt;script src=&quot;./geometry.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const g = globalThis.FP.geometry
+  const player = g.advance(g.pose(), 1)
+  console.log(player.point.x) // 0.46211715726000974
+&lt;/script&gt;</code></pre>
+<p>以上路径假设页面与 <code>geometry.js</code> 同级。Node 用 <code>const g = require('./geometry.js')</code>。引擎不访问 DOM、计时器、网络或文件。注册时保留 <code>globalThis.FP</code> 对象和其他模块，写入 <code>geometry</code> 属性。每个实例只读，函数可解构使用，模块之间无需共享可变状态。TypeScript 项目用 <code>import g = require('./geometry')</code>，网页脚本的项目可在声明文件中引用 <code>geometry.d.ts</code>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>类型或字段</th>
+<th>约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Point</code></td>
+<td>庞加莱开单位盘 <code>{x,y}</code>，无量纲。<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 右、<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></span> 上。Klein、理想点虽同名字段却不能混用</td>
+</tr>
+<tr>
+<td><code>Vec2</code></td>
+<td>该点正交单位标架中的物理分量 <code>{x,y}</code>。其欧氏范数就是真长度</td>
+</tr>
+<tr>
+<td><code>Point3</code>、<code>Vec3</code></td>
+<td>在上述各自的二维表示中追加真实竖直量 <code>z</code>。地面约定 <code>z=0</code>，向上为正</td>
+</tr>
+<tr>
+<td><code>Pose</code></td>
+<td><code>{point,heading}</code>，从局部 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math></span> 逆时针量角，单位弧度。0 向右，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math></span> 向上</td>
+</tr>
+<tr>
+<td><code>Isometry</code></td>
+<td><code>{point,heading,orientation}</code>，最后一个字段为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span> 保向或 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> 反向</td>
+</tr>
+<tr>
+<td><code>g.version</code>、<code>g.curvature</code>、<code>g.k</code>、<code>g.origin</code></td>
+<td>版本字符串、曲率 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K&lt;0</annotation></semantics></math></span>、<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msqrt><mrow><mi>−</mi><mi>K</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">k=\sqrt{-K}</annotation></semantics></math></span> 和只读盘心 <code>{x:0,y:0}</code></td>
+</tr>
+<tr>
+<td><code>g.create({curvature:-4})</code></td>
+<td>新的独立实例，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math></span>。省略参数为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">K=-1</annotation></semantics></math></span>。曲率 0 只作为反演极限</td>
+</tr>
+</tbody>
+</table></div>
+<p>下文省略 <code>g.</code>，一律用 <code>Number</code> 双精度。角度为弧度，长度为物理长度，除非明确写出无量纲值。有限输入是默认要求。非数值、缺字段和错误对象通常抛 <code>TypeError</code>。非法范围、退化问题、无法分辨的几何通常抛 <code>RangeError</code>。数值守卫有时也会因中间量溢出抛 <code>TypeError</code>。不能把错误当成未命中。某些集合问题用 <code>[]</code> 或 <code>null</code> 表示没有解或特殊状态，以下逐项列明。</p>
+<h2 id="坐标距离运动">2　坐标、距离、运动</h2>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>结果与范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isPoint(p)</code>、<code>assertPoint(p)</code></td>
+<td>前者返回布尔值。后者返回原引用或抛错，严格要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2+y^2&lt;1</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>wrapAngle(a)</code></td>
+<td>归约到 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>π</mi><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[-\pi,\pi)</annotation></semantics></math></span>，正半周写为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">-\pi</annotation></semantics></math></span>。优先传已归约的角</td>
+</tr>
+<tr>
+<td><code>metricScale(p)</code></td>
+<td>坐标微分到真长度的局部倍数 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>p</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">2/[k(1-\lVert p\rVert^2)]</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>precision(p)</code></td>
+<td><code>gap</code> 为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>p</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-\lVert p\rVert^2</annotation></semantics></math></span>，<code>kleinGap</code> 为转换后对应值，<code>radialDistance</code> 为真极径，<code>doubleUnit,floatUnit</code> 为单位坐标精度折算的局部量级</td>
+</tr>
+<tr>
+<td><code>toKlein(p)</code>、<code>fromKlein(q)</code></td>
+<td>单位盘内保直表示及逆。靠近视界无法分辨半径时拒绝</td>
+</tr>
+<tr>
+<td><code>toHyperboloid(p)</code>、<code>fromHyperboloid(h)</code></td>
+<td>单位未来双曲面 <code>{x,y,t}</code>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2+y^2-t^2=-1,\ t\ge1</annotation></semantics></math></span>。逆向检查 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> 与 <code>hypot(1,x,y)</code> 一致</td>
+</tr>
+<tr>
+<td><code>lorentzDot(a,b)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>x</mi></msub><msub><mi>b</mi><mi>x</mi></msub><mo>+</mo><msub><mi>a</mi><mi>y</mi></msub><msub><mi>b</mi><mi>y</mi></msub><mo>−</mo><msub><mi>a</mi><mi>t</mi></msub><msub><mi>b</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">a_xb_x+a_yb_y-a_tb_t</annotation></semantics></math></span>，不做隐式归一。远处近物体避免用此积求距离</td>
+</tr>
+<tr>
+<td><code>toLocal(o,p,h=0)</code>、<code>fromLocal(o,q,h=0)</code></td>
+<td>先移原点到观察者 <code>o</code>，将前方 <code>h</code> 旋到局部 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math></span>。局部 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">+y</annotation></semantics></math></span> 是左侧。第二个函数为逆</td>
+</tr>
+<tr>
+<td><code>distance(a,b)</code></td>
+<td>最短测地距离，重合时为 0</td>
+</tr>
+<tr>
+<td><code>bearing(a,b)</code></td>
+<td>在 <code>a</code> 处指向 <code>b</code> 的初始方位，重合点抛错</td>
+</tr>
+<tr>
+<td><code>signedAngle(a,v,b)</code>、<code>angleAt(a,v,b)</code></td>
+<td>顶点是中间参数。有向角从 <code>v→a</code> 量到 <code>v→b</code>，后者取绝对值</td>
+</tr>
+<tr>
+<td><code>orientation(a,b,c)</code></td>
+<td>在 Klein 齐次坐标上精确判三点，逆时针 1、共测地线或重复 0、顺时针 −1</td>
+</tr>
+<tr>
+<td><code>transportDelta(a,b)</code></td>
+<td>沿唯一测地线运输产生的坐标角变化，重合为 0</td>
+</tr>
+<tr>
+<td><code>transportAngle(a,b,h)</code>、<code>parallelTransport(a,b,v)</code></td>
+<td>将角或切向量从 <code>a</code> 平行移至 <code>b</code>，保持模长</td>
+</tr>
+<tr>
+<td><code>log(a,b)</code>、<code>exp(a,v)</code></td>
+<td><code>a</code> 处的对数切向量，及从 <code>a</code> 出发的指数映射。重合对数为零，零向量不移动</td>
+</tr>
+<tr>
+<td><code>move(p,h,s)</code></td>
+<td>只返回终点，允许有符号真长度，负数沿反方向</td>
+</tr>
+<tr>
+<td><code>interpolate(a,b,t)</code>、<code>midpoint(a,b)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le t\le1</annotation></semantics></math></span> 的真弧长比例及中点。已知两端时优先使用</td>
+</tr>
+<tr>
+<td><code>geodesic(a,b)</code></td>
+<td>不同两点定义的 <code>{distance,heading,arrivalHeading,at(s)}</code>。<code>s</code> 是从 <code>a</code> 量起的有符号距离，可越过两端</td>
+</tr>
+<tr>
+<td><code>idealEndpoint(p,h)</code></td>
+<td>正向射线的理想端点，数学上模长为 1。只当作方向数据</td>
+</tr>
+<tr>
+<td><code>pose(p=origin,h=0)</code>、<code>turn(state,a)</code></td>
+<td>复制点、归约方位。后者原地施加主动转角并返回新姿态</td>
+</tr>
+<tr>
+<td><code>advance(state,s,offset=0)</code></td>
+<td>以旧朝向加 <code>offset</code> 行走，平行移动旧朝向。横移时速度方向和视线不同</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="js"><code>const p = g.move(g.origin, 0, 1)
+const q = g.advance(g.pose(p, 0), 0.8, Math.PI / 2)
+console.log(g.distance(p, q.point)) // 约 0.8
+console.log(g.log(p, q.point))      // 约 {x:0, y:0.8}
+const cameraSpace = g.toLocal(p, q.point, Math.PI / 2)
+console.log(cameraSpace)            // 约 {x:0.3799489623, y:0}</code></pre>
+<h2 id="等距群与矩阵">3　等距群与矩阵</h2>
+<p>设 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mover><mi>p</mi><mo accent="true">‾</mo></mover><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_p(z)=(p+z)/(1+\bar p z)</annotation></semantics></math></span>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span> 为复共轭。<code>isometry(p=origin,h=0,e=1)</code> 表示 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub><msub><mi>R</mi><mi>h</mi></msub><msup><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">T_p R_h C^{(1-e)/2}</annotation></semantics></math></span>。只在输入侧反射一次。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apply(f,p)</code>、<code>applyPose(f,state)</code></td>
+<td>映射点或带朝向的姿态</td>
+</tr>
+<tr>
+<td><code>applyAngle(f,p,a)</code>、<code>applyVector(f,p,v)</code></td>
+<td>在<strong>输入点</strong> <code>p</code> 处应用微分，把方位或向量转到输出点标架</td>
+</tr>
+<tr>
+<td><code>compose(outer,inner)</code>、<code>inverse(f)</code></td>
+<td>先 <code>inner</code> 后 <code>outer</code>，及逆映射</td>
+</tr>
+<tr>
+<td><code>mapFrame(from,to,e=1)</code></td>
+<td>将一个姿态映到另一个，另选是否反向。两姿态均为 <code>Pose</code></td>
+</tr>
+<tr>
+<td><code>translation(a,b)</code></td>
+<td>将 <code>a</code> 平移到 <code>b</code> 且在该轴上运输标架的保向等距</td>
+</tr>
+<tr>
+<td><code>rotation(center,a)</code>、<code>reflectLine(a,b)</code></td>
+<td>绕盘内点旋转，或对两个不同点所定测地线镜像</td>
+</tr>
+<tr>
+<td><code>toLorentzMatrix(f)</code>、<code>fromLorentzMatrix(m)</code></td>
+<td>长度 9 的行主序 <code>Float64Array</code>，左乘列向量 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y,t)</annotation></semantics></math></span>。逆向接收长度 9 的类数组并核对正交性、时间方向和精度</td>
+</tr>
+<tr>
+<td><code>toSU11(f)</code>、<code>fromSU11({a,b,conjugate=false})</code></td>
+<td>两个复数以 <code>{x,y}</code> 写实部、虚部。矩阵第一行为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math></span>，第二行为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>b</mi><mo accent="true">‾</mo></mover><mo>,</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\bar b,\bar a</annotation></semantics></math></span>。要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><msup><mo stretchy="false" form="postfix">|</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">|</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lvert a\rvert^2-\lvert b\rvert^2=1</annotation></semantics></math></span>。<code>conjugate</code> 代表预先共轭输入</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="js"><code>const mirror = g.reflectLine(g.origin, {x:0.3, y:0})
+const quarter = g.rotation(g.origin, Math.PI / 2)
+console.log(g.apply(g.compose(quarter, mirror), {x:.1,y:.2}))
+// 约 {x:.2,y:.1}</code></pre>
+<h2 id="三角形真圆与多边形">4　三角形、真圆与多边形</h2>
+<p>边 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math></span> 分别对角 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math></span>。边必须为有限正数，角在 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\pi)</annotation></semantics></math></span>。完整三角形返回 <code>{a,b,c,A,B,C,defect,area}</code>。理想实数中 <code>defect</code> 为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>−</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\pi-A-B-C</annotation></semantics></math></span>，实现独立求取角亏，不能用三个已舍入的角再相减代替。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>使用条件和结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sideSAS(a,b,C)</code>、<code>triangleSAS(a,b,C)</code></td>
+<td>两边及夹角，前者只返回对边 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>triangleSSS(a,b,c)</code></td>
+<td>三边严格满足三角不等式</td>
+</tr>
+<tr>
+<td><code>triangleAAA(A,B,C)</code></td>
+<td>三角和严格小于 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span>，给定曲率时已确定真大小</td>
+</tr>
+<tr>
+<td><code>triangleASA(A,c,B)</code></td>
+<td>两角及夹边。若延长两射线只在理想边界相交或不相交，抛错</td>
+</tr>
+<tr>
+<td><code>triangleAAS(A,B,a)</code></td>
+<td>两角及第一角对边，要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>&lt;</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">A+B&lt;\pi</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>triangleSSA(a,b,A)</code></td>
+<td>两边及第一边对角，返回 0、1 或 2 个三角形的数组，锐角 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></span> 分支在前。近重根见<a href="foundations.html">基础第 8 节</a></td>
+</tr>
+<tr>
+<td><code>angleOfParallelism(d)</code></td>
+<td>距离 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ge0</annotation></semantics></math></span> 的平行角 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi mathvariant="normal">arctan</mi><mo>&#8289;</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>k</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2\arctan e^{-kd}</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>circleMetrics(r)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r\ge0</annotation></semantics></math></span>，返回 <code>{radius,circumference,area}</code></td>
+</tr>
+<tr>
+<td><code>diskCircle(p,r)</code></td>
+<td>真圆在庞加莱盘上的欧氏 <code>{center,radius}</code>，只用于作图。欧氏圆心会偏向盘心</td>
+</tr>
+<tr>
+<td><code>circleIntersections(p,r,q,s,tol=0)</code></td>
+<td>半径和容差非负。无交返回 <code>[]</code>，真切或容差内按单点返回，双交点先左后右，相同正半径同心圆返回 <code>null</code>。左右相对于 <code>p→q</code></td>
+</tr>
+<tr>
+<td><code>circumcycle(a,b,c)</code></td>
+<td>三个不同点的广义外接曲线，精确判定 <code>kind</code>。返回额外字段见下文</td>
+</tr>
+<tr>
+<td><code>regularPolygon(center,n,r,phase=0)</code></td>
+<td>整数 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math></span>、真外接半径 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math></span>。从 <code>phase</code> 出发逆时针排列，首点不重复。边长低于图上可用精度时拒绝</td>
+</tr>
+<tr>
+<td><code>regularPolygonMetrics(n,r)</code></td>
+<td><code>{n,circumradius,inradius,angle,sideLength,perimeter,area}</code>，<code>angle</code> 为内角</td>
+</tr>
+<tr>
+<td><code>locatePoint(vertices,p,opts)</code></td>
+<td>返回 <code>{location,winding,edgeIndex}</code>。<code>inside</code> 或 <code>outside</code> 时给出带符号整数绕数。<code>boundary</code> 给出起边下标，绕数为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>containsPoint(vertices,p,opts)</code></td>
+<td>布尔值。默认含边界，额外选项 <code>boundary:false</code> 排除边界</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>circumcycle</code> 的 <code>circle</code> 给 <code>center,radius</code>，圆心不可分辨时为 <code>null</code>。<code>horocycle</code> 给 <code>ideal,level</code>，满足 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>p</mi><mo>−</mo><mtext mathvariant="normal">ideal</mtext><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>p</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>k</mi><mo>=</mo><mtext mathvariant="normal">level</mtext></mrow><annotation encoding="application/x-tex">\log(\lVert p-\text{ideal}\rVert^2/(1-\lVert p\rVert^2))/k=\text{level}</annotation></semantics></math></span>。 <code>geodesic</code> 和 <code>hypercycle</code> 给 <code>axis:{normalAngle,offset},distance</code>。沿 <code>normalAngle</code> 从盘心走有符号真长 <code>offset</code> 到轴足，轴与此方向正交。三个点在以该方向为正的同一侧，距轴 <code>distance</code>。测地线情形为零。</p>
+<p>多边形按相邻测地段自动闭合，至少三个点。选项 <code>rule:'nonzero'</code> 取非零绕数，<code>'evenodd'</code> 取奇数绕数。<code>tolerance</code> 为非负真长度，默认依据坐标精度缩放。<code>exact:true</code> 必须省略容差或取 0，使用传入浮点值的精确二进制有理数判定。绘制的“看似共线”与精确共线可能不同。</p>
+<h2 id="环路平行移动与反向构造">5　环路、平行移动与反向构造</h2>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pathLength(points,closed=false)</code></td>
+<td>至少一点，逐段求真长度。闭合时自动加末点到首点</td>
+</tr>
+<tr>
+<td><code>pathTransport(points,h=0,closed=false)</code></td>
+<td><code>{rotation,heading}</code>。累计运输角不折叠，最终方位归约。折角处不主动转动道具</td>
+</tr>
+<tr>
+<td><code>signedArea(v)</code>、<code>area(v)</code></td>
+<td>闭环按绕数加权的有向面积，逆时针为正。后者取前者绝对值，自交区域可能抵消</td>
+</tr>
+<tr>
+<td><code>holonomy(v)</code></td>
+<td><code>{signedArea,rotation,angle}</code>。<code>rotation</code> 是 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span> 乘有向面积，<code>angle</code> 是其主值</td>
+</tr>
+<tr>
+<td><code>regularForHolonomy(o,n,w,phase=0,stride=1)</code></td>
+<td>从不折叠的偏转 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>w</mi><mo stretchy="false" form="postfix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0&lt;\lvert w\rvert&lt;(n-2p)\pi</annotation></semantics></math></span> 设计正多边形或正星形。跨点数 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></span> 为 stride，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le p&lt;n/2</annotation></semantics></math></span> 且与 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span> 互素，返回 <code>{vertices,radius,rotation,signedArea}</code>，正偏转对应顺时针</td>
+</tr>
+<tr>
+<td><code>holonomyLattice(p,q,network='dual')</code></td>
+<td><code>primal</code> 沿原镶嵌面，<code>dual</code> 沿相邻中心图面，<code>both</code> 允许组合两类整面环。返回可达角度的循环群</td>
+</tr>
+</tbody>
+</table></div>
+<p>格点对象给 <code>order</code> 个不同主角，量子 <code>quantum=2π/order</code>。<code>primal,dual</code> 为一次逆时针绕相应面的量子数，未启用的取零。<code>solve(index)</code> 按任意安全整数求目标，返回 <code>{index,angle,primalLoops,dualLoops,edges}</code>。负圈数为反向。<code>nearest(angle)</code> 再给出 <code>error</code>，即归约后的可达角减目标角。成本只计整面回路的边数，门禁、抵达各环的路线或拼合后消去的共边不在成本内。</p>
+<pre class="js"><code>const design = g.regularForHolonomy(g.origin, 5, -Math.PI / 2)
+const check = g.holonomy(design.vertices)
+console.log(check.signedArea, check.angle) // 约 1.5707963, -1.5707963
+const loops = g.holonomyLattice(5,4)
+console.log(loops.order, loops.nearest(2*Math.PI/5).dualLoops) // 5, -1</code></pre>
+<h3 id="budget-api">环路的长度与占地预算</h3>
+<p><code>n</code> 为至少 3 的安全整数，允许自交和重复。以下四个数值函数返回理论实数最优值的双精度近似，可超出单张盘的可绘制视距。角度是未取模总偏转，输入允许正负，要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>D</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">|D|&lt;(n-2)\pi</annotation></semantics></math></span>。给定非负上限或目标 0 时，退化路线可取零长。两项预算各自可行并不保证同时可行，见<a href="mechanisms.html#budget">专题 C.5</a>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxHolonomyForPerimeter(n,P)</code></td>
+<td>总长不超过 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> 时最大的绝对偏转。正预算由简单正多边形达到</td>
+</tr>
+<tr>
+<td><code>minPerimeterForHolonomy(n,D)</code></td>
+<td>为得到 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span> 至少要走的总路程</td>
+</tr>
+<tr>
+<td><code>maxHolonomyInDisk(n,R)</code></td>
+<td>半径不超过 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></span> 时最大的绝对偏转 <code>{defect,stride,period,repeats}</code></td>
+</tr>
+<tr>
+<td><code>minDiskForHolonomy(n,D)</code></td>
+<td>得到 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span> 的最小容纳半径 <code>{radius,stride,period,repeats}</code>。切换值按 <code>(n-4*p-2)*Math.PI</code> 比较，并列取小跨点数</td>
+</tr>
+<tr>
+<td><code>proveDiskStride(n,R,{maxBits:512})</code></td>
+<td>认证精确二进制曲率与半径所对应的最优跨点数。上限 64 至 2048 位，返回 <code>{status:'certified',bits,stride,period,repeats}</code> 或 <code>{status:'inconclusive',bits}</code>。纯整数或直接不等式可判时 <code>bits=0</code>。不认证浮点 <code>defect</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>stride</code> 是每步跨过的圆周分格数，<code>repeats=gcd(n,stride)</code>，<code>period=n/repeats</code>。需要传给正星形构造器的是<strong>约分后</strong>的顶点数、目标和跨点数。若不允许重复绕行，不应直接把这些值当作可行解。</p>
+<pre class="js"><code>const desired = -.9586137530503879
+const budget = g.minDiskForHolonomy(8, desired)
+const lap = g.regularForHolonomy(g.origin, budget.period, desired/budget.repeats,
+  0, budget.stride/budget.repeats)
+const trace = Array.from({length:budget.repeats}, () =&gt; lap.vertices).flat()
+console.log(lap.radius, g.holonomy(trace).rotation) // 约 0.5, -0.9586137531
+console.log(g.pathLength(trace,true), g.minPerimeterForHolonomy(8,desired))
+// 占地最小走法约 5.76966，取消占地限制后最短约 3.73178</code></pre>
+<p><strong>联合预算。</strong> <code>holonomyEnvelope(n,P,R,V=0)</code> 要求非负长度，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≤</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">V\le P</annotation></semantics></math></span>。<code>P</code> 是总空间长度上限，<code>R</code> 是水平容纳半径，<code>V</code> 是固定的上下行程之和。返回 <code>{achievable,upper,witness,perimeterLimit,diskLimit,chordLimit,horizontal}</code>。<code>horizontal</code> 是水平总长上限，三个 <code>…Limit</code> 分别来自周长、圆盘、逐边三角形凹性。<code>upper</code> 取三者最小。<code>achievable</code> 是正多边形、正星形及重复绕行族中的可达下界。两者间的差距代表未决区间，数值没有作定向舍入。构造方法见<a href="mechanisms.html#envelope">专题 C.6</a>。</p>
+<pre class="js"><code>const combo = g.holonomyEnvelope(7,4,.5,3)
+const {stride,radius,upEdges} = combo.witness
+// 跨 stride 格前进。前 upEdges 条平均上升，余下各条平均下降
+const spatialLoop = Array.from({length:7}, (_,i) =&gt; ({
+  ...g.move(g.origin, 2*Math.PI*((i*stride)%7)/7, radius),
+  z: 1.5 * (i&lt;=upEdges ? i/upEdges : (7-i)/(7-upEdges))
+}))
+const walked = spatialLoop.reduce((s,p,i)=&gt;s+g.product.distance(p,spatialLoop[(i+1)%7]),0)
+console.log(walked, -g.holonomy(spatialLoop).rotation, combo.upper)
+// 约 4, 0.488171486, 0.493554452</code></pre>
+<p><code>witness</code> 中另有 <code>period,repeats</code>，它们只描述水平投影，多圈时相同水平位置可以处在不同高度。若给定目标小于 <code>achievable</code>，可按见证阶数和约分规则缩小水平半径，维持竖直分量。以上没有计入墙、楼板和真实门的限制。</p>
+<h2 id="相机竖墙与批量打包">6　相机、竖墙与批量打包</h2>
+<p>令 <code>m=g.product</code>。以下计算在 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>×</mo><mi mathvariant="double-struck">ℝ</mi></mrow><annotation encoding="application/x-tex">H^2\times\mathbb R</annotation></semantics></math></span> 中，<code>Point3</code> 的 <code>z</code> 是高度，<code>Vec3</code> 的 <code>z</code> 是竖直物理分量。射线接受任意非零方向并先归一，射程按三维真长，允许 <code>Infinity</code>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m.distance(a,b)</code>、<code>m.log(a,b)</code>、<code>m.exp(a,v)</code></td>
+<td>水平量按地面引擎，竖直量按实轴，三维距离为两分量的斜边长</td>
+</tr>
+<tr>
+<td><code>m.interpolate(a,b,t)</code>、<code>m.parallelTransport(a,b,v)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le t\le 1</annotation></semantics></math></span>，高度线性插值。平移时向量竖直分量不变</td>
+</tr>
+<tr>
+<td><code>m.sectionalCurvature(u,v)</code></td>
+<td>两个非共线三维切向量张成平面的截面曲率，水平为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span>、竖直为 0。归一后叉积模小于等于 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">16\epsilon</annotation></semantics></math></span> 时拒绝</td>
+</tr>
+<tr>
+<td><code>m.areaDensity(direction,d)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ge0</annotation></semantics></math></span>。每单位立体角的波前面积，含距离平方因子，详见<a href="foundations.html">基础第 7 节</a></td>
+</tr>
+<tr>
+<td><code>m.rayAt(eye,v,d)</code></td>
+<td>有符号三维弧长处的点</td>
+</tr>
+<tr>
+<td><code>m.rayPlane(eye,v,z,max=Infinity)</code></td>
+<td>水平面命中 <code>{point,distance,endDistance,normal}</code> 或 <code>null</code>，法线向上。共面时给出整段</td>
+</tr>
+<tr>
+<td><code>m.rayWall(eye,v,wall,max=Infinity)</code></td>
+<td>墙为 <code>{a,b,minZ,maxZ}</code>，要求下界不高于上界。返回 <code>{point,distance,endDistance,normal,u}</code> 或 <code>null</code>。<code>u</code> 为墙的真弧长分数。退化点墙的法线为 <code>null</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>m.camera({position,heading=0,pitch=0,roll=0,verticalFov=π/3,aspect=16/9})</code> 返回只读相机。方位逆时针、俯仰向上为正且在 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>π</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-\pi/2,\pi/2]</annotation></semantics></math></span>，正滚转把右向量旋向上向量。垂直视场在 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\pi)</annotation></semantics></math></span>，宽高比为正。</p>
+<ul>
+<li><code>position,forward,right,up</code> 为眼点及三个局部单位基。正前方为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math></span> 时右侧是 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math></span>。</li>
+<li><code>ray(x,y)</code> 输入 NDC 坐标，右上角 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math></span>，返回单位切向量。<code>at(x,y,d)</code> 直接求该像素射线上距离 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> 的点。</li>
+<li><code>project(p)</code> 对眼点和后半空间返回 <code>null</code>。否则返回 <code>{x,y,depth,distance,visible}</code>。<code>depth</code> 是对数向量沿前方的分量，<code>distance</code> 是其模。<code>visible</code> 只做视锥判断，边界加 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">32\epsilon</annotation></semantics></math></span> 和最多 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math></span> 的量化余量。它不包含遮挡检测，也不裁剪原始坐标。</li>
+</ul>
+<p><code>createView(origin,heading=0)</code> 固定一次观察变换。<code>view.toLocal(p)</code> 和 <code>view.fromLocal(q)</code> 变换点。<code>localHeading(p,a)</code> 接收世界点与世界角，<code>worldHeading(q,a)</code> 接收局部点与局部角。<code>pack(points,opts)</code> 直接写入局部模型数据。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th><code>opts</code></th>
+<th>默认与行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td><code>poincare</code> 或 <code>klein</code> 写两分量，<code>hyperboloid</code> 写 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y,t)</annotation></semantics></math></span>，<code>log</code> 写局部真切向量 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>x</mi></msub><mo>,</mo><msub><mi>v</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v_x,v_y)</annotation></semantics></math></span>，<code>logSplit</code> 写其两个 Float32 高位再写两个残差，须保留低位运算</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>默认分配 <code>Float64Array</code>，可复用调用者的 <code>Float32Array</code> 或 <code>Float64Array</code>。返回同一数组</td>
+</tr>
+<tr>
+<td><code>offset,stride</code></td>
+<td>元素下标与元素步距，默认 0 和分量数。容量不足、步距过短均拒绝</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>pack</code> 会拒绝视界精度不足的盘半径或完全下溢的水平位移。抛错前可能已写入一部分数组，须丢弃这一批。<code>log</code> 可绕过中间盘半径舍入，但无法恢复源坐标已经丢失的信息。需要 GLSL 行列顺序和射线例子请看<a href="integration.html">接入指南</a>。</p>
+<h2 id="直线线段射线与圆形玩家">7　直线、线段、射线与圆形玩家</h2>
+<p><a href="collision.html">碰撞分册</a>给出全部接触字段、算法和四段可运行示例。无限直线由两个不同盘点定义。有限墙允许退化成点。墙表 <code>walls</code> 可为 <code>[{a,b,id?},…]</code>、<code>[[a,b],…]</code>、两者的混合或同一实例的已准备句柄。墙为双面、无厚度、静止的闭测地线段。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectLine(p,a,b)</code></td>
+<td><code>{point,distance,signedDistance,along,normal}</code>，垂足、真距、有向真距、沿 <code>a→b</code> 的有向弧长、<code>p</code> 处正向梯度</td>
+</tr>
+<tr>
+<td><code>distanceToLine(p,a,b)</code>、<code>signedDistanceToLine(p,a,b)</code></td>
+<td>到无限线的距离。后者左侧为正</td>
+</tr>
+<tr>
+<td><code>closestOnSegment(p,a,b)</code>、<code>distanceToSegment(p,a,b)</code></td>
+<td>最近点记录 <code>{point,distance,along,t,feature,normal}</code> 或仅真距，<code>t</code> 为真弧长比例，<code>feature</code> 为 <code>a,b,edge,point</code> 中之一</td>
+</tr>
+<tr>
+<td><code>lineRelation(a,b,c,d)</code></td>
+<td><code>intersecting</code>、<code>asymptotic</code>、<code>ultraparallel</code> 或 <code>coincident</code>，精确判别</td>
+</tr>
+<tr>
+<td><code>lineIntersection(a,b,c,d)</code></td>
+<td>盘内交点给 <code>{kind:'point',point,distance,along,alongB,t,u}</code>，重合给 <code>{kind:'coincident',point:null}</code>，其他为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>segmentIntersection(a,b,c,d,{exact=false})</code></td>
+<td>第一段上的交点或重叠区间，给额外的 <code>t,endT</code>。无交为 <code>null</code>。<code>exact:true</code> 以二进制有理数判别包含关系</td>
+</tr>
+<tr>
+<td><code>closestSegments(a,b,c,d)</code></td>
+<td><code>{kind,distance,point,wallPoint,t,u}</code>，依次为关系、距离、两最近点和两弧长分数。<code>kind</code> 取 <code>point,overlap,endpoint,perpendicular</code>。公共垂线分支的最近点可能都在内部</td>
+</tr>
+<tr>
+<td><code>segmentClearance(a,b,c,d,{tolerance})</code></td>
+<td>由凸函数支撑线求 <code>lower,upper</code>，另给 <code>distance,point,wallPoint,t,u,evaluations,roundoffAllowance</code>。可交叉核对静态结果</td>
+</tr>
+<tr>
+<td><code>raySegment(o,h,a,b,max=Infinity)</code></td>
+<td>最近交点或共线区间，没命中为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>prepareWalls(walls)</code></td>
+<td>复制墙端点，建立查询结构，返回只读 <code>{count}</code> 句柄，不可跨实例或序列化</td>
+</tr>
+<tr>
+<td><code>raycast(o,h,walls,max=Infinity)</code></td>
+<td>对墙表取最近命中，加 <code>id,wallIndex</code>，同距优先输入次序</td>
+</tr>
+</tbody>
+</table></div>
+<p>射线和有限段的共同命中字段为 <code>{kind,point,endPoint,distance,endDistance,u,endU,normal}</code>。<code>kind</code> 为 <code>point</code> 或 <code>overlap</code>。第一条线上的起止按前进方向排序。墙上的真弧长分数 <code>u,endU</code> 可递减。<code>normal</code> 在首交点处指向有向墙左边，退化墙为 <code>null</code>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>圆形玩家查询</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sweepCircle(o,h,s,r,walls,opts)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s\ge0,r&gt;0</annotation></semantics></math></span>。首次 <code>overlap</code>、<code>hit</code>、<code>touch</code> 或 <code>null</code>。返回 <code>{kind,point,distance,fraction,normal,wallIndex,id,contacts,tolerance}</code></td>
+</tr>
+<tr>
+<td><code>resolveCircle(o,r,walls,opts)</code></td>
+<td>解初始穿入。返回 <code>{ok,status,point,distance,contacts}</code>。失败保留原位，不代表存在安全位置</td>
+</tr>
+<tr>
+<td><code>moveCircle(o,h,s,r,walls,opts)</code></td>
+<td>解嵌、扫掠和切向滑动，返回 <code>{status,point,distance,remaining,heading,rotation,travelHeading,pending,path,contacts,iterations,resolution}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>选项均可省略。<code>tolerance</code> 默认 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">10^{-10}r</annotation></semantics></math></span>，取值 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,r)</annotation></semantics></math></span>。<code>blockingOnly=false</code> 控制扫掠是否包含单纯触切。<code>resolve=true</code>、<code>maxCorrection=2r</code> 控制解嵌。<code>slide=true</code>、<code>maxIterations=8</code> 控制移动，允许 1 至 64 次扫掠。每个接触给 <code>id,wallIndex,point,wallPoint,normal,feature,u,distance,clearance</code>。法向量在<strong>圆心</strong>处，朝远离墙的方向。位置容差和初始穿入都需交互层处理。</p>
+<p>移动状态 <code>clear</code>、<code>contact</code>、<code>slid</code>、<code>blocked</code>、<code>limit</code>、<code>unresolved</code> 分别对应无阻、终点接触、滑动完成、被挡、迭代上限、未解决。<code>rotation</code> 是实际折线的运输角，玩家朝向与指针分别加此量。<code>heading</code> 从输入的移动方向算起。<code>remaining</code> 包含被阻挡后消去的分量，只有 <code>limit</code> 状态下的 <code>pending</code> 应沿 <code>travelHeading</code> 尝试继续。</p>
+<h3 id="单墙连续贴行">单墙连续贴行</h3>
+<p><code>offsetBoundary(a,b,radius)</code> 复制墙段，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math></span>。句柄的 <code>length</code> 为墙长，<code>edgeLength</code> 为单侧等距曲线长，<code>capLength</code> 为一个半圆端帽长，<code>perimeter,area</code> 为整周长度与包围面积。正向为逆时针，从 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> 的右法向起，依次经过右侧、<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> 端帽、左侧和 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> 端帽。点墙以 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math></span> 为参考方向，从负 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></span> 法向开始。</p>
+<ul>
+<li><code>sample(s=0)</code> 用真弧长取样，允许负数与多圈。返回 <code>{s,point,wallPoint,heading,normal,feature,u}</code>，其中 <code>s</code> 归入半开周长区间，<code>heading</code> 为正向切线角，<code>normal</code> 是圆心处的外法向，<code>u</code> 是垂足在墙上的弧长比例。<code>feature</code> 取 <code>right,end,left,start,point</code>。</li>
+<li><code>transportDelta(s0,s1)</code> 对有向弧运输，给主值角。超大圈数、相位或半径在当前图上不可分辨时会抛错。圈数和弧长的含义要与单次查询保持一致。</li>
+<li>该曲线只保证与指定墙等距。其他墙仍须检查。<code>moveCircle</code> 的接触滑动保持原有折线语义，见<a href="collision.html">碰撞分册</a>。</li>
+</ul>
+<pre class="js"><code>const rail = g.offsetBoundary(g.origin, g.move(g.origin,0,1), .15)
+const endCap = rail.sample(rail.edgeLength + rail.capLength/2)
+console.log(endCap.feature, endCap.u) // end, 1
+console.log(rail.transportDelta(0,rail.perimeter)) // K × area 的主值</code></pre>
+<h2 id="正镶嵌迷宫局部图和长射线">8　正镶嵌、迷宫、局部图和长射线</h2>
+<p><code>tilingMetrics(p,q)</code> 要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>≤</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>≤</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">3\le p,q\le1024</annotation></semantics></math></span> 为整数且 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>p</mi><mo>+</mo><mn>1</mn><mi>/</mi><mi>q</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/p+1/q&lt;1/2</annotation></semantics></math></span>。返回 <code>{p,q,angle,inradius,circumradius,sideLength,centerDistance,connectorClearance,area}</code>。<code>createTiling({p=5,q=4,seed=0,parentMode='canonical',loopProbability=0})</code> 返回 <code>t</code>。种子为字符串或安全整数，附加环路概率在 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span>。默认生成固定的最短路树，<code>seeded</code> 模式才用种子选择下降父边。<a href="tiling.html">镶嵌分册</a>详述拓扑模型和存档格式。</p>
+<p><code>t.root</code> 是根房号，<code>t.vertices</code> 是每一室自己盘中的顶点，边 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 指向 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi></mrow></mrow><annotation encoding="application/x-tex">(i+1)\bmod p</annotation></semantics></math></span>，边 0 中点在 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math></span> 方向。<code>t.metrics</code> 是真尺寸。房间编号形如 <code>F1/5/4/acbc</code>，完整字符串用于比较，另存种子、生成选项和门状态。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t.isRoom(id)</code></td>
+<td>是否是当前符号的规范房号。外部存档应先检验</td>
+</tr>
+<tr>
+<td><code>t.neighbor(id,i)</code>、<code>t.walk(id,sides)</code></td>
+<td><code>{id,back}</code> 给对面房间及返回边。行走一串局部边下标返回最终房号，两者都不查门</td>
+</tr>
+<tr>
+<td><code>t.graphDistance(a,b)</code>、<code>t.shortestPath(a,b)</code></td>
+<td>无墙时最少跨边数及路线。关门时另做图搜索</td>
+</tr>
+<tr>
+<td><code>t.parent(id)</code>、<code>t.edge(id,i)</code></td>
+<td>父房号或根的 <code>null</code>。边给 <code>{id,back,key,tree,open}</code>，两侧共享 <code>key</code></td>
+</tr>
+<tr>
+<td><code>t.transition(id,i)</code></td>
+<td><code>{id,back,transform}</code>。变换由当前盘到邻盘，保向，适合点、指针、相机同步换图</td>
+</tr>
+<tr>
+<td><code>t.neighborhood(id,depth,opts)</code></td>
+<td>拓扑广度展开，返回 <code>{id,depth}[]</code></td>
+</tr>
+<tr>
+<td><code>t.patch(id,depth,opts)</code></td>
+<td>另带 <code>transform</code>，把<strong>各房间盘嵌回指定起始盘</strong>。方向与跨入房间时相反</td>
+</tr>
+<tr>
+<td><code>t.cover(id,point,radius,opts)</code></td>
+<td><code>point</code> 在 <code>id</code> 的闭房间内，真半径非负。保守覆盖该度量球所需的局部图，可能多取</td>
+</tr>
+<tr>
+<td><code>t.traceGeodesic(id,point,h,s,opts)</code></td>
+<td>从当前房间内沿给定方向追踪一条真长 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s\ge0</annotation></semantics></math></span> 的<strong>点射线</strong>，逐边换图。用于离线验证或长距离测量</td>
+</tr>
+</tbody>
+</table></div>
+<p>展开的 <code>maxRooms</code> 默认 4096，超过即抛错，避免返回错误的截断覆盖。<code>neighborhood,patch</code> 还接受 <code>passagesOnly:true</code> 以已开边遍历。局部几何图有视距上限，深图用纯拓扑或顺序换图。</p>
+<p>追踪的 <code>maxCrossings</code> 默认 1024，可为 0。默认 <code>respectDoors=false</code>，启用时按 <code>t.edge</code> 的开关和居中真宽 <code>doorWidth</code> 判定，默认整边宽。<code>tolerance</code> 为真距离，默认 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">10^{-12}/k</annotation></semantics></math></span>，有基于房间尺度的下限。返回 <code>{status,reason,id,roomId,point,heading,rotation,distance,remaining,sides,crossings,tolerance,precisionBits}</code>。</p>
+<ul>
+<li><code>complete</code> 时 <code>roomId</code> 是确定的终点室，其他状态为 <code>null</code>。所有状态下都用 <code>id</code> 解释当前盘位置。<code>boundary</code> 为恰落边界，<code>blocked</code> 为门墙截断，<code>limit</code> 为预算耗尽，<code>ambiguous</code> 表示顶点、贴边、门沿或精度不足。</li>
+<li><code>sides</code> 是当前接触边下标，整条路线看 <code>crossings</code>。每一项给 <code>from,id,side,back,distance,point,nextPoint,transform</code>。两点坐标表示同一缝点，距离从射线原点累计。</li>
+<li><code>heading</code> 为当前盘中的前向，<code>rotation</code> 是含换图的主角差。重放须存初始点、初始方向、真长和图参数。按 <code>back</code> 逆序可精确回退房号。仅靠末端双精度角反向再发射可能到达别处。</li>
+<li>追踪采用自适应精度整数区间检查离散选择。常规单帧身体碰撞用 <code>cover</code>、<code>prepareWalls</code> 和 <code>moveCircle</code>。</li>
+</ul>
+<h3 id="recenter">仅按终点换图</h3>
+<p><code>t.recenter(id,p,options={})</code> 接受任意开盘内的旧图坐标。<code>tolerance</code> 默认为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">10^{-12}/k</annotation></semantics></math></span>，可为零，须小于室内切半径和半边长。<code>maxCrossings</code> 为非负安全整数，默认 256。<code>maxBits</code> 为 128 至 16384 的整数，默认 1024。结果形状如下。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>状态</th>
+<th>返回值和可执行操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>interior</code></td>
+<td><code>roomId===id</code> 指最终图的返回字段。可提交 <code>point</code>，旧图此点的朝向和指针分别加 <code>rotation</code> 后归约</td>
+</tr>
+<tr>
+<td><code>seam</code></td>
+<td><code>roomId=null</code>，<code>id</code> 为保留的图，<code>sides</code> 列出容差带内支撑线的边号。保留缝带状态，不能将其视作唯一归属</td>
+</tr>
+<tr>
+<td><code>limit</code>、<code>inconclusive</code></td>
+<td>跨边预算或精度不足。<code>roomId=null</code>，没有新位置与朝向，只能用作诊断或重试</td>
+</tr>
+</tbody>
+</table></div>
+<p>均给出 <code>steps:[{from,id,side,back}]</code>、<code>precisionBits</code> 和 <code>tolerance</code>。两种成功状态都含 <code>bounds:{x,y,rotation}</code>，每项为向外舍入区间。角度界按连续提升理解。真实穿门、碰撞和路径运输另行处理，不能用 <code>steps</code> 作为行走轨迹。见<a href="tiling.html#recenter">换图证明与示例</a>。</p>
+<h3 id="有门禁的指针最短路">有门禁的指针最短路</h3>
+<p><code>t.pointerRoutes(from,ids,opts)</code> 在含源房号的有限房号数组中构造诱导子图。默认 <code>passages:'doors'</code> 采用生成门，<code>'all'</code> 忽略门锁，也可传 <code>edge =&gt; boolean</code> 自定。无向边仅决策一次，参数含 <code>from,side,id,back,key,open,tree</code>。策略变更后重建。<code>maxRooms=4096</code> 限制输入长度，<code>maxStates=262144</code> 限制寻找最短路时按需发现的状态数，超限抛 <code>RangeError</code>。</p>
+<p>把每次过门简化为两室中心间的被动运输。<code>tick=π/p</code>，<code>modulus=2p</code>。输入的 <code>ticks</code> 是安全整数，表示终点局部指针相对起点局部指针的角差刻度。跨盘时已计入标架改变。返回值含 <code>from,modulus,tick,step,order,componentSize,stateCount</code> 和三个方法。</p>
+<ul>
+<li><code>offset(to)</code> 为目标室可达刻度关于 <code>step</code> 的最小非负余数，不连通返回 <code>null</code>。同一连通分量的每间房都可达 <code>order</code> 个方向，提升图状态总数为 <code>componentSize*order</code>。</li>
+<li><code>canReach(to,ticks)</code> 用同余判定。<code>shortestPath(to,ticks)</code> 返回满足相位的最短边号数组，不可达为 <code>null</code>。列表外的房号会抛错。</li>
+<li>目标若为原室，角差可以直接拿来和有向面积核对。开门、墙宽及圆盘净空是不同条件。见<a href="tiling.html">镶嵌分册第 12 节</a>。</li>
+</ul>
+<pre class="js"><code>const rooms = g.createTiling({p:5,q:4})
+const ids = rooms.neighborhood(rooms.root,2).map(r=&gt;r.id)
+const routes = rooms.pointerRoutes(rooms.root,ids,{passages:&#39;all&#39;})
+console.log(routes.shortestPath(rooms.root,2)) // [0,1,1,0]
+console.log(routes.canReach(rooms.root,1))     // false</code></pre>
+<h2 id="固定步长与转角">9　固定步长与转角</h2>
+<p>操作顺序固定为平行移动一步，再主动转角。<code>classifyWalk</code> 等通用轨迹接口要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mi>ℓ</mi><mo>≤</mo><mn>700</mn></mrow><annotation encoding="application/x-tex">0\le k\ell\le700</annotation></semantics></math></span>。常规分类与周期设计在正的 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>ℓ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ell/2</annotation></semantics></math></span> 落入非正规数范围时拒绝计算。周期、步数及循环下标应为安全整数。数学上的闭合充要条件和自交证明见<a href="mechanisms.html#topic-a">专题 A</a>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>criticalTurn(step)</code></td>
+<td>椭圆和双曲型之间的正临界转角</td>
+</tr>
+<tr>
+<td><code>stepTurn(pose,step,turn)</code></td>
+<td>从姿态做一次操作，步长非负，输出新姿态</td>
+</tr>
+<tr>
+<td><code>classifyWalk(step,turn)</code></td>
+<td>返回 <code>kind,bounded,h,criticalTurn,nearCritical,criticalResolved,step,turn</code> 及分型参数。<code>h</code> 为半迹</td>
+</tr>
+<tr>
+<td><code>walkDistance(step,turn,n)</code></td>
+<td>从起点到第 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n\ge0</annotation></semantics></math></span> 站的真距离，不必先在盘中表示该站</td>
+</tr>
+<tr>
+<td><code>closedWalk(step,p,q)</code></td>
+<td><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>p</mi><mo stretchy="false" form="postfix">|</mo><mi>/</mi><mi>q</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\lvert p\rvert/q\le1/2</annotation></semantics></math></span>、正步长，符号化设计周期轨道，自动约分</td>
+</tr>
+<tr>
+<td><code>proveWalk(step,turn,opts)</code></td>
+<td>严格按原始二进制实数解释的区间复核，见下文</td>
+</tr>
+<tr>
+<td><code>nearestWalkReturn(step,turn,maxSteps=1024)</code></td>
+<td>有限步数内的近似回归，给 <code>steps,revolutions,distance,nearCritical,phaseResolution,numericOnly</code>。<code>maxSteps</code> 至少 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>静止 <code>stationary</code> 给 <code>positionPeriod:1</code>。椭圆型 <code>elliptic</code> 给 <code>centralAngle,rotationNumber,radius,apothem,centerBearing,backtrack</code>。抛物型 <code>parabolic</code> 给 <code>ideal</code>。双曲型 <code>hyperbolic</code> 给 <code>translationLength,axisDistance,attracting,repelling</code>。所有中心方位和理想点均在<strong>初始标架</strong>下。<code>nearCritical</code> 为精度提醒，<code>criticalResolved</code> 表示临界角是否能在当前分辨率下编码。数值上的回归不能证明真旋转数有理。</p>
+<p>设计对象给 <code>step,turn,numerator,period,centralAngle,winding,radius,apothem,signedArea,crossings,turnResolved</code>。<code>crossings</code> 是不计端点的相交边对数，须在安全整数范围。<code>at(index,initial=pose())</code> 按符号相位直接采样转完之后的姿态，允许负下标。<code>crosses(i,j)</code> 检查以该两顶点为起点的边是否严格交叉。<code>turnResolved=false</code> 时，舍入后的主动角不能可靠重现设计值。</p>
+<pre class="js"><code>const star = g.closedWalk(0.8, 2, 5)
+console.log(star.period, star.crossings)   // 5, 5
+console.log(star.at(5))                    // {point:{x:0,y:0},heading:0}
+console.log(g.walkDistance(1, Math.PI/2, 4)) // 约 0.8744625762</code></pre>
+<h3 id="转角的存档语义">转角的存档语义</h3>
+<p>普通计算把 <code>Math.PI</code> 当作半周标志，可以按临界公式为抛物轨道定标。若要复核存入文件的<strong>字面值</strong>，用 <code>proveWalk(step,turn,{maxSteps=1024,maxBits=512})</code>。输入的每个有限二进制数，包括 <code>Math.PI</code>，都作为它表示的精确有理数，初始 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span> 按实数开方。<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mi>ℓ</mi><mo>≤</mo><mn>700</mn></mrow><annotation encoding="application/x-tex">0\le k\ell\le700</annotation></semantics></math></span>，步数上限是正安全整数，精度上限是 64 至 2048 的整数。参见<a href="mechanisms.html#literal">专题 A.7</a>。</p>
+<ul>
+<li><code>status:'certified'</code> 时给 <code>bits,kind,bounded,positionPeriod,framePeriod,halfTraceGap,rotationNumber,firstCrossing,nearest</code>。<code>halfTraceGap</code> 是半迹绝对值减 1 的外包，<code>rotationNumber</code> 是有向中心转数的外包，仅椭圆型有值。各区间端点均为双精度。浮点输出区间可能包含 0 或简单分数，严格分类使用舍入前的界。</li>
+<li>周期为 <code>null</code> 表示无周期。正步长下只有 <code>elliptic,hyperbolic</code> 两类，均无严格周期。<code>stationary</code> 的位置周期为 1，只有转角恰为 0 才有标架周期 1。<code>firstCrossing</code> 是已走 <code>maxSteps</code> 条边中首次与第 0 条边发生真交的零基边号，若无交为 <code>null</code>。</li>
+<li><code>nearest</code> 给最早的最小距离步号 <code>steps</code>、有符号最近整圈数 <code>revolutions</code>（非椭圆型为 <code>null</code>）与物理距离区间 <code>distance</code>。预算内无法确定返回 <code>{status:'inconclusive',bits,reason:'precision'}</code>。这不预测逐步浮点积分后的舍入漂移。</li>
+<li>设计轨道的 <code>returnWindow(maxSteps=period)</code> 要求上限不少于最短周期。返回 <code>{maxSteps,bits,lower,upper,safeTurnError}</code>。两侧分界各给精确的有向中心转数分数字符串 <code>rotation</code>、竞争步号 <code>competingStep</code> 和与精确设计角之间的正弧度差区间 <code>margin</code>。共同的转角误差严格小于 <code>safeTurnError</code> 时，最早最接近原点的仍是第 <code>period</code> 步。该结论固定步长与曲率，不能推出位置误差小于任意给定值。见<a href="mechanisms.html#window">专题 A.8</a>。</li>
+</ul>
+<pre class="js"><code>const target5 = g.closedWalk(1,2,5)
+const window5 = target5.returnWindow()
+console.log(window5.lower.rotation, window5.upper.rotation) // 3/8, 3/7
+const literal = g.proveWalk(1,2.586405579938002,{maxSteps:5})
+if (literal.status===&#39;certified&#39;) {
+  console.log(literal.nearest.steps, literal.nearest.distance) // 5, 约 3.51e-16
+}</code></pre>
+<h2 id="曲率反演与误差">10　曲率反演与误差</h2>
+<p>下表中 <code>infer…</code> 都<strong>不使用当前实例的已知曲率</strong>。它们使用标准化残差与二分，对可辨识输入返回 <code>{status,k,curvature,bracket,iterations}</code> 和附加量。<code>negative</code> 给 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>−</mi><msup><mi>k</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K=-k^2</annotation></semantics></math></span>，<code>flat-limit</code> 表示平坦或读数不足以区分平坦。<code>bracket</code> 是求根过程中 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> 的浮点区间，不代表测量置信度。明显不相容、非法或达到不可反演上极限时抛错。理论和反例见<a href="mechanisms.html#topic-d">专题 D</a>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>已知量和附加输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inferCurvature(a,b,C,c)</code></td>
+<td>铰链两臂、夹角及对边。另给 <code>flatChord,prediction,residual,nearSaturation</code></td>
+</tr>
+<tr>
+<td><code>inferTwoScale(r,c1,c2,R=2*r)</code></td>
+<td>两条同源射线上，半径 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">0&lt;r&lt;R</annotation></semantics></math></span> 的整弦长。返回共同 <code>angle</code> 及 <code>nearSaturation</code></td>
+</tr>
+<tr>
+<td><code>inferFromHolonomy(a,b,C,D)</code></td>
+<td>两臂、夹角及三角形无符号角亏，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>D</mi><mo>&lt;</mo><mi>π</mi><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">0\le D&lt;\pi-C</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>closureDistance(step,n,turn=2π/n)</code></td>
+<td>在<strong>本实例</strong>的曲率预测闭合距离。要求正步长，整数 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math></span>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mtext mathvariant="normal">turn</mtext><mo stretchy="false" form="postfix">|</mo><mo>≤</mo><mn>2</mn><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">0&lt;\lvert\text{turn}\rvert\le2\pi/n</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>inferClosure(step,n,d,turn=2π/n)</code></td>
+<td>同一可辨识角域，实测终点距离 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span>。另给 <code>flatDistance,prediction,residual,nearSaturation</code></td>
+</tr>
+<tr>
+<td><code>inferThreeStep(step,d2,d3)</code></td>
+<td>已知步长，未知但相同的两个主动角，第二和第三站到起点的距离。给 <code>absTurn,turnResolved,flatDistance,saturationDistance,nearSaturation</code>。退化时返回 <code>{status:'unidentifiable',reason,flatDistance,saturationDistance}</code></td>
+</tr>
+<tr>
+<td><code>hingeSensitivity(a,b,C,noise)</code></td>
+<td>在<strong>本实例</strong>的曲率求局部导数 <code>{c,dcda,dcdb,dcdC,dcdK,sigmaK}</code>。<code>noise</code> 的 <code>a,b,C,c</code> 表示独立标准差</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>residual</code> 为预测减观测。<code>nearSaturation</code> 提示读数逼近其理论上限，有限的点估计也可能没有有用的上界。三步反演中 <code>backtrack,triangle,straight,resolution</code> 分别表示半周往返、三步闭合、直行和可分辨范围太窄。只凭距离不能确定角的左右符号。</p>
+<p>下面四个接口返回 <code>{k:[lo,hi],curvature:[-hi²,-lo²]}</code>，区间按数值升序。允许无穷端点，空集返回 <code>null</code>。<code>errors</code> 为逐项绝对误差上限，均可省略，默认 0。矩形误差集允许独立组合，含浮点保护余量，未做全程向外舍入。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>调用</th>
+<th>允许误差字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curvatureBounds(a,b,C,c,errors)</code></td>
+<td><code>{a,b,C,c}</code>，误差区间中的臂与角必须全部合法</td>
+</tr>
+<tr>
+<td><code>twoScaleBounds(r,c1,c2,errors,R=2*r)</code></td>
+<td><code>{c1,c2}</code>。半径精确，弦长区间不碰退化点</td>
+</tr>
+<tr>
+<td><code>closureBounds(step,n,d,errors,turn=2π/n)</code></td>
+<td><code>{step,turn,distance}</code>。每次共用相同步长和转角。绝对转角区间可含 0，不得跨过 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2\pi/n</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>threeStepBounds(step,d2,d3,errors)</code></td>
+<td><code>{d2,d3}</code>，步长精确，自动考虑跨三步闭合点的区间</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="js"><code>const c = g.sideSAS(1,1,.9)
+console.log(c, g.inferCurvature(1,1,.9,c).curvature) // 约 .9823639723, -1
+const u = g.inferThreeStep(1, 1.7199082562630492, 2.1376646495300973)
+console.log(u.curvature, u.absTurn) // 约 -1, 1.2
+console.log(g.threeStepBounds(1,1.25,1,{d2:.001,d3:.001}).curvature)</code></pre>
+<h3 id="tilt-api">看不见竖直轴的三指针实验</h3>
+<p>这三个接口接受三维铰链。设 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math></span> 是从 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math></span> 指向 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math></span> 的测地线起向，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span> 是它们的空间夹角，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">e=(v-u\cos C)/\sin C</annotation></semantics></math></span>。探针按 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>e</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">u,e,(u+e)/\sqrt2</annotation></semantics></math></span> 排列。每根只读平行移动一周后与其自身初向的空间夹角。反射符号不可恢复，铰链平面近竖直时误差剧增。证明与极限见<a href="mechanisms.html#tilted">专题 D.9</a>。</p>
+<ul>
+<li><code>g.measureTiltedHolonomy(O,A,B)</code> 用本实例真实坐标模拟观测，三个点有 <code>{x,y,z}</code>，返回 <code>{a,b,C,deflections:[δ1,δ2,δ45]}</code>。臂长为乘积空间真长。重合臂端点、无法分辨的空间共线抛错。空间非共线但水平共线时读数全零。先在水平盘累计平行移动角，再计算各探针空间夹角。</li>
+<li><code>g.inferTiltedHolonomy(a,b,C,deflections)</code> 仅使用测量值。要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b&gt;0</annotation></semantics></math></span>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>C</mi><mo>&lt;</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0&lt;C&lt;\pi</annotation></semantics></math></span>，读数是三个 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\pi)</annotation></semantics></math></span> 角。正常返回 <code>{status:'negative',k,curvature,bracket,iterations,defect,inclination,horizontal,gram,condition,nearSaturation}</code>。<code>defect</code> 是水平三角形角亏，<code>inclination</code> 从水平面起算。<code>horizontal</code> 含水平 <code>{a,b,C}</code>，<code>gram</code> 按 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>11</mn></msub><mo>,</mo><msub><mi>G</mi><mn>12</mn></msub><mo>,</mo><msub><mi>G</mi><mn>22</mn></msub></mrow><annotation encoding="application/x-tex">G_{11},G_{12},G_{22}</annotation></semantics></math></span> 排列，<code>condition</code> 是投影 Gram 矩阵谱条件数。全零或精度不足返回 <code>{status:'unidentifiable',reason:'zero'|'resolution'}</code>。明显不相容抛 <code>RangeError</code>。极近饱和等输入会调用 256 位离线算法，<code>iterations</code> 在该分支统计区间残差求值次数。</li>
+<li><code>g.tiltedBounds(a,b,C,deflections,errors=[0,0,0],options={bits:192})</code> 视前三项为精确二进制常数。三项非负误差是独立的绝对角误差，取 64 至 2048 的整数位数。返回 <code>{k:[lo,hi],curvature:[Klo,Khi],bits}</code>，对读数盒内所有相容实解作向外舍入。<code>null</code> 表示已证无解。宽区间或无限界也可能源自区间过估或位数不足。浮点模拟读数转到此接口时，应把坐标和测量误差计入预算。零误差只证明所输入的数字，不包含其上游的舍入。这个函数适合编辑器、仪器读数确认和验收。</li>
+</ul>
+<pre class="js"><code>const O = {x:.1,y:-.2,z:1.5}
+const A = g.product.exp(O, {x:.6,y:0,z:.8})
+const B = g.product.exp(O, {x:0,y:1,z:0})
+const {a,b,C,deflections:deltas} = g.measureTiltedHolonomy(O,A,B)
+const result = g.inferTiltedHolonomy(a,b,C,deltas)
+if (result.status === &#39;negative&#39;) {
+  console.log(result.curvature, result.inclination) // 约 -1, 0.9272952180
+}
+const bounds = g.tiltedBounds(a,b,C,deltas,[.0001,.0001,.0001])
+console.log(bounds.curvature) // 约 [-1.00661, -0.99602]</code></pre>
+<h3 id="adaptive">用一根可调针改善弱方向分辨率</h3>
+<p>前三根读角存在误差时，直接拼出的矩阵可能不定。此时仍能估计其较小特征值的方向。若装置可在相同铰链上再测一次，按以下顺序操作。</p>
+<ol type="1">
+<li><code>g.planFourthProbe(deltas)</code> 返回 <code>{angle,indefinite}</code>。全零返回 <code>null</code>。角从 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> 向 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math></span> 计，模 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span> 等价。<code>indefinite</code> 表示首轮估计的行列式为负，不妨碍选择方向。</li>
+<li>沿这个方向复测同一环路。模拟时调用 <code>g.measureTiltedProbe(O,A,B,angle)</code>，返回单根针的无符号空间读角。</li>
+<li><code>g.inferAdaptiveHolonomy(a,b,C,deltas,fourth)</code> 返回与三针相同的估计结构。它假定第四针按同一份前三读数计算的方向摆放，新读数估算小特征值，首轮估计给出大特征值及方向。无法分辨或噪声过大时可返回 <code>unidentifiable</code>。点估计未验证全部误差盒相容。</li>
+<li>需要外包证明时，在 <code>tiltedBounds</code> 的最后一个选项对象增加 <code>probe:{angle,deflection,error:0}</code>。可以使用<strong>任意</strong>已知第四方向。定向区间按实际输入的精确二进制方向计算，若摆放有角度误差应在读数预算中额外计入至多两倍的方向误差。理由是同一旋转保持球面距离，初态与终态各贡献一次角距。</li>
+</ol>
+<pre class="js"><code>const fourthPlan = g.planFourthProbe(deltas)
+if (fourthPlan) {
+  const phi = fourthPlan.angle
+  const read = g.measureTiltedProbe(O,A,B,phi)
+  const adjusted = g.inferAdaptiveHolonomy(a,b,C,deltas,read)
+  const box = g.tiltedBounds(a,b,C,deltas,[1e-6,1e-6,1e-6],
+    {probe:{angle:phi,deflection:read,error:1e-6}})
+  console.log(adjusted.k,box.k) // 点估计约 1，区间覆盖 1
+}</code></pre>
+<p>该方案面向近竖直的弱信号。接近 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span> 的饱和读数优先查看带 <code>probe</code> 的严格区间。理论假设、实验和反例见<a href="mechanisms.html#adaptive">专题 D.10</a>及<a href="audit.html">独立审查第 15 节</a>。</p>
+<h2 id="变曲率和连续通行性">11　变曲率和连续通行性</h2>
+<p><code>curvaturePlan({vertices,toCurvature,mode='radial',anchor=origin,parents,attachments=[]})</code> 从当前 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding="application/x-tex">k_0</annotation></semantics></math></span> 出发。<code>vertices</code> 为非空点数组，<code>toCurvature</code> 也必须严格为负。按 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><msub><mi>k</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">k(t)=(1-t)k_0+tk_1</annotation></semantics></math></span> 插值。输入在创建时复制。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>模式</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scaled</code></td>
+<td>锁定所有盘坐标。真尺寸乘 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mi>/</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k_0/k(t)</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><code>radial</code></td>
+<td>锁定相对 <code>anchor</code> 的真半径和初始方位</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td><code>parents[i]</code> 为 −1 表示根，或引用下标更小的父点。父表与原顶点等长。保留树边真长和随动标架相对角</td>
+</tr>
+<tr>
+<td><code>fan</code></td>
+<td>按边界顺序传入严格凸多边形，首点固定，首边方向固定，保留所有边和从首点引出的对角线。最弱曲率端无法保持严格凸性时拒绝</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>attachments</code> 每项为 <code>{a,b,t}</code>，引用原顶点或前面已追加的点，在其测地段上按真弧长比例 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le t\le1</annotation></semantics></math></span> 追加一个材料点。此处的比例固定，不随时间参数改变。</p>
+<ul>
+<li><code>plan.mode,toCurvature,speedBounds,convexity</code> 是只读设定和界。速度用公共单位曲率图的弧长对 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> 求导。<code>fan</code> 模式的 <code>convexity</code> 含最弱端的 <code>k,angles,minTurn,allowance</code>，其他模式为 <code>null</code>。</li>
+<li><code>plan.at(t)</code> 要求 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le t\le1</annotation></semantics></math></span>，返回 <code>{k,curvature,points,headingDeltas,positionAllowances}</code>。真实距离须在 <code>g.create({curvature:frame.curvature})</code> 中测量。方向增量由初始帧到本帧，不能逐帧反复累加。</li>
+<li><code>plan.certifyPath(path,walls,radius,opts)</code> 中，路线为一个或多个点下标，墙为 <code>[[i,j],…]</code>。这里用的是下标，区别于静态碰撞的点坐标。<code>radius,margin</code> 均非负。<code>margin=0,maxIntervals=1024,maxDepth=32,scaleRadius=false</code>。中点预算至少 1，最大深度可为 0 至 52。启用同比缩放会连同安全余量一起缩放。</li>
+<li>返回 <code>status,evaluations,comparisons</code>。<code>clear</code> 给 <code>minimumMargin</code>，无墙时为正无穷。<code>blocked</code> 给 <code>witness</code>，其中有时间 <code>t</code>、曲率、路线与墙下标、各自最近点和比例、<code>distance,required</code>。<code>inconclusive</code> 给未解决 <code>interval</code>。数值余量属于工程估计，实数证明和反例见<a href="mechanisms.html#topic-e">专题 E</a>。</li>
+</ul>
+<pre class="js"><code>const v = g.regularPolygon(g.origin,4,1)
+const plan = g.curvaturePlan({
+  vertices:v, mode:&#39;fan&#39;, toCurvature:-4,
+  attachments:[{a:0,b:1,t:.5}, {a:2,b:3,t:.5}]
+})
+console.log(plan.at(.5).curvature) // -2.25
+console.log(plan.certifyPath([4,5], [[1,2],[3,0]], .2).status) // clear</code></pre>
+<h3 id="离线区间判定">离线区间判定</h3>
+<p><code>plan.provePath(path,walls,radius,opts)</code> 具有相同输入及额外选项 <code>bits=160</code>，为 64 至 2048 的整数。它用定点向外舍入、实数曲率平方根和整数段距判定，直接从原始输入推导，计算量高于 <code>certifyPath</code>。详见<a href="mechanisms.html#proof">专题 E.8</a>。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>输出</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公共 <code>status,bits,evaluations,comparisons</code></td>
+<td>状态、定点小数位数、取样次数和段对检查次数</td>
+</tr>
+<tr>
+<td><code>clear</code> 与 <code>minimumMargin</code></td>
+<td>理想变形全程物理净空减阈值的正下界，空墙表为正无穷</td>
+</tr>
+<tr>
+<td><code>blocked</code> 与 <code>witness</code></td>
+<td>给 <code>t,pathIndex,wallIndex,distanceUpper,requiredLower</code>，在该时刻物理最短距离的上界严格小于所需阈值下界</td>
+</tr>
+<tr>
+<td><code>inconclusive</code> 与 <code>interval,reason</code></td>
+<td>未决时间区间。<code>budget</code>、<code>depth</code>、<code>precision</code> 分别指细分预算、深度和无法严格分离的数值范围，后者包括恰切</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="js"><code>const proof = plan.provePath([4,5],[[1,2],[3,0]],.2,{bits:160})
+console.log(proof.status) // clear</code></pre>
+<p>证明对象使用原始二进制输入所定义的实数族。<code>at(t)</code> 舍入后的实际碰撞形状仍需单独留余量。<code>inconclusive</code> 应视为需要检查，不能直接放行。</p>
+<p>本例仅把左右两整边视为墙。真实门还须补上门框的两小段。连续净空检验只对传入的路线、墙和半径生效。</p>
+</article>
+        <footer><a href="collision.html">← 求交与碰撞</a><a href="#top">回到顶部</a><a href="integration.html">接入指南 →</a></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

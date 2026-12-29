@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>FP.renderer · WebGL2 checks</title>
+<style>html{background:#132023;color:#bdcfbf;font:14px/1.6 Consolas,monospace}body{max-width:1000px;margin:1rem auto}canvas{max-width:100%}pre{white-space:pre-wrap}</style>
+<h1>FP.renderer · WebGL2</h1>
+<canvas width="401" height="251" id="view"></canvas>
+<pre id="result">RUNNING</pre>
+<script>window.addEventListener('error',e=>{document.getElementById('result').textContent='ERROR '+e.message+' '+(e.error?.stack??'')})</script>
+<script src="report.js"></script>
+<script src="../renderer.js"></script>
+<script src="../demo/laboratory.js"></script>
+<script src="../demo/scene.js"></script>
+<script src="gpu-cases.js"></script>
+<script src="gpu-air.js"></script>
+<script src="gpu-light.js"></script>
+<script src="gpu-post.js"></script>
+<script src="gpu-doors.js"></script>
+<script src="gpu-lines.js"></script>
+<script src="profile.js"></script>
+<script src="browser.js"></script>
+</html>

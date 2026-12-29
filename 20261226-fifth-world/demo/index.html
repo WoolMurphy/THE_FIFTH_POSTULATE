@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101d1e">
+  <title>第五条公设 · 回水岭复线</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M24 2 Q29 12 44 17 Q34 25 36.4 41 Q24 34 11.6 41 Q14 25 4 17 Q11 15 16 11" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M24 3Q23 19 36.4 41M4 17Q24 24 44 17M24 3Q25 19 11.6 41" fill="none" opacity=".7" stroke="currentColor"/>
+    <circle cx="24" cy="22" r="2.6" fill="currentColor"/>
+  </symbol>
+</defs></svg>
+<section id="cover" aria-label="主菜单">
+  <div id="plate" aria-hidden="true"><canvas id="cover-art"></canvas></div>
+  <div class="rules" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <div class="cover-release"><svg class="crest"><use href="#logo"/></svg>回水岭地线实验站<span></span>销站交接卷</div>
+    <div class="heading">
+      <p class="folio">复&emsp;线<span>档案 11 / 06</span></p>
+      <h1>第五条公设</h1>
+      <div class="eng">THE FIFTH POSTULATE</div>
+    </div>
+    <div class="letter">
+      <p>请把我第二天出来的时间，<br>接在头一天进去的那一行。</p>
+      <div>秦 苹 <span>来信节录</span></div>
+    </div>
+    <div class="cover-nav">
+      <button id="resume" class="primary" hidden>继续复测</button>
+      <button id="begin" class="primary">进站复测 <span>→</span></button>
+      <button id="cover-files" class="ghost">读取记录</button>
+      <button id="cover-help" class="ghost">操作说明</button>
+    </div>
+    <div class="cover-bottom">第一人称空间解谜<span>·</span>离线关卡走查版<span>·</span><button id="cover-lab" class="plain">打开样片柜 ↗</button></div>
+  </div>
+</section>
+<main id="game" hidden>
+  <header>
+    <button id="home" class="brand plain" title="回到封面" aria-label="回到封面">
+      <svg class="crest"><use href="#logo"/></svg><span>第五条公设</span>
+    </button>
+    <div class="chapter" aria-live="polite"><span id="chapter"></span><b id="chapter-title"></b></div>
+    <nav aria-label="现场工具">
+      <button id="map-toggle" aria-pressed="false">寻路 <kbd>M</kbd></button>
+      <button id="ruler">量尺 <kbd>R</kbd></button>
+      <button id="book">随身夹 <span id="bag-count">0</span></button>
+      <button id="files">存档</button>
+      <button id="help">帮助</button>
+    </nav>
+  </header>
+  <div class="workspace">
+    <section class="stage" id="stage" aria-label="第一人称现场">
+      <canvas id="viewport" tabindex="0" aria-label="第一人称视野。可用键盘移动，或按 M 按照地面路线直接走近一个目标。"></canvas>
+      <div id="place-band"><span class="signal"></span><span id="place"></span></div>
+      <button id="sight" aria-pressed="false" aria-keyshortcuts="V" title="仅看现场，保留行走与转身。V 或 Esc 返回">收起夹板　V</button>
+      <div id="route-tip" hidden></div>
+      <div id="stage-keys"><span><kbd>W A S D</kbd> 行走</span><span><kbd>← →</kbd> 或拖动转身</span><span><kbd>E</kbd> 操作</span><span>点击物件牌走近</span></div>
+      <section id="map" hidden aria-label="巡站图">
+        <div class="map-plot"><canvas id="plan"></canvas><div id="map-note">圆盘测绘图 · 点击标号前往</div></div>
+        <div class="map-menu">
+          <div class="map-head"><h3>走近物件</h3><button id="map-close" aria-label="收起寻路">×</button></div>
+          <p>沿地面引路，抵达后另行操作。</p>
+          <div id="destinations"></div>
+          <label class="check"><input id="keep-map" type="checkbox"> 抵达后保持地图</label>
+        </div>
+      </section>
+      <div id="message" aria-live="polite">
+        <span id="message-title"></span><div id="message-text"></div>
+      </div>
+    </section>
+    <aside id="console" aria-label="复测夹板">
+      <section class="assignment">
+        <div class="eyebrow"><span id="paper-label">现场工单</span><span id="status"></span></div>
+        <h2 id="job"></h2>
+        <p id="task"></p>
+        <p id="extra" hidden></p>
+        <details id="observation"><summary>器件说明</summary><p id="observe"></p></details>
+      </section>
+      <section id="instrument">
+        <button id="enlarge" title="展开图板" aria-label="展开图板">
+          <canvas id="meter"></canvas><span>放大 ⤢</span>
+        </button>
+        <div id="meter-label" class="sr" aria-live="off"></div>
+        <div id="readouts"></div>
+      </section>
+      <div class="aid-bar"><button id="hint">提示</button><button id="reset">复位器件</button></div>
+      <div class="actions">
+        <div class="action-head"><span id="selected">选择物件</span><button id="choose" class="text-btn">寻路 ↗</button></div>
+        <div id="verbs"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head"><h2 id="modal-title"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="modal-body"></div>
+  <div id="modal-actions"></div>
+</dialog>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<script type="application/json" id="copies">{}</script>
+<noscript>这份离线关卡走查需要启用 JavaScript。</noscript>
+<script src="../src/story.js"></script>
+<script src="../src/survey.js"></script>
+<script src="../src/layout.js"></script>
+<script src="../src/instruments.js"></script>
+<script src="../src/jobs.js"></script>
+<script src="../src/puzzles-a.js"></script>
+<script src="../src/puzzles-b.js"></script>
+<script src="../src/relay.js"></script>
+<script src="../src/navigation.js"></script>
+<script src="../src/field.js"></script>
+<script src="../src/workshop.js"></script>
+<script src="../src/workshop-extra.js"></script>
+<script src="../src/workshop-closing.js"></script>
+<script src="../src/runtime.js"></script>
+<script src="optics.js"></script>
+<script src="materials.js"></script>
+<script src="fixtures.js"></script>
+<script src="scene.js"></script>
+<script src="diagrams.js"></script>
+<script src="extras.js"></script>
+<script src="closing.js"></script>
+<script src="cabinet.js"></script>
+<script src="cover.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

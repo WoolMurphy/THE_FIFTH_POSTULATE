@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1515">
+  <title>第五条公设 · THE FIFTH POSTULATE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/instrument.css">
+</head>
+<body>
+  <main id="game" data-mode="title" aria-label="第五条公设">
+    <div id="viewport" tabindex="-1" aria-label="第一人称现场，按 Esc 暂停" hidden></div>
+    <section id="title" aria-labelledby="game-name">
+      <canvas id="dial" aria-hidden="true"></canvas>
+      <div class="frontplate">
+        <header class="station">
+          <svg viewBox="0 0 52 48" width="44" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M26 2 49 19 40 46 12 46 3 19Z M3 19Q26 36 49 19 M12 46Q24 21 26 2Q28 21 40 46 M9 38H43"/>
+            <circle cx="26" cy="28" r="4" fill="currentColor"/>
+          </svg>
+          <div>回水岭地线实验站<small>HUI SHUI LING &nbsp; / &nbsp; 1976</small></div>
+        </header>
+        <div class="wordmark">
+          <h1 id="game-name">第五条公设</h1>
+          <p lang="en">THE FIFTH POSTULATE</p>
+        </div>
+        <nav id="main-menu" aria-label="主菜单"></nav>
+        <div class="menu-keys"><span>↑ ↓</span> 选择&nbsp;&nbsp;&nbsp; <span>Enter</span> 确认</div>
+      </div>
+      <div class="dial-stamp" aria-hidden="true">光学校准仪　/　05 <i></i> <span id="curvature-stamp">K = ?</span></div>
+    </section>
+    <section id="hud" aria-label="现场状态" hidden>
+      <div class="hud-left">
+        <div id="location"></div>
+        <div id="objective"></div>
+        <div id="route" role="status"></div>
+      </div>
+      <div class="hud-right">
+        <span id="stats"></span>
+        <span id="power"></span>
+        <span id="held"></span>
+        <span id="earned" role="status" hidden></span>
+      </div>
+      <div id="labels" aria-hidden="true"></div>
+      <div id="reticle" aria-hidden="true"><b></b></div>
+      <div id="readouts">
+        <div id="focus-info" aria-hidden="true"></div>
+        <div id="look-info"></div>
+        <div id="captions" role="status"></div>
+      </div>
+      <div id="focus-readout" class="sr-only" role="status" aria-atomic="true"></div>
+      <div id="probe" hidden>
+        <canvas id="echogram" width="400" height="400" aria-hidden="true"></canvas>
+        <div id="probe-reading" role="status"></div>
+      </div>
+      <div id="commands"></div>
+      <div id="saved" aria-live="polite"></div>
+    </section>
+    <div id="overlays" hidden></div>
+    <div id="instrument" hidden></div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <div id="fatal" role="alert" hidden></div>
+    <noscript>运行《第五条公设》需要浏览器启用 JavaScript。</noscript>
+  </main>
+  <script src="vendor/geometry.js"></script>
+  <script src="vendor/renderer.js"></script>
+  <script src="vendor/world.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/profile.js"></script>
+  <script src="src/motion.js"></script>
+  <script src="src/charts.js"></script>
+  <script src="src/acoustics.js"></script>
+  <script src="src/homing.js"></script>
+  <script src="src/session.js"></script>
+  <script src="src/library.js"></script>
+  <script src="src/bench.js"></script>
+  <script src="src/guide.js"></script>
+  <script src="src/calibration.js"></script>
+  <script src="src/world-adapter.js"></script>
+  <script src="src/portfolio.js"></script>
+  <script src="src/view.js"></script>
+  <script src="src/instrument.js"></script>
+  <script src="src/title.js"></script>
+  <script src="src/atmosphere.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/probe.js"></script>
+  <script src="src/blueprints.js"></script>
+  <script src="src/plates.js"></script>
+  <script src="src/screens.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

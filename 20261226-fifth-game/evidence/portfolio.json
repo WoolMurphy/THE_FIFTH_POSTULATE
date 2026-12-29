@@ -1,0 +1,23 @@
+{
+  "entry": "play.html",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "version": "Edg/159",
+  "seed": {
+    "docs": 19,
+    "certified": 7
+  },
+  "bytes": 51931,
+  "preview": "复核　/　请确认\n迁入空槽\n返回\n\n文件内共有 22 份记录。可迁入 22 份，另有 0 个槽已占用。已有的槽位不会替换。\n\n空间不足时，部分记录可能只在本页有效。请保留原文件。\n\n只填空槽\n取消",
+  "committed": "记录卷　/　换电脑或移动游戏\n整册迁移\n返回\n\n把当前的自动与手动存档、首次到访、研究档案、成就和试片装进一份本地文件。\n\n每槽只带一份可用记录。旧副本、画面设置和键位留在原浏览器。迁入时只填空槽，既有档案整份保留。\n\n已保存 22 份　·　跳过 0 份　·　仅本页 0 份　·　失败 0 份。可回到标题继续调查。\n\n导出整册\n选择整册文件\n返回存档管理",
+  "cold": {
+    "docs": 19,
+    "certified": 7,
+    "chapters": 8,
+    "ending": "witness",
+    "trial": "rule",
+    "prior": "r4",
+    "brightness": 1,
+    "light": "KeyF"
+  },
+  "passed": true
+}

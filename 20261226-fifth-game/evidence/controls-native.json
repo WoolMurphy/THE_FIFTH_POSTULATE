@@ -1,0 +1,21 @@
+{
+  "entry": "play.html",
+  "file": true,
+  "native": true,
+  "checks": [
+    "FOV, high quality, rendering backend and settings keys",
+    "Mouse drag, yaw and pitch, inverted vertical input and right-button inspection",
+    "Walk and sprint speeds, blind homing, field journal and nested back navigation",
+    "Switching to a second local tab pauses play and clears held keys",
+    "Manual slot, browser download, cancel and delete, malformed import rejected, confirmed import restored",
+    "DPR 1.25, resize, help page keyboard reading and resume"
+  ],
+  "version": "Edg/159",
+  "sha256": "6d1ecfacb1ab637f539c5eb9c00866bd69c30787ab97113f892abe6e2b6d18f8",
+  "volumeLights": 1,
+  "walk": 0.4560860001806602,
+  "run": 0.7856178032449043,
+  "exportBytes": 3084,
+  "resized": 800,
+  "errors": []
+}

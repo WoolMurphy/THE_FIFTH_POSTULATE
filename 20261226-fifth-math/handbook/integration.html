@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>接入指南 · 第五条公设</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body class="reader" id="top">
+  <a class="skip" href="#article">跳到正文</a>
+  <header>
+    <a class="home" href="../index.html"><img alt="" width="28" height="28" src="seal.svg">第五条公设</a>
+    <span class="series">GEOMETRY　/　07　接入指南</span>
+    <a href="../examples/lab.html">几何实验台 ↗</a>
+  </header>
+  <div class="library">
+    <nav class="volume" aria-label="手册分册"><a href="foundations.html">数学基础</a>
+<a href="mechanisms.html">五个专题</a>
+<a href="tiling.html">正镶嵌与迷宫</a>
+<a href="quotient.html">八边形商面</a>
+<a href="collision.html">求交与碰撞</a>
+<a href="api.html">接口手册</a>
+<a href="integration.html" aria-current="page">接入指南</a>
+<a href="audit.html">独立审查</a>
+<a href="validation.html">验证指南</a></nav>
+    <div class="layout">
+      <aside>
+        <details open id="navigation">
+          <summary>本篇目录</summary>
+          <nav aria-label="本篇目录"><ol><li><a href="#先用可复现的路线对齐坐标">1　先用可复现的路线对齐坐标</a></li>
+<li><a href="#面向实时渲染">2　面向实时渲染</a><div><a href="#相机视线与参考命中">2.1　相机、视线与参考命中</a><a href="#两条一致的观察路径">2.2　两条一致的观察路径</a><a href="#矩阵方向">2.3　矩阵方向</a><a href="#gpu-test">2.4　让 WebGL2 回答这两条约定是否一致</a></div></li>
+<li><a href="#面向关卡设计">3　面向关卡设计</a><div><a href="#房号门号和几何缓存">3.1　房号、门号和几何缓存</a><a href="#把谜题量换成几何输入">3.2　把谜题量换成几何输入</a></div></li>
+<li><a href="#面向交互和存档">4　面向交互和存档</a><div><a href="#输入折线与指针">4.1　输入、折线与指针</a><a href="#跨盘与回放">4.2　跨盘与回放</a><a href="#从碰撞终点提交局部坐标">4.3　从碰撞终点提交局部坐标</a></div></li>
+<li><a href="#版本坐标图和时间边界">5　版本、坐标图和时间边界</a></li></ol></nav>
+        </details>
+        <div class="source"><a href="../docs/integration.md">Markdown 原稿 ↗</a></div>
+      </aside>
+      <main id="article">
+        <article><h1 id="接入指南-渲染关卡与交互">接入指南 · 渲染、关卡与交互</h1>
+<p>本目录只注册 <code>globalThis.FP.geometry</code>。其他系统可先把 <a href="../geometry.js">geometry.js</a> 复制到自己的静态目录，或直接用相对路径引入。所有下列片段围绕同一条可运行路径编写。<a href="../examples/contract.cjs">examples/contract.cjs</a> 用本地校准墙、视线和规则房间模拟三个调用方，不依赖它们的最终实现。</p>
+<h2 id="先用可复现的路线对齐坐标">1　先用可复现的路线对齐坐标</h2>
+<p>在任务目录执行</p>
+<pre class="powershell"><code>node examples/contract.cjs
+node --test tests/contract.test.cjs</code></pre>
+<p>默认 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">K=-1</annotation></semantics></math></span>，<code>{5,4}</code> 正镶嵌，玩家从根室中心面向边 0，半径 0.15，门的真宽 0.72。前进一个房间中心距，换入邻室，再观察房内的校准墙。示例中将门外侧也纳入碰撞候选。</p>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>检查点</th>
+<th style="text-align: right;">本地样例结果</th>
+<th>如何定位问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>走出根室</td>
+<td style="text-align: right;">1.2537393258123561</td>
+<td>若只走约 0.556，误把盘半径当作真实弧长</td>
+</tr>
+<tr>
+<td>玩家与点射线的目标室</td>
+<td style="text-align: right;"><code>F1/5/4/c</code></td>
+<td>检查朝向基准、边号、是否用了反方向换图</td>
+</tr>
+<tr>
+<td>指针方位减玩家方位</td>
+<td style="text-align: right;">0.25 弧度</td>
+<td>检查是否把玩家的主动转角也加给了道具</td>
+</tr>
+<tr>
+<td>眼点到校准墙</td>
+<td style="text-align: right;">0.5</td>
+<td>交点在墙的弧长比例 0.5 处，NDC 约 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>眼点到画面底边中央所见地面</td>
+<td style="text-align: right;">3.24</td>
+<td>眼高 1.62，垂直视场 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math></span>，零俯仰</td>
+</tr>
+<tr>
+<td>两个 GPU 端点</td>
+<td style="text-align: right;"><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.544721</mn><mo>,</mo><mi>∓</mi><mn>0.304520</mn><mo>,</mo><mn>1.178751</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.544721,\mp0.304520,1.178751)</annotation></semantics></math></span></td>
+<td>使用局部单位双曲面，顺序是 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x,y,t</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>真实环境的相邻图未必把横跨后的玩家留在中心。存档至少保留 <code>{id,point,heading,pointer}</code> 及镶嵌符号、种子、父边算法、环概率、世界修订号和当前 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span>。若允许主动旋转，还要独立保存指针是否处于被动运输状态。指针若记录整周数，须另外保存展开角与路径依据。</p>
+<h2 id="面向实时渲染">2　面向实时渲染</h2>
+<h3 id="相机视线与参考命中">2.1　相机、视线与参考命中</h3>
+<pre class="js"><code>const g = globalThis.FP.geometry
+const eye = {x:0, y:0, z:1.62}
+const camera = g.product.camera({
+  position:eye, heading:0, pitch:0, roll:0, verticalFov:Math.PI/3, aspect:16/9
+})
+const d = camera.ray(0,-1)
+const floor = g.product.rayPlane(eye,d,0,8)
+console.log(floor.distance, camera.project(floor.point).y) // 3.24, 约 -1</code></pre>
+<p>鼠标以左上为原点时，用画布的显示矩形换算 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>−</mo><msub><mi>X</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>W</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>y</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>−</mo><msub><mi>Y</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">x=2(X-X_{\mathrm{left}})/W-1,\ y=1-2(Y-Y_{\mathrm{top}})/H</annotation></semantics></math></span>。若采样物理像素中心，加半像素后再除以<strong>同一种像素单位</strong>下的尺寸。射线长度、深度和水平投影长度是三个不同量。透视除法用对数向量的前向分量。距离雾、视距和跨物体最近命中用三维射线弧长。地面射程是三维弧长乘水平分量模。</p>
+<p>设眼点已通过保向等距变换移到盘心，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></span> 是<strong>同一局部标架</strong>中归一后的方向。三维弧长 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> 处的盘点、高度为</p>
+<p> <span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>V</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>h</mi><mi>s</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mfrac><msub><mi>V</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mi>h</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>s</mi><msub><mi>V</mi><mi>z</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">h=\lVert V_{xy}\rVert,\quad
+p(s)=\tanh(khs/2)\frac{V_{xy}}h,\qquad z(s)=z_0+s V_z .</annotation></semantics></math></span> </p>
+<p><span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math></span> 时直接取 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math></span>。以下 GLSL ES 3.00 函数只示范几何换算，调用者负责精度、曲面相交、剔除及着色。参数 <code>k</code> 为正。GPU 上的盘点不能作为 CPU 物理的永久位置。</p>
+<pre class="glsl"><code>vec3 pointOnProductRay(vec3 v, float s, float k, float eyeZ) {
+    float h = length(v.xy);
+    float x = 0.5 * k * s * h;
+    float factor = abs(x) &lt; 1.0e-3
+        ? 0.5 * k * s * (1.0 - x*x/3.0)
+        : tanh(x) / h;
+    return vec3(v.xy * factor, eyeZ + s * v.z);
+}</code></pre>
+<p>小参数分支为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mi>/</mi><mn>3</mn><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tanh(x)/x=1-x^2/3+O(x^4)</annotation></semantics></math></span>，阈值处首个遗漏相对项约 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.34</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.34\times10^{-13}</annotation></semantics></math></span>，低于普通单精度量化。半径接近 1 时径向损失会远大于这项截断误差。此处只作 CPU 数学接口示例，未替渲染模块决定任何 shader 管线。</p>
+<h3 id="两条一致的观察路径">2.2　两条一致的观察路径</h3>
+<ul>
+<li><strong>世界图。</strong> 在当前房间图里保留所有 CPU 点。传入真实眼点及其真实朝向给 <code>product.camera</code>。<code>rayWall</code> 也用世界图墙。</li>
+<li><strong>观察者图。</strong> <code>createView(eye,heading)</code> 把眼点投到盘心、前方投到 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math></span>，再在 <code>{x:0,y:0,z:eye.z}</code> 创建 <code>heading:0</code> 的相机。俯仰、滚转保留。所有世界点和方向用同一观察变换。不要再次扣除世界朝向。</li>
+</ul>
+<pre class="js"><code>const eye2 = {x:.23, y:-.08, z:1.62}
+const h2 = .72
+const a = {x:-.17, y:.2}, b = {x:.31, y:.07}
+const view = g.createView(eye2,h2)
+const gpu = new Float32Array(8)
+view.pack([a,b],{format:&#39;hyperboloid&#39;, output:gpu, offset:0, stride:4})
+gpu[3] = 0
+gpu[7] = 2.7
+console.log(gpu.length) // 8，每条记录为 x, y, t, z</code></pre>
+<p>图元端点用什么格式取决于下一次运算。测地线自身在 Klein 盘里是直线，线段的欧氏分数仍不是真弧长分数。屏幕投影不是全局 Klein 投影，墙顶和墙底在屏幕上也未必是直线。要验证一块墙，可先对比少量像素的 <code>product.rayWall</code>，再决定解析求交或自适应细分。纹理的水平量取墙段真弧长或其归一化比例 <code>u</code>，竖直量取 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></span>。多个面共边时采用统一采样点，避免各自舍入。</p>
+<p><strong>远处方向的打包。</strong> <code>format:'logSplit'</code> 输出 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>h</mi></msub><mo>,</mo><msub><mi>y</mi><mi>h</mi></msub><mo>,</mo><msub><mi>x</mi><mi>l</mi></msub><mo>,</mo><msub><mi>y</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">x_h,y_h,x_l,y_l</annotation></semantics></math></span>。<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>h</mi></msub><annotation encoding="application/x-tex">x_h</annotation></semantics></math></span> 为最接近 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 的 <code>Float32</code>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>l</mi></msub><annotation encoding="application/x-tex">x_l</annotation></semantics></math></span> 为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">x-x_h</annotation></semantics></math></span> 转为目标数组精度，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></span> 同理。高低位拆分只表示观察者图中同一根对数向量。可配合保留低位的算术、局部重建或高精度回读。在两个大而相近的量相减时，先求高位差、低位差再合并可以保留小位移。若第一步便在单精度中直接做 <code>hi+lo</code>，通常等价于只用高位。两根对数向量相减也不等于其终点的固有位移，位置比较仍须使用正确的度量。<a href="validation.html">误差探针</a>单独衡量存储误差，没有假定实际 GPU 会自动执行双精度算法。</p>
+<pre class="js"><code>const split = view.pack([b], {format:&#39;logSplit&#39;,output:new Float32Array(4)})
+const local = g.exp(g.origin,{x:split[0]+split[2],y:split[1]+split[3]})
+console.log(g.distance(b,view.fromLocal(local))) // 约 0</code></pre>
+<h3 id="矩阵方向">2.3　矩阵方向</h3>
+<p><code>toLorentzMatrix</code> 使用行主序、列向量，时间分量最后。若调用 WebGL 的 <code>uniformMatrix3fv(location,false,data)</code>，数据按列排。下面转换把矩阵存储顺序调整一次。未改变数学上的作用顺序，亦未把双曲面的 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> 当作普通高度。列序与 <code>transpose=false</code> 的要求参见 <a rel="noreferrer" href="https://registry.khronos.org/webgl/specs/latest/1.0/#5.14.10">Khronos WebGL 规范的矩阵接口</a>和它引用的 <a rel="noreferrer" href="https://registry.khronos.org/OpenGL/specs/es/2.0/es_full_spec_2.0.pdf#page=47">OpenGL ES 2.0 §2.10.4</a>。</p>
+<pre class="js"><code>function columnMajor(m) {
+  return new Float32Array([m[0],m[3],m[6], m[1],m[4],m[7], m[2],m[5],m[8]])
+}
+const gpuMatrix = columnMajor(g.toLorentzMatrix(g.isometry({x:.1,y:.2}, .7)))</code></pre>
+<p>尽量在 CPU 以双精度做观察者换图和必要的跨房间组合。长程洛伦兹推进在单精度中容易把两个大数相减，导致时间样向量的范数不再可靠。不能通过把越界点强行缩回圆盘来恢复正确位置。用 <code>precision</code> 检查局部位置量级，缩小批次的可见范围，或切到新的房间局部图。</p>
+<h3 id="gpu-test">2.4　让 WebGL2 回答这两条约定是否一致</h3>
+<p>打开<a href="../examples/webgl-check.html">本机数值校准页</a>。它把 §2.1 的 GLSL 函数原样编进顶点着色器，并把 §2.3 的列主序矩阵乘到独立的双曲面点上。通过变换反馈捕获两个 <code>vec3</code>，禁用光栅化后用 <code>getBufferSubData</code> 读回。未请求任何扩展。缓冲区接口和着色语言见 <a rel="noreferrer" href="https://registry.khronos.org/webgl/specs/latest/2.0/">Khronos WebGL 2.0 规范</a>与 <a rel="noreferrer" href="https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf#page=60">GLSL ES 3.00 的精度规定</a>。</p>
+<ul>
+<li>每个输入点先写 <code>Float32Array</code>。前四个分量为局部单位方向和真弧长，后三个为洛伦兹 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,Y,T)</annotation></semantics></math></span>。顶点步幅 28 字节，两个属性偏移 0 和 16 字节。输出分别为庞加莱点加高度、换图后的双曲面点。</li>
+<li>CPU 参考用 <code>product.rayAt</code> 和 <code>apply</code>，不把 GPU 的舍入结果当作基准。测试分支包括零路程、正负竖直、近竖直、小参数切换、一般斜视、三种曲率及两种矩阵定向。</li>
+<li>校准页首表只判定 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>s</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">ks\le5</annotation></semantics></math></span> 的固定样本。第二表专门保留超出局部盘安全范围的结果。出现半径 1 时，沿该方向的有限距离已经无法从这个单精度点恢复。需要换图、重算或传递局部对数量，不能把点钳回盘内当作命中。</li>
+<li>浏览器若没有提供 WebGL2，上方会明确说明未执行。回读会同步等待少量测试数据，仅供开发期校准。真实画面和硬件性能留给渲染模块验证。</li>
+</ul>
+<p>本次内置浏览器实际回读了 432 个局部样本，盘点差、绝对高度差、<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> 倍水平距离误差、矩阵换图盘点差的观察最大值依次约为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.42</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mo>,</mo><mn>8.40</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><mo>,</mo><mn>3.64</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><mo>,</mo><mn>2.09</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.42\cdot10^{-8},8.40\cdot10^{-7},3.64\cdot10^{-6},2.09\cdot10^{-7}</annotation></semantics></math></span>。远距轴向样本 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span> 时，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>14</mn><mo>,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">s=14,16</annotation></semantics></math></span> 分别反算为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14.070582</mn><mo>,</mo><mn>16.230067</mn></mrow><annotation encoding="application/x-tex">14.070582,16.230067</annotation></semantics></math></span>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">s=18</annotation></semantics></math></span> 首次观察到盘边界。这些读数包含该实现的着色器数学函数和上传舍入，不能据此给所有驱动或视线设同一硬阈值。</p>
+<h2 id="面向关卡设计">3　面向关卡设计</h2>
+<h3 id="房号门号和几何缓存">3.1　房号、门号和几何缓存</h3>
+<p>每一间房都有同一套局部墙端点。几何展开时用 <code>cover</code> 或 <code>patch</code> 取得从各局部盘到当前盘的 <code>room.transform</code>，用 <code>apply</code> 映射端点。实际穿门方向相反，由 <code>transition(id,i)</code> 给出。某一房间不会因为采用另一条生成路径而获得新编号。</p>
+<pre class="js"><code>const atlas = g.createTiling({p:5,q:4,parentMode:&#39;canonical&#39;})
+const around = atlas.walk(atlas.root,[0,1,1,0])
+const front = atlas.edge(atlas.root,0)
+const off = atlas.edge(front.id,front.back)
+console.log(around === atlas.root, front.key === off.key) // true true</code></pre>
+<ol type="1">
+<li><strong>持久层。</strong> 用 <code>(世界版本,房号)</code> 存每室状态。用 <code>edge.key</code> 存门锁、断电等共享边状态。若两门框需分别编号，可按较小房号一侧的边方向定义门框 0 和 1。</li>
+<li><strong>布局层。</strong> <code>edge.open</code> 是基础生成结果。额外门禁必须对两侧查询同一共享状态。<code>shortestPath</code> 走的是全开图。关门后另做图搜索，或使用 <code>neighborhood</code> 的 <code>passagesOnly:true</code>。业务门禁与基础生成不同的情况需要调用者自行过滤。</li>
+<li><strong>几何层。</strong> 以 <code>edge.key</code> 去重，同一墙只建立一次。居中门宽 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math></span> 由 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>W</mi><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f=(1-W/L)/2</annotation></semantics></math></span> 确定两门框，沿墙调用 <code>interpolate(a,b,f)</code> 和 <code>interpolate(a,b,1-f)</code>。真实门宽取决于真弧长。完整实现见 <code>wallPatch</code>。</li>
+<li><strong>覆盖层。</strong> 当前圆心为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>，本次移动上限 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span>，半径 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span>，允许解嵌 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>。墙查询需要覆盖至少 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>r</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">s+r+c</annotation></semantics></math></span> 加工程余量。若复用上一次以 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_0</annotation></semantics></math></span> 为中心的缓存，还需加上 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>,</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(P_0,P)</annotation></semantics></math></span>。别只看开门图，隔着薄墙的邻室也可能与身体的邻域相交。</li>
+<li><strong>换图层。</strong> 房号变化、墙端点移动、曲率实例更新或门切换时重建 <code>prepareWalls</code>。静态墙表在多个查询间可复用。使用 <code>maxRooms</code> 控制局部展开预算，超出时缩短视距或分段，在新局部图重建。</li>
+</ol>
+<p>当前的 <code>t.traceGeodesic</code> 直接检查 <code>t.edge</code> 所定义的门和统一门宽。额外可交互门禁未注入该追踪器。若自定义门禁，可按几何穿越记录检查每个 <code>crossing</code> 的 <code>from,side,point</code>，按真实横向位置截断。实体碰撞必须仍以实际墙段为准。</p>
+<h3 id="把谜题量换成几何输入">3.2　把谜题量换成几何输入</h3>
+<div class="table-scroll"><table>
+
+<thead>
+<tr>
+<th>目标</th>
+<th>推荐调用</th>
+<th>验收量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有理旋转数的五角星</td>
+<td><code>closedWalk(.8,2,5)</code></td>
+<td>5 步闭合，5 对严格交叉，最后姿态与最初一致</td>
+</tr>
+<tr>
+<td>某个无歧义的指针偏转</td>
+<td><code>regularForHolonomy(origin,5,-π/2)</code></td>
+<td>路线有向面积 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi/(2k^2)</annotation></semantics></math></span>，真实行走后主值 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-\pi/2</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>在规则房间里按圈数配角</td>
+<td><code>holonomyLattice(5,4,'dual')</code></td>
+<td>可达主值为 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">2\pi/5</annotation></semantics></math></span> 的整数倍。门必须允许环路</td>
+</tr>
+<tr>
+<td>用闭合误差量曲率</td>
+<td><code>inferClosure(1,4,d)</code></td>
+<td>共同转角 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math></span>，<span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">K=-1</annotation></semantics></math></span> 时 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≈</mo><mn>0.87446</mn></mrow><annotation encoding="application/x-tex">d\approx0.87446</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>无刻度转台</td>
+<td><code>inferThreeStep(1,d2,d3)</code></td>
+<td>两次转角须相同，回测必须在同一提升内</td>
+</tr>
+<tr>
+<td>改变曲率但锁定一间凸室墙长</td>
+<td><code>curvaturePlan({mode:'fan',…})</code></td>
+<td>附加门框、路径样点，校验每一条危险墙的全程净空</td>
+</tr>
+</tbody>
+</table></div>
+<p>纯图连通性不足以保证身体可通过。若相邻正房间只有居中门，其余墙完整，中心连线到墙的净空是 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mi>/</mi><mn>2</mn><mo>,</mo><mtext mathvariant="normal">connectorClearance</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(W/2,\text{connectorClearance})</annotation></semantics></math></span>。在这个值之外另留游戏容差。复杂室内物件要加入真实墙表重新验证。专题证明和限制见<a href="tiling.html">迷宫</a>、<a href="mechanisms.html">指针与反演</a>。</p>
+<h2 id="面向交互和存档">4　面向交互和存档</h2>
+<h3 id="输入折线与指针">4.1　输入、折线与指针</h3>
+<pre class="js"><code>function stepLocal(state, relative, distance, radius, walls, lookDelta) {
+  const facing = g.wrapAngle(state.heading + lookDelta)
+  const m = g.moveCircle(state.point, facing + relative, distance, radius, walls)
+  if (m.status === &#39;unresolved&#39;) return {state, movement:m, committed:false}
+  const next = {
+    ...state, point:m.point, heading:g.wrapAngle(facing + m.rotation),
+    pointer:g.wrapAngle(state.pointer + m.rotation)
+  }
+  return {state:next, movement:m, committed:true}
+}
+const tick = stepLocal({point:g.origin,heading:0,pointer:.4},Math.PI/2,.2,.1,[],.1)
+console.log(tick.state.pointer, tick.state.heading) // 约 0.4, 0.1</code></pre>
+<p>示例采用先转视线后移动。<code>relative=π/2</code> 是左移，后退可选 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span> 与非负长度。角点的速度投影不会主动扭动指针。若只从起点向终点直接运输，会漏掉滑动折线与最短弦之间的面积。<code>m.rotation</code> 已计入解嵌。解嵌若是读档修复，关卡可以单独选择是否把这段物理偏转计入谜题。</p>
+<ul>
+<li><code>blocked</code> 停在接触位，丢弃被挡分量。<code>limit</code> 可在预算允许时继续 <code>pending</code>，方向使用 <code>travelHeading</code>。<code>unresolved</code> 保留上一已确认的合法姿态，并记录墙号以便诊断。</li>
+<li>一次移动、关闭门和改曲率的顺序会改变结果。本示例使用静态几何快照完成一次移动，之后再处理变更。若门在同一帧扫过身体，需另加时间相关的碰撞逻辑。</li>
+<li>到达确切门缝时，坐标可同时属于两室。持有入射房号和接触边，按下一次真实运动的出射方向决定换盘。顶点扇区不能靠数组的先后次序打破平局。<code>contract.cjs</code> 为使验收明确，仅提交唯一内部归属，边界时抛出诊断。</li>
+</ul>
+<h3 id="跨盘与回放">4.2　跨盘与回放</h3>
+<pre class="js"><code>const seam = g.move(g.origin, 0, atlas.metrics.inradius)
+const cross = atlas.transition(atlas.root,0)
+const nextPose = g.applyPose(cross.transform,g.pose(seam,0))
+const nextPointer = g.applyAngle(cross.transform,seam,.25)
+console.log(g.wrapAngle(nextPointer-nextPose.heading)) // 约 0.25</code></pre>
+<p>在新盘中保存 <code>nextPose</code> 和 <code>nextPointer</code>。坐标系本身的旋转并非玩家主动转身。若沿已知路段依次跨多扇门，使用每一次穿过的方向或从 <code>cover</code> 候选图取得目标变换的逆。千万不要把同一次换图同时加入平行移动记录和画面朝向两次。</p>
+<p>长距离点射线可单独用 <code>traceGeodesic</code>。存初始射线和带弧长的跨边序列，在较早位置恢复时从同一初值追到指定参数。仅对房号回退，逆序取每个事件的 <code>back</code> 即可。若只保存终点和末端角，重新发射时横向误差约受 <span class="math-inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sinh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\sinh(ks)/k</annotation></semantics></math></span> 放大。关卡不宜把这种数值分歧伪装成拓扑异象。</p>
+<h3 id="从碰撞终点提交局部坐标">4.3　从碰撞终点提交局部坐标</h3>
+<p>若移动前后都在同一片展开图，可以把 <code>moveCircle</code> 的终点送给 <code>t.recenter</code>。下例把路径运输和图表旋转分开，足以验证朝向与自由指针相互独立。缝带或资源耗尽时交回诊断，由上层保留原状态和待处理的合法运动结果。长期存档仍用房号与局部坐标。</p>
+<pre class="js"><code>function commitInterior(t,state,movement) {
+  if (movement.status===&#39;unresolved&#39;) return {committed:false,state}
+  const chart=t.recenter(state.id,movement.point)
+  if (chart.status!==&#39;interior&#39;) return {committed:false,state,chart,movement}
+  const phase=movement.rotation+chart.rotation
+  return {committed:true,chart,state:{...state,id:chart.id,point:chart.point,
+    heading:g.wrapAngle(state.heading+phase),pointer:g.wrapAngle(state.pointer+phase)}}
+}
+{
+  const state = {id:atlas.root,...g.pose(),pointer:.25}
+  const move = g.moveCircle(state.point,0,atlas.metrics.centerDistance,.1,[])
+  const done = commitInterior(atlas,state,move)
+  console.log(g.wrapAngle(done.state.pointer-done.state.heading)) // 约 0.25
+}</code></pre>
+<p>这个小例故意用空墙表。投入关卡前，把实际门框和障碍交给 <code>moveCircle</code>。<code>recenter</code> 不知道哪些门开放，只有对合法运动终点换图才有物理意义。若要在缝带中继续移动，展开缓存需要覆盖当前点在带内的位置偏差。不要把可能略在室外的缝带点直接作为 <code>cover</code> 的中心。</p>
+<h2 id="版本坐标图和时间边界">5　版本、坐标图和时间边界</h2>
+<ul>
+<li>共享实例的方法是无状态几何计算。只读的镶嵌对象可持有内部缓存，房号仍由确定算法得到。准备墙句柄、函数和实例不能作为跨 Worker 的存档。传原始数据，在接收端重建。</li>
+<li><code>plan.at(t)</code> 的 <code>headingDeltas</code> 以初始帧为基准。手持物件若附着在材料点上，应加一次当前总增量，或加相邻两次总增量之差。自由飞行物不受这个约定约束。</li>
+<li>版本 1 的约定是完整负曲率地面乘普通高度。默认实例不包含任意识别的商面、局部曲率场、门户带的时空动力学或三维刚体系统。换图是等距坐标转换。自定义传送门的额外角度、奇偶性和拓扑标记应独立保存。</li>
+<li>细节索引见<a href="api.html">接口手册</a>，可复现实验及剩余风险见<a href="validation.html">验证指南</a>。</li>
+</ul>
+</article>
+        <footer><a href="api.html">← 接口手册</a><a href="#top">回到顶部</a><a href="audit.html">独立审查 →</a></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

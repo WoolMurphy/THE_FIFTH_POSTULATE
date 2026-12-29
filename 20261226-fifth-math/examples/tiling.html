@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>正镶嵌与房间路径 · 第五条公设</title>
+  <style>
+    :root {
+      --paper: #f5f1e6;
+      --sheet: #fbf9f2;
+      --ink: #1f3535;
+      --soft: #56665e;
+      --edge: #c8cabc;
+      --teal: #006c69;
+      --mint: #d9ede5;
+      --rust: #a33e1c;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 15px/1.55 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { width: min(1230px, 94%); margin: 0 auto; padding: 21px 0 36px; }
+    h1, h2, p, figure, dl, dd { margin: 0; }
+    h1, h2 { font-family: var(--serif); line-height: 1.25; }
+    h1 { font-size: clamp(26px, 3.1vw, 39px); letter-spacing: .04em; }
+    h2 { font-size: 21px; }
+    code, .number { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    code { font-size: 14px; overflow-wrap: anywhere; }
+    small, .note { color: var(--soft); font-size: 13px; }
+    button, select, input {
+      min-height: 38px; border: 1px solid #a5afa5; border-radius: 3px;
+      background: var(--sheet); color: var(--ink); font: inherit;
+    }
+    button, select { cursor: pointer; }
+    button { padding: 7px 15px; font-weight: 600; }
+    select, input { padding: 5px 9px; min-width: 0; width: 100%; }
+    button:enabled:hover, select:hover { border-color: var(--teal); background: var(--mint); }
+    button:disabled { opacity: .57; cursor: not-allowed; }
+    button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible,
+    #disk:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+    button.primary { color: white; background: var(--teal); border-color: var(--teal); }
+    button.primary:enabled:hover { background: #004e4c; }
+    [hidden] { display: none !important; }
+    .mast, .title, .row, .toolbar, .actions, .key, .legend, .control-head {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .mast, .title, .row, .control-head { justify-content: space-between; }
+    .mast {
+      padding: 0 0 11px; border-bottom: 1px solid var(--ink);
+      font: 600 13px/1.25 var(--mono); letter-spacing: .06em;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mast a { color: var(--teal); font: 14px "Microsoft YaHei", sans-serif; text-underline-offset: 4px; }
+    .brand span { font: 700 17px/1.3 var(--serif); letter-spacing: .12em; }
+    .brand svg { width: 27px; height: 27px; }
+    .title { padding: 21px 0 19px; align-items: flex-end; }
+    .title p { color: var(--soft); max-width: 35em; text-align: right; font-size: 14px; }
+    .toolbar {
+      flex-wrap: wrap; padding: 12px 0; border-block: 1px solid var(--edge);
+      gap: 12px 22px;
+    }
+    .toolbar label { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px; }
+    .toolbar select { min-width: 108px; }
+    #seed { width: 92px; }
+    #reset { margin-left: auto; min-width: 95px; }
+    .workspace {
+      display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(360px, 1fr);
+      gap: clamp(22px, 3.3vw, 48px); padding: 23px 0;
+    }
+    .figure {
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; min-width: 0; align-self: start; background: var(--sheet);
+      border: 1px solid var(--edge); padding: 14px;
+    }
+    .figure .row { width: 100%; gap: 8px; flex-wrap: wrap; }
+    .figure .row span:first-child { color: var(--teal); font-weight: 600; }
+    #disk {
+      display: block; width: min(100%, max(452px, 62vh)); height: auto;
+      overflow: visible; touch-action: manipulation;
+    }
+    .cell { fill: #f7f5ed; cursor: pointer; }
+    .cell.alt { fill: #f0eee5; }
+    .cell.current { fill: #e2f2eb; cursor: default; }
+    .cell.chosen { fill: #b4ddd2; }
+    .cell:not(.current):hover { fill: #cbe6dc; }
+    #overlay, #static, #ticks { pointer-events: none; }
+    .ring { stroke: #203d3d; stroke-width: 1.15; fill: none; }
+    .tick { stroke: #8b988c; stroke-width: .85; }
+    .axis { font: 15px var(--mono); fill: var(--soft); text-anchor: middle; }
+    .mesh, .solid, .route, .cycle, .selected-edge, .point-line {
+      fill: none; stroke-linejoin: round; stroke-linecap: round;
+    }
+    .mesh { stroke: #81978e; stroke-width: .9; }
+    .solid { stroke: var(--ink); stroke-width: 2.6; }
+    .route { stroke: var(--teal); stroke-width: 4.2; }
+    .cycle { stroke: var(--rust); stroke-width: 2.8; stroke-dasharray: 6 6; }
+    .selected-edge { stroke: var(--teal); stroke-width: 5; }
+    .blocked { stroke: var(--rust); }
+    .neighbor-label { text-anchor: middle; font: 600 16px var(--mono); fill: var(--ink); }
+    .neighbor-label.chosen { fill: #fff; }
+    .point-line { stroke: var(--rust); stroke-width: 3.6; }
+    .legend { flex-wrap: wrap; justify-content: center; gap: 5px 17px; margin: 0 0 8px; }
+    .key { gap: 6px; color: var(--soft); font-size: 13px; }
+    .key::before { content: ""; width: 22px; border-top: 3px solid var(--teal); }
+    .key.tour::before { border-top: 2px dashed var(--rust); }
+    .key.wall::before { border-color: var(--ink); }
+    .key.pointer::before { width: 0; border: 5px solid transparent; border-left: 13px solid var(--rust); }
+    figcaption { width: 100%; border-top: 1px solid var(--edge); padding-top: 10px; text-align: center; }
+    .panel { min-width: 0; }
+    .panel section { border-top: 1px solid var(--edge); padding: 17px 0; }
+    .panel section:first-child { padding-top: 2px; border: none; }
+    .panel section:last-child { padding-bottom: 0; }
+    .panel h2 { margin-bottom: 8px; }
+    .panel .control-head h2 { margin-bottom: 0; }
+    .control-head { flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    #current { color: var(--teal); font-size: 16px; display: block; }
+    .facts { display: flex; gap: 7px 20px; flex-wrap: wrap; margin-top: 9px; font-size: 13px; }
+    .facts .number { margin-left: 5px; font-size: 15px; }
+    #sides { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0; }
+    #sides button { min-width: 39px; min-height: 39px; padding: 4px; font-family: var(--mono); }
+    #sides button[aria-pressed=true] { background: var(--teal); color: #fff; border-color: var(--teal); }
+    #sides button.door-closed { border-bottom: 3px solid var(--rust); }
+    #sides button.door-closed[aria-pressed=true] { background: var(--rust); border-color: var(--rust); }
+    .details { display: grid; gap: 7px; margin: 10px 0; }
+    .details > div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 10px; }
+    dt { color: var(--soft); }
+    .details dt, .details dd { font-size: 14px; }
+    .details code { overflow-wrap: anywhere; }
+    .actions { margin-top: 14px; gap: 9px; }
+    .actions .primary { flex: 1 1 auto; }
+    .actions button { min-height: 43px; }
+    .rust { color: var(--rust); }
+    .teal { color: var(--teal); }
+    #tour { color: var(--rust); border-color: #b77256; }
+    #tour:enabled:hover { background: #f1e3d9; }
+    #feedback { border-left: 3px solid var(--teal); padding: 4px 0 4px 11px; margin-top: 11px; font-size: 14px; }
+    #feedback.warn { border-color: var(--rust); color: var(--rust); }
+    .result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 11px 0; }
+    .result dt { font-size: 13px; }
+    .result dd { font: 17px/1.45 var(--mono); color: var(--rust); }
+    .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-block: 1px solid var(--ink); padding: 16px 0; }
+    .metrics > div { padding: 0 15px; border-left: 1px solid var(--edge); }
+    .metrics > div:first-child { padding-left: 0; border: none; }
+    .metrics dt { font-size: 13px; }
+    .metrics dd { font: 20px/1.5 var(--mono); }
+    .footer { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 36px; margin-top: 18px; }
+    .footer p { font-size: 14px; }
+    .footer strong { color: var(--teal); }
+    details { border-top: 1px solid var(--edge); margin-top: 16px; padding-top: 12px; }
+    summary { cursor: pointer; font-weight: 600; }
+    form { display: flex; gap: 10px; align-items: center; margin-top: 9px; flex-wrap: wrap; }
+    form input { font-family: var(--mono); flex: 1 1 200px; }
+    #fatal, noscript { display: block; color: var(--rust); padding: 12px 0; }
+    @media (max-width: 950px) {
+      .workspace { grid-template-columns: minmax(0, 1fr) minmax(330px, .91fr); gap: 20px; }
+      .title { align-items: start; flex-direction: column; gap: 8px; }
+      .title p { text-align: left; }
+      .toolbar { gap: 10px; }
+      .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+      .metrics > div:nth-child(4) { padding-left: 0; border: none; }
+    }
+    @media (max-width: 760px) {
+      main { width: 92%; padding-top: 14px; }
+      .mast { font-size: 11px; }
+      .mast a { font-size: 13px; }
+      .brand span { font-size: 15px; }
+      .brand svg { width: 23px; height: 23px; }
+      .title { padding: 16px 0; }
+      .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+      .toolbar label { display: grid; gap: 3px; font-size: 13px; }
+      .toolbar select, #seed { width: 100%; min-width: 0; }
+      #reset { width: 100%; align-self: end; min-height: 38px; font-size: 14px; padding: 6px; }
+      .workspace { grid-template-columns: 1fr; padding: 16px 0; gap: 19px; }
+      .figure { padding: 10px; }
+      #disk { width: min(100%, 510px); }
+      .metrics > div { padding: 0 7px; }
+      .metrics dd { font-size: 16px; }
+      .footer { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 410px) {
+      .mast .number { display: none; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics > div:nth-child(4) { padding-left: 7px; border-left: 1px solid var(--edge); }
+      .metrics > div:nth-child(odd) { padding-left: 0; border: none; }
+      .result dd { font-size: 15px; }
+      .toolbar select { padding-left: 3px; padding-right: 2px; }
+      .actions button { font-size: 14px; padding: 6px 10px; }
+    }
+  </style>
+  <script src="../geometry.js" defer></script>
+  <script src="./tiling-lab.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mast">
+      <a class="brand" href="../index.html" style="text-decoration:none;color:inherit">
+        <svg viewBox="-16 -16 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle r="14.5"/><path d="M0 -11 A11.667 11.667 0 0 0 10.462 -3.399 A11.667 11.667 0 0 0 6.466 8.899 A11.667 11.667 0 0 0 -6.466 8.899 A11.667 11.667 0 0 0 -10.462 -3.399 A11.667 11.667 0 0 0 0 -11Z"/>
+          <circle r="2" fill="currentColor"/>
+        </svg>
+        <span>第五条公设</span>
+      </a>
+      <span><a href="lab.html">实验台</a>　<a href="../handbook/tiling.html">镶嵌推导 ↗</a></span>
+    </div>
+    <div class="title">
+      <h1>正镶嵌与房间路径</h1>
+      <p>点选一个房间，查看最少需要跨几条边。试着绕顶点一周，比较房号、坐标标架和指针的变化。</p>
+    </div>
+  </header>
+
+  <noscript>此页需要 JavaScript。启用后即可在本地运行，无需网络。</noscript>
+  <p id="fatal" role="alert" hidden></p>
+  <div class="toolbar" role="group" aria-label="镶嵌参数">
+    <label>正镶嵌
+      <select id="symbol">
+        <option value="5,4">{5, 4}　五边形</option>
+        <option value="7,3">{7, 3}　七边形</option>
+        <option value="3,7">{3, 7}　三角形</option>
+        <option value="4,5">{4, 5}　四边形</option>
+        <option value="5,5">{5, 5}　五边形</option>
+        <option value="8,3">{8, 3}　八边形</option>
+      </select>
+    </label>
+    <label>曲率 K
+      <select id="curvature">
+        <option value="-0.25">−1/4</option>
+        <option value="-1" selected>−1</option>
+        <option value="-4">−4</option>
+      </select>
+    </label>
+    <label>门状态
+      <select id="mode">
+        <option value="all">全部开放</option>
+        <option value="tree">最短路树</option>
+        <option value="seeded">种子迷宫</option>
+      </select>
+    </label>
+    <label id="seed-label" hidden>种子
+      <input type="number" id="seed" value="17" min="0" max="99999" step="1">
+    </label>
+    <button type="button" id="reset">重置实验</button>
+  </div>
+
+  <div class="workspace">
+    <figure class="figure">
+      <div class="row"><span>庞加莱单位盘</span><small id="room-count"></small></div>
+      <svg id="disk" xmlns="http://www.w3.org/2000/svg" viewBox="-326 -326 652 652" width="652" height="652"
+        role="group" tabindex="0" aria-label="局部盘。左右键选边，回车跨边" aria-describedby="key-help">
+        <defs><clipPath id="disk-clip"><circle r="296"/></clipPath></defs>
+        <circle r="296" fill="#e8e9df"/>
+        <g clip-path="url(#disk-clip)">
+          <g id="cells"></g>
+          <g id="static"></g>
+          <g id="overlay"></g>
+        </g>
+        <g id="ticks"></g>
+      </svg>
+      <div class="legend" aria-label="图例">
+        <span class="key">全开最短路</span><span class="key tour">顶点环</span>
+        <span class="key pointer">方向指针</span><span class="key wall" id="wall-key" hidden>实墙</span>
+      </div>
+      <figcaption class="note" id="key-help">盘心是当前房间。点邻室选边，点远室看路径。聚焦圆盘后用 ← → 选边，按 Enter 跨边。</figcaption>
+    </figure>
+
+    <aside class="panel" aria-label="房间诊断">
+      <section>
+        <div class="control-head">
+          <h2>当前房间</h2>
+          <small id="step-count"></small>
+        </div>
+        <code id="current"></code>
+        <div class="facts">
+          <span>距根室<span class="number" id="root-distance"></span></span>
+          <span>本室指针<span class="number" id="heading"></span></span>
+        </div>
+      </section>
+      <section>
+        <div class="control-head">
+          <h2>选择出口</h2>
+          <small>0 号边朝右，逆时针编号</small>
+        </div>
+        <div id="sides" role="group" aria-label="边号"></div>
+        <dl class="details">
+          <div><dt>标记房间</dt><dd><code id="target"></code></dd></div>
+          <div><dt>全开最短路</dt><dd id="route-text"></dd></div>
+          <div><dt>首步与回边</dt><dd id="edge-text"></dd></div>
+          <div><dt>换盘参数</dt><dd><code id="frame-text"></code></dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="primary" id="step">跨边</button>
+          <button type="button" id="undo" disabled>撤销</button>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+      <section>
+        <div class="control-head">
+          <h2>绕顶点一周</h2>
+          <button type="button" id="tour">顺时针走一圈</button>
+        </div>
+        <p class="note" id="tour-path"></p>
+        <dl class="result">
+          <div><dt>理论偏转 · rad</dt><dd id="expected"></dd></div>
+          <div><dt>最近实测 · rad</dt><dd id="observed">—</dd></div>
+        </dl>
+        <p id="tour-result" class="note" role="status" aria-live="polite"></p>
+      </section>
+    </aside>
+  </div>
+
+  <dl class="metrics" aria-label="单室几何数据">
+    <div><dt>真边长</dt><dd id="side-length"></dd></div>
+    <div><dt>内切半径</dt><dd id="inradius"></dd></div>
+    <div><dt>外接半径</dt><dd id="circumradius"></dd></div>
+    <div><dt>邻室中心距</dt><dd id="center-distance"></dd></div>
+    <div><dt>单室面积</dt><dd id="area"></dd></div>
+    <div><dt>整边开口净空</dt><dd id="clearance"></dd></div>
+  </dl>
+
+  <div class="footer">
+    <p><strong>路径与门。</strong> 最短路按全部边可跨计算，迷宫里可能遇墙。种子迷宫保留连通树，并用 0.15 的阈值额外开门。黑墙中间的开口占真边长 60%。此处只检查中心之间的拓扑移动。</p>
+    <p><strong>标架与角差。</strong> 每步先把指针平行移动到邻室中心，再用换盘变换表达同一位姿。参数依次为盘心像的 x、y 和朝向。角度归一到 [−π, π)。固定镶嵌时，调整曲率只改变实际尺度。</p>
+  </div>
+  <details>
+    <summary>用房号检查任意两室的路线</summary>
+    <form id="address-form">
+      <label for="address">目标房号</label>
+      <input id="address" type="text" maxlength="256" spellcheck="false" autocomplete="off">
+      <button type="submit">标记房间</button>
+    </form>
+    <p class="note" id="address-help" role="status"></p>
+  </details>
+</main>
+</body>
+</html>

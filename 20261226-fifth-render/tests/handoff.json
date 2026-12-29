@@ -1,0 +1,676 @@
+{
+  "scene": {
+    "curvature": -1,
+    "floor": {
+      "id": "floor",
+      "z": 2
+    },
+    "ceiling": {
+      "id": "ceiling",
+      "z": 4.5
+    },
+    "doors": [
+      {
+        "id": "gate",
+        "a": [
+          0.40540540540540543,
+          -0.43243243243243246
+        ],
+        "b": [
+          0.40540540540540543,
+          0.43243243243243246
+        ],
+        "bottom": 2,
+        "top": 4.5,
+        "mode": "lift",
+        "open": 0,
+        "interactive": true
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "meter",
+        "a": [
+          0.5405405405405406,
+          -0.24324324324324326
+        ],
+        "b": [
+          0.5405405405405406,
+          0.24324324324324326
+        ],
+        "bottom": 2,
+        "top": 4.5,
+        "interactive": true,
+        "material": "brass",
+        "data": {
+          "channel": 5
+        }
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "position": [
+          0,
+          0.07
+        ],
+        "z": 3.7,
+        "color": "#ffcb93",
+        "intensity": 1.1
+      }
+    ]
+  },
+  "viewport": [
+    9,
+    9
+  ],
+  "options": {
+    "quality": "low",
+    "near": 0.003,
+    "far": 5,
+    "resolutionScale": 1,
+    "mode": "depth"
+  },
+  "cases": [
+    {
+      "test": "front",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3,
+        "distance": 0.6931471805599453,
+        "interactive": true
+      }
+    },
+    {
+      "test": "screen-right",
+      "pixel": [
+        7,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3544380888143644,
+          -0.23629205920957624
+        ],
+        "z": 3,
+        "distance": 0.9099541672687629,
+        "interactive": true
+      }
+    },
+    {
+      "test": "negative-yaw",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": -0.5880026035475675,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3544380888143644,
+          -0.23629205920957624
+        ],
+        "z": 3,
+        "distance": 0.9099541672687629,
+        "interactive": true
+      }
+    },
+    {
+      "test": "screen-down",
+      "pixel": [
+        4,
+        7
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 2.537901879626703,
+        "distance": 0.8330592336507263,
+        "interactive": true
+      }
+    },
+    {
+      "test": "pitch-down",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": -0.5880026035475675,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 2.537901879626703,
+        "distance": 0.8330592336507263,
+        "interactive": true
+      }
+    },
+    {
+      "test": "translated-far",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          -0.2,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3,
+        "distance": 1.0986122886681096,
+        "interactive": true
+      }
+    },
+    {
+      "test": "screen-left",
+      "pixel": [
+        1,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3544380888143644,
+          0.23629205920957624
+        ],
+        "z": 3,
+        "distance": 0.9099541672687629,
+        "interactive": true
+      }
+    },
+    {
+      "test": "positive-yaw",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0.5880026035475675,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3544380888143644,
+          0.23629205920957624
+        ],
+        "z": 3,
+        "distance": 0.9099541672687629,
+        "interactive": true
+      }
+    },
+    {
+      "test": "screen-up",
+      "pixel": [
+        4,
+        1
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3.462098120373297,
+        "distance": 0.8330592336507263,
+        "interactive": true
+      }
+    },
+    {
+      "test": "pitch-up",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0.5880026035475675,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3.462098120373297,
+        "distance": 0.8330592336507263,
+        "interactive": true
+      }
+    },
+    {
+      "test": "translated-near",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0.2,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3,
+        "distance": 0.2876820724517809,
+        "interactive": true
+      }
+    },
+    {
+      "test": "vertical-up",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 1.5707963267948966,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "ceiling",
+        "position": [
+          0,
+          0
+        ],
+        "z": 4.5,
+        "distance": 1.5,
+        "interactive": false
+      }
+    },
+    {
+      "test": "vertical-down",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": -1.5707963267948966,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "floor",
+        "position": [
+          0,
+          0
+        ],
+        "z": 2,
+        "distance": 1,
+        "interactive": false
+      }
+    },
+    {
+      "test": "background",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 3.141592653589793,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": null
+    },
+    {
+      "test": "lift-half-center",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0.5,
+      "curvature": -1,
+      "expected": {
+        "id": "meter",
+        "position": [
+          0.5,
+          0
+        ],
+        "z": 3,
+        "distance": 1.0986122886681096,
+        "interactive": true
+      }
+    },
+    {
+      "test": "lift-half-upper",
+      "pixel": [
+        4,
+        1
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0.5,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3.462098120373297,
+        "distance": 0.8330592336507263,
+        "interactive": true
+      }
+    },
+    {
+      "test": "lift-half-lower",
+      "pixel": [
+        4,
+        7
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0.5,
+      "curvature": -1,
+      "expected": {
+        "id": "meter",
+        "position": [
+          0.5,
+          0
+        ],
+        "z": 2.2675918075545938,
+        "distance": 1.3203676462159049,
+        "interactive": true
+      }
+    },
+    {
+      "test": "lift-open",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 1,
+      "curvature": -1,
+      "expected": {
+        "id": "meter",
+        "position": [
+          0.5,
+          0
+        ],
+        "z": 3,
+        "distance": 1.0986122886681096,
+        "interactive": true
+      }
+    },
+    {
+      "test": "close-again",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -1,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3,
+        "distance": 0.6931471805599453,
+        "interactive": true
+      }
+    },
+    {
+      "test": "curvature-weak",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -0.25,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3,
+        "distance": 1.3862943611198906,
+        "interactive": true
+      }
+    },
+    {
+      "test": "curvature-strong",
+      "pixel": [
+        4,
+        4
+      ],
+      "camera": {
+        "position": [
+          0,
+          0
+        ],
+        "eyeHeight": 3,
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 1.5707963267948966
+      },
+      "open": 0,
+      "curvature": -4,
+      "expected": {
+        "id": "gate",
+        "position": [
+          0.3333333333333333,
+          0
+        ],
+        "z": 3,
+        "distance": 0.34657359027997264,
+        "interactive": true
+      }
+    }
+  ]
+}

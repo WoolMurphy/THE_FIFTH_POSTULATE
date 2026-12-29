@@ -1,0 +1,38 @@
+{
+  "geometry": {
+    "source": "20261226-fifth-math/geometry.js",
+    "snapshot": "geometry.js",
+    "version": "1.0.0",
+    "bytes": 234012,
+    "sha256": "f462f5a0c154e0245284730f71f1095fba8be004be2baf7dfdb4c2a5ca4fa1a9"
+  },
+  "renderer": {
+    "source": "20261226-fifth-render/renderer.js",
+    "snapshot": "renderer.js",
+    "version": "1.0.0",
+    "bytes": 213167,
+    "sha256": "5c6638bd5a95e7f2a8218ac4f47ddabdeb71eb60ab6c11950480d2d4381ccda1"
+  },
+  "world": {
+    "source": "20261226-fifth-world/index.mjs",
+    "snapshot": "world.js",
+    "version": "1.0.0",
+    "files": [
+      "src/story.js",
+      "src/survey.js",
+      "src/layout.js",
+      "src/instruments.js",
+      "src/jobs.js",
+      "src/puzzles-a.js",
+      "src/puzzles-b.js",
+      "src/relay.js",
+      "src/navigation.js",
+      "src/field.js",
+      "src/workshop.js",
+      "src/workshop-extra.js",
+      "src/runtime.js"
+    ],
+    "bytes": 154407,
+    "sha256": "02c2779290048b9adb3450d8eee5fcf0bce358a5d6e0f5988a6a1a0c449b2852"
+  }
+}

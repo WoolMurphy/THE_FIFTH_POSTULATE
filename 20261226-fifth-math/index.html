@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>第五条公设 · 双曲几何研究手册</title>
+  <link rel="stylesheet" href="handbook/reader.css">
+  <link rel="stylesheet" href="handbook/index.css">
+</head>
+<body id="top">
+  <a class="skip" href="#contents">跳到分册目录</a>
+  <header>
+    <a class="home" href="#top"><img alt="" width="28" height="28" src="handbook/seal.svg">第五条公设</a>
+    <span class="series">THE FIFTH POSTULATE　 /　 GEOMETRY</span>
+    <a href="handbook/integration.html">接入指南 ↗</a>
+  </header>
+  <main class="home-layout">
+    <section class="opening" aria-labelledby="title">
+      <div>
+        <p class="overline">FP.geometry <span>·</span> H² × ℝ</p>
+        <h1 id="title">双曲几何研究手册</h1>
+        <p class="lede">穿过四间相邻的房间，沿室心连线顺时针走回原点。手中自由平移的指针，此时向左偏了 <strong>2π/5</strong>。</p>
+        <p class="aside-note">在每个顶点恰有四间正五边形房间相遇的世界里，这个角度可以由面积预言，也可以逐扇门算出来。</p>
+        <nav class="actions" aria-label="互动实验">
+          <a href="examples/tiling.html" class="primary">走一遍四室闭路 <span>→</span></a>
+          <a href="examples/lab.html">打开几何实验台 <span>↗</span></a>
+        </nav>
+      </div>
+      <figure>
+        <img alt="庞加莱盘中，四间相邻的绿色正五边形围绕一个公共顶点。锈红线依次连接各室中心。" src="handbook/plate.svg" width="548" height="548">
+        <figcaption><span>图版 01</span>　{5, 4} 正镶嵌　 /　 庞加莱盘</figcaption>
+      </figure>
+    </section>
+    <section id="contents" aria-labelledby="volumes">
+      <div class="bar"><h2 id="volumes">分册目录</h2><span>09 篇　·　离线阅读</span></div>
+      <nav class="shelf" aria-label="研究手册">
+        <a href="handbook/foundations.html"><b>01</b><div><h3>数学基础</h3><p>三种模型、等距群、三角学与乘积空间中的视线</p></div></a>
+        <a href="handbook/mechanisms.html"><b>02</b><div><h3>五个几何专题</h3><p>闭路、迷宫、指针、曲率测量和保长变形</p></div></a>
+        <a href="handbook/tiling.html"><b>03</b><div><h3>正镶嵌与无限迷宫</h3><p>规范房号、局部换图、通行条件与长射线</p></div></a>
+        <a href="handbook/quotient.html"><b>04</b><div><h3>正八边形的商曲面</h3><p>门的粘合、测距安全范围与拓扑捷径</p></div></a>
+        <a href="handbook/collision.html"><b>05</b><div><h3>求交与连续碰撞</h3><p>射线、有限测地墙、圆形玩家与滑动</p></div></a>
+        <a href="handbook/api.html"><b>06</b><div><h3>接口手册</h3><p>参数、返回值、异常、最小示例与数值边界</p></div></a>
+        <a href="handbook/integration.html"><b>07</b><div><h3>接入指南</h3><p>渲染、关卡和交互三个调用方的校准路线</p></div></a>
+        <a href="handbook/audit.html"><b>08</b><div><h3>独立数学审查</h3><p>交叉模型、高精度基准、反例和修复记录</p></div></a>
+        <a href="handbook/validation.html"><b>09</b><div><h3>验证指南</h3><p>复现命令、精度实测、误差来源与性能基线</p></div></a>
+        <a href="examples/webgl-check.html"><b>GL</b><div><h3>WebGL2 数值校准</h3><p>在本机测量着色器的射线和换图误差</p></div></a>
+      </nav>
+    </section>
+    <section class="quick" aria-labelledby="code">
+      <div>
+        <h2 id="code">本地调用</h2>
+        <p>在页面中引入 <a href="geometry.js">geometry.js</a>，或在任务目录运行 <code>node examples/contract.cjs</code>。</p>
+      </div>
+      <pre><code>const g = globalThis.FP.geometry
+const t = g.createTiling({p: 5, q: 4})
+const room = t.walk(t.root, [0, 1, 1, 0])
+console.log(room === t.root)  // true</code></pre>
+    </section>
+    <footer>
+      <span>20261226-fifth-math　·　v1.0.0</span>
+      <a href="README.md">使用说明</a>
+      <a href="geometry.d.ts">类型声明</a>
+      <a href="examples/contract.cjs">校准程序</a>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </main>
+</body>
+</html>

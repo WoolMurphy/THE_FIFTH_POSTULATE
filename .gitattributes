@@ -1,0 +1,21 @@
+# Preserve the release inputs byte for byte. Some standalone builds and
+# snapshot manifests check hashes and include mixed line endings.
+* -text
+*.png binary
+/.github/** text eol=lf
+/tools/** text eol=lf
+/README*.md text eol=lf
+/CONTRIBUTING.md text eol=lf
+
+# Keep generated copies available offline, but collapse them in PR diffs.
+/20261226-fifth-game/play.html linguist-generated=true
+/20261226-fifth-game/supplement.html linguist-generated=true
+/20261226-fifth-game/vendor/** linguist-vendored=true
+/20261226-fifth-math/geometry.js linguist-generated=true
+/20261226-fifth-math/handbook/** linguist-generated=true
+/20261226-fifth-render/renderer.js linguist-generated=true
+/20261226-fifth-render/THE_FIFTH_POSTULATE.html linguist-generated=true
+/20261226-fifth-world/ATLAS.html linguist-generated=true
+/20261226-fifth-world/PLAY.html linguist-generated=true
+/20261226-fifth-world/dist/** linguist-generated=true
+/20261226-fifth-world/examples/checkpoints/** linguist-generated=true

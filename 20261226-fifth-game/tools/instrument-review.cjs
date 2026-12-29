@@ -1,0 +1,77 @@
+// Isolated component review. Builds a genuine completed run and restores it on
+// a private test origin to reach the laboratory without a second live playthrough.
+'use strict';
+const {withPage}=require('./browser.cjs');
+const {walk,execute}=require('../tests/journey.cjs');
+const {s,saves}=walk();
+execute(s,[['desk','plan-seal','confirm']]);
+const assert=require('node:assert/strict');
+assert.equal(s.ending.id,'seal');
+const snapshot=s.snapshot();
+withPage(async({js,key,wait,image,action,click,delay,send,resize,log,sha256,entry,version})=>{
+  const report={version,entry,sha256,errors:log};
+  const reads=(name,part)=>wait('document.querySelector("[data-fi='+name+']").textContent.includes('+JSON.stringify(part)+')');
+  const value=name=>js('document.querySelector("[data-fi='+name+']").textContent');
+  async function changePoint(letter,pair){
+    await key('Key'+letter);await key('KeyI');
+    await wait('document.activeElement===document.querySelector("[data-fi=entry]")');
+    await send('Input.insertText',{text:pair});await key('Enter');
+    await wait('document.querySelector("[data-fi=editor]").hidden');
+  }
+  await js('(()=>{const game=FP.game,db=game.Storage.create();db.write("auto.field",'+JSON.stringify(snapshot)+');db.write("settings",game.Profile.settings({dragLook:true,reducedMotion:true}));return true;})()');
+  await send('Page.reload');
+  await wait('!!document.querySelector("[data-action=continue]")');
+  await action('continue');
+  await wait('!!document.querySelector("[data-action=laboratory]")');
+  await action('laboratory');await delay(130);
+  await key('KeyL');await key('Digit3');await delay(95);
+  await reads('projection','上叶');report.hyperboloid=await value('projection');assert.match(report.hyperboloid,/上叶/);
+  await image('lab-hyperboloid');
+  await key('Digit1');await reads('projection','保角');await image('lab-parallel');
+  report.poincare=await value('projection');assert.match(report.poincare,/保角/);
+  await click('[data-do=zero]');await delay(80);
+  await reads('classification','相交');report.zero=await value('classification');assert.match(report.zero,/相交/);
+  await click('[data-do=right]');await delay(80);
+  await reads('classification','极限平行');report.right=await value('classification');assert.match(report.right,/极限平行/);
+  await click('[data-do=left]');await delay(80);
+  await wait('document.querySelector("[data-do=left]").getAttribute("aria-pressed")==="true"');report.left=await value('classification');assert.match(report.left,/极限平行/);
+  await click('[data-do=zero]');await delay(65);
+  await js('document.querySelector("#instrument canvas").focus()');
+  await key('KeyO');await wait('parseFloat(document.querySelector("[data-fi=growth]").textContent)>1');await image('lab-circle');
+  report.growth=await value('growth');assert.ok(parseFloat(report.growth)>1,report.growth);
+  await key('KeyL');await key('Digit1');
+  await changePoint('A','0 0');await changePoint('B','0.5 0');await changePoint('C','0 0.25');
+  await delay(90);
+  await reads('foot','0.511');report.typedFoot=await value('foot');
+  assert.ok(Math.abs(parseFloat(report.typedFoot)-2*Math.atanh(.25))<.001,report.typedFoot);
+  await key('Escape');await action('home');
+  await js('FP.game.Storage.create().write("manual3",'+JSON.stringify(saves[7])+').ok');
+  await action('saves');await action('load-manual3');
+  await wait('FP.game.running.diagnostics().scene==="r7"&&FP.game.running.diagnostics().mode==="play"');
+  await key('KeyC');await wait('!document.getElementById("probe").hidden');
+  await delay(120);await image('echo');
+  await key('Tab');await key('KeyL');
+  await wait('!!document.querySelector("[data-do=echo-loop]")?.getClientRects().length');
+  await click('[data-do=echo-loop]');await delay(200);await image('echo-loop');
+  report.loop=await value('echo-name');
+  report.loopLength=await value('echo-length');
+  assert.ok(parseFloat(report.loopLength)>=1.99);
+  await key('BracketRight');await key('Digit2');await reads('projection','测地线');await image('echo-klein');
+  report.klein=await value('projection');assert.match(report.klein,/测地线/);
+  await resize(640,360);
+  await delay(100);await image('echo-small');
+  await key('Escape');await key('Escape');await action('home');
+  await js('(()=>{const game=FP.game;game.Storage.create().write("settings",game.Profile.settings({fontScale:1.4,dragLook:true,reducedMotion:true,highContrast:true}));})()');
+  await send('Page.reload');await wait('!!document.querySelector("[data-action=continue]")');
+  await resize(640,360);
+  await action('new');await action('confirm');await action('enter');
+  await key('Tab');await delay(180);await image('instrument-small');
+  await key('KeyI');await delay(100);await image('instrument-input-small');
+  if(log.length)throw Error(log.join('\n'));
+  report.entryFocus=await js('document.activeElement===document.querySelector("[data-fi=entry]")');
+  assert.equal(report.entryFocus,true);
+  const path=require('node:path'),fs=require('node:fs'),dir=path.resolve(__dirname,'..','review');
+  fs.writeFileSync(path.join(dir,'instrument.json'),JSON.stringify(report,null,2)+'\n');
+  console.log('Review images saved');
+},{file:false,software:!process.argv.includes('--native'),entry:process.argv.includes('--single')?'play.html':'index.html'})
+.catch(e=>{console.error(e);process.exitCode=1;});

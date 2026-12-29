@@ -1,0 +1,49 @@
+# Local bundles can be rebuilt. Commit the standalone HTML pages instead.
+*.zip
+*.zip.sha256
+*.7z
+*.tar.gz
+
+# The game publishes selected captures in evidence/. The world's review/
+# contains source files and is required by its test suite.
+/20261226-fifth-game/review/
+.headless-*/
+.browser-*/
+node_modules/
+coverage/
+*.log
+*.dmp
+*.tmp
+*.bak
+
+# Local configuration, credentials and exported user data
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+.git-credentials
+.ssh/
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+*.local.json
+FP-*-*.json
+saves/
+downloads/
+
+# OS and editor state
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.codex/
+*.swp
+*~
